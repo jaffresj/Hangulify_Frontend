@@ -3,7 +3,7 @@
     <div class="center-all">
       <div class="block-form1">
         <form @submit.prevent="handleLogin">
-          <h1 class="text-form">Connexion</h1>
+          <h1 class="text-form text-center">Connexion</h1>
           <div class="form-group-c">
             <label for="email">Email</label>
             <input
@@ -11,18 +11,26 @@
               class="form-control"
               id="email"
               v-model="email"
+              placeholder="Entrez votre adresse email"
               required
             />
           </div>
           <div class="form-group-c">
             <label for="password">Mot de passe</label>
-            <input
-              type="password"
-              class="form-control"
-              id="password"
-              v-model="password"
-              required
-            />
+            <div class="password-input-wrapper">
+              <input
+                :type="showPassword ? 'text' : 'password'"
+                class="form-control password-input"
+                id="password"
+                v-model="password"
+                placeholder="Entrez votre mot de passe"
+                required
+              />
+              <button type="button" class="toggle-password" @click="togglePasswordVisibility">
+                <span v-if="showPassword">👁️</span>
+                <span v-else>👁️‍🗨️</span>
+              </button>
+            </div>
           </div>
           <div v-if="errorMessage" class="size-12 text-center" style="color: red;">
             {{ errorMessage }}
@@ -38,7 +46,7 @@
             </button>
           </div>
           <div class="text-center size-12">
-            <a class="form-link" href="#">Mot de passe oublié</a>
+            <a class="form-link" href="forgotPassword">Mot de passe oublié</a>
           </div>
         </form>
       </div>
@@ -55,10 +63,14 @@ export default {
     return {
       email: "",
       password: "",
+      showPassword: false,
       errorMessage: null,
     };
   },
   methods: {
+    togglePasswordVisibility() {
+      this.showPassword = !this.showPassword;
+    },
     async handleLogin() {
       this.errorMessage = null;
       try {
@@ -67,13 +79,16 @@ export default {
           {
             email: this.email,
             password: this.password,
+          },
+          {
+              withCredentials: true,
           }
         );
 
         localStorage.setItem("token", response.data.token);
 
         alert("Connexion réussie !");
-        this.$router.push("/dashboard"); 
+        this.$router.push("/"); 
       } catch (error) {
         if (error.response && error.response.data) {
           this.errorMessage = error.response.data.error;

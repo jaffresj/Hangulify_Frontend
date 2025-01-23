@@ -2,7 +2,9 @@ import { createRouter, createWebHistory } from "vue-router";
 import Accueil from "../components/Accueil.vue";
 import Login from "../components/Login.vue";
 import Signup from "../components/Signup.vue";
-import NotFound from "../components/NotFound.vue"; // Importer le composant 404
+import NotFound from "../components/NotFound.vue";
+import ForgotPassword from "../components/ForgotPassword.vue";
+import ResetPassword from "../components/ResetPassword.vue";
 
 const routes = [
   {
@@ -22,6 +24,18 @@ const routes = [
     name: "Signup",
     component: Signup,
     meta: { title: "Hangulify - Inscription", hideHeader: true },
+  },
+  {
+    path: "/forgotPassword",
+    name: "forgotPassword",
+    component: ForgotPassword,
+    meta: { title: "Hangulify - Mot de passe oublié", hideHeader: true },
+  },
+  {
+    path: "/resetPassword",
+    name: "resetPassword",
+    component: ResetPassword,
+    meta: { title: "Hangulify - Réinitialiser mot de passe", hideHeader: true },
   },
   {
     path: "/:pathMatch(.*)*",

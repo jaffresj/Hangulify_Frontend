@@ -1,0 +1,68 @@
+<template>
+    <div>
+      <div class="center-all">
+        <div class="block-form1">
+          <form @submit.prevent="handleForgotPassword">
+            <h1 class="text-form text-center">Mot de passe oublié</h1>
+            <div class="form-group-c">
+              <label for="email">Email</label>
+              <input
+                type="email"
+                id="email"
+                class="form-control"
+                v-model="email"
+                placeholder="Entrez votre adresse email"
+                required
+              />
+            </div>
+            <p class="info-text">
+              Entrez votre email, et nous vous enverrons un lien pour réinitialiser votre mot de passe.
+            </p>
+            <div v-if="message" class="size-12 text-center" :style="{ color: messageColor }">
+              {{ message }}
+            </div>
+            <div class="form-group btn-group">
+              <button type="submit" class="btn">Envoyer</button>
+            </div>
+            <div class="text-center size-12">
+              <a class="form-link" href="/login">Retour à la connexion</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </template>
+  
+  <script>
+  import axios from "axios";
+  
+  export default {
+    name: "ForgotPassword",
+    data() {
+      return {
+        email: "",
+        message: null,
+        messageColor: "red",
+      };
+    },
+    methods: {
+      async handleForgotPassword() {
+        this.message = null;
+        try {
+          const response = await axios.post(`${process.env.VUE_APP_API_URL}/auth/forgot-password`, {
+            email: this.email,
+          });
+          this.message = response.data.message;
+          this.messageColor = "green";
+        } catch (error) {
+          if (error.response && error.response.data) {
+            this.message = error.response.data.error;
+          } else {
+            this.message = "Une erreur est survenue. Veuillez réessayer.";
+          }
+          this.messageColor = "red";
+        }
+      },
+    },
+  };
+  </script>

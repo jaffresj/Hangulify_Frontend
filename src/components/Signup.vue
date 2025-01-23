@@ -1,100 +1,105 @@
 <template>
-    <div class="center-all">
-      <div class="block-form1">
-        <form @submit.prevent="handleSignup">
-          <h1 class="text-form">Créer un compte</h1>
-          <div class="form-group-c">
-            <label for="email">Email</label>
-            <input
-              type="email"
-              id="email"
-              class="form-control"
-              v-model="email"
-              required
-            />
-          </div>
-          <div class="form-group-c">
-            <label for="username">Nom d'utilisateur</label>
-            <input
-              type="text"
-              id="username"
-              class="form-control"
-              v-model="username"
-              required
-            />
-          </div>
-          <div class="form-group-c">
-            <label for="password">Mot de passe</label>
-            <input
-              type="password"
-              id="password"
-              class="form-control"
-              v-model="password"
-              required
-            />
-          </div>
-          <div class="form-group-c">
-            <label for="role">Rôle</label>
-            <select
-              id="role"
-              class="form-control"
-              v-model="role"
-              required
-            >
-              <option value="" disabled>Choisissez un rôle</option>
-              <option value="etudiant">Étudiant</option>
-              <option value="professor">Professeur</option>
-            </select>
-          </div>
-          <div v-if="errorMessage" class="size-12 text-center" style="color: red;">
-            {{ errorMessage }}
-          </div>
-          <div class="form-group btn-group">
-            <button type="submit" class="btn">S'inscrire</button>
-          </div>
-          <div class="text-center size-12">
-            <a href="/login">Vous avez déjà un compte ? Connectez-vous</a>
-          </div>
-        </form>
-      </div>
+  <div class="center-all">
+    <div class="block-form1">
+      <form @submit.prevent="handleSignup">
+        <h1 class="text-form text-center">Créer un compte</h1>
+        <div class="form-group-c">
+          <label for="email">Email</label>
+          <input
+            type="email"
+            id="email"
+            class="form-control"
+            v-model="email"
+            placeholder="Entrez votre adresse email"
+            required
+          />
+          <p class="info-text">
+            Deux comptes ne peuvent pas être créés avec la même adresse email.
+          </p>
+        </div>
+        <div class="form-group-c">
+          <label for="username">Nom d'utilisateur</label>
+          <input
+            type="text"
+            id="username"
+            class="form-control"
+            v-model="username"
+            placeholder="Choisissez un nom d'utilisateur"
+            required
+          />
+        </div>
+        <div class="form-group-c">
+          <label for="password">Mot de passe</label>
+          <input
+            type="password"
+            id="password"
+            class="form-control"
+            v-model="password"
+            placeholder="Créez un mot de passe"
+            required
+          />
+        </div>
+        <div class="form-group-c">
+          <label for="role">Rôle</label>
+          <select
+            id="role"
+            class="form-control"
+            v-model="role"
+            required
+          >
+            <option value="" disabled>Choisissez un rôle</option>
+            <option value="etudiant">Étudiant</option>
+            <option value="professor">Professeur</option>
+          </select>
+        </div>
+        <div v-if="errorMessage" class="size-12 text-center" style="color: red;">
+          {{ errorMessage }}
+        </div>
+        <div class="form-group btn-group">
+          <button type="submit" class="btn">S'inscrire</button>
+        </div>
+        <div class="text-center size-12">
+          <a href="/login">Vous avez déjà un compte ? Connectez-vous</a>
+        </div>
+      </form>
     </div>
-  </template>
-  
-  <script>
-  import axios from "axios";
-  
-  export default {
-    name: "PageSignup",
-    data() {
-      return {
-        email: "",
-        username: "",
-        password: "",
-        role: "",
-        errorMessage: null,
-      };
-    },
-    methods: {
-      async handleSignup() {
-        this.errorMessage = null;
-        try {
-          const response = await axios.post(`${process.env.VUE_APP_API_URL}/auth/register`, {
-            email: this.email,
-            username: this.username,
-            password: this.password,
-            role: this.role,
-          });
-          alert(response.data.message);
-          this.$router.push("/login");
-        } catch (error) {
-          if (error.response && error.response.data) {
-            this.errorMessage = error.response.data.error;
-          } else {
-            this.errorMessage = "Une erreur est survenue. Veuillez réessayer.";
-          }
+  </div>
+</template>
+
+<script>
+import axios from "axios";
+
+export default {
+  name: "PageSignup",
+  data() {
+    return {
+      email: "",
+      username: "",
+      password: "",
+      role: "",
+      errorMessage: null,
+    };
+  },
+  methods: {
+    async handleSignup() {
+      this.errorMessage = null;
+      try {
+        const response = await axios.post(`${process.env.VUE_APP_API_URL}/auth/register`, {
+          email: this.email,
+          username: this.username,
+          password: this.password,
+          role: this.role,
+        });
+        alert(response.data.message);
+        this.$router.push("/login");
+      } catch (error) {
+        if (error.response && error.response.data) {
+          this.errorMessage = error.response.data.error;
+        } else {
+          this.errorMessage = "Une erreur est survenue. Veuillez réessayer.";
         }
-      },
+      }
     },
-  };
-  </script>
-  
+  },
+};
+</script>
