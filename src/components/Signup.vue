@@ -30,14 +30,20 @@
         </div>
         <div class="form-group-c">
           <label for="password">Mot de passe</label>
-          <input
-            type="password"
-            id="password"
-            class="form-control"
-            v-model="password"
+            <div class="password-input-wrapper">
+              <input
+                :type="showPassword ? 'text' : 'password'"
+                class="form-control password-input"
+                id="password"
+                v-model="password"
             placeholder="Créez un mot de passe"
-            required
-          />
+                required
+              />
+              <button type="button" class="toggle-password" @click="togglePasswordVisibility">
+                <span v-if="showPassword"><span class="material-symbols-outlined color-logo-btn">visibility</span></span>
+                <span v-else><span class="material-symbols-outlined color-logo-btn">visibility_off</span></span>
+              </button>
+            </div>
         </div>
         <div class="form-group-c">
           <label for="role">Rôle</label>
@@ -77,6 +83,7 @@ export default {
       username: "",
       password: "",
       role: "",
+      showPassword: false,
       errorMessage: null,
     };
   },

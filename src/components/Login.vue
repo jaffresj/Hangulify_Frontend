@@ -27,8 +27,8 @@
                 required
               />
               <button type="button" class="toggle-password" @click="togglePasswordVisibility">
-                <span v-if="showPassword">👁️</span>
-                <span v-else>👁️‍🗨️</span>
+                <span v-if="showPassword"><span class="material-symbols-outlined color-logo-btn">visibility</span></span>
+                <span v-else><span class="material-symbols-outlined color-logo-btn">visibility_off</span></span>
               </button>
             </div>
           </div>

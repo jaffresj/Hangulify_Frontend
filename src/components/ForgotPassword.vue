@@ -49,7 +49,7 @@
       async handleForgotPassword() {
         this.message = null;
         try {
-          const response = await axios.post(`${process.env.VUE_APP_API_URL}/auth/forgot-password`, {
+          const response = await axios.post(`${process.env.VUE_APP_API_URL}/user/forgot-password`, {
             email: this.email,
           });
           this.message = response.data.message;

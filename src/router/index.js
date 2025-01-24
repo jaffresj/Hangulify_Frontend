@@ -1,4 +1,6 @@
 import { createRouter, createWebHistory } from "vue-router";
+import { authService } from "@/services/authService";
+
 import Accueil from "../components/Accueil.vue";
 import Login from "../components/Login.vue";
 import Signup from "../components/Signup.vue";
@@ -50,10 +52,47 @@ const router = createRouter({
   routes,
 });
 
-router.beforeEach((to, from, next) => {
+router.beforeEach(async (to, from, next) => {
   document.title = to.meta.title || "Hangulify";
   document.hideHeader = to.meta.hideHeader || false;
-  next();
+  const token = localStorage.getItem("accessToken");
+  const refreshToken = localStorage.getItem("refreshToken");
+
+  if (to.meta.requiresAuth) {
+    if (!token) {
+      next("/login");
+    } else {
+      const isValid = await authService.validateToken(token);
+      if (isValid) {
+        next();
+      } else {
+        const newToken = await authService.refreshAccessToken(refreshToken);
+        if (newToken) {
+          localStorage.setItem("accessToken", newToken);
+          next();
+        } else {
+          localStorage.clear();
+          next("/login?message=session-expired");
+        }
+      }
+    }
+  } else if (to.path === "/login" && token) {
+    const isValid = await authService.validateToken(token);
+    if (isValid) {
+      next("/");
+    } else {
+      const newToken = await authService.refreshAccessToken(refreshToken);
+      if (newToken) {
+        localStorage.setItem("accessToken", newToken);
+        next("/");
+      } else {
+        localStorage.clear();
+        next();
+      }
+    }
+  } else {
+    next();
+  }
 });
 
 export default router;
