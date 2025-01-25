@@ -1,6 +1,7 @@
 # Frontend
 - npm install vue-router@4
 - npm install axios
+- npm install pinia
 - start server: npm run serve
 
 

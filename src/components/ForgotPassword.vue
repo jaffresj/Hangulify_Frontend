@@ -22,7 +22,10 @@
               {{ message }}
             </div>
             <div class="form-group btn-group">
-              <button type="submit" class="btn">Envoyer</button>
+              <button type="submit" class="btn text-color2" :disabled="isLoading">
+                <span v-if="isLoading">Chargement...</span>
+                <span v-else>Envoyer</span>
+              </button>
             </div>
             <div class="text-center size-12">
               <a class="form-link" href="/login">Retour à la connexion</a>
@@ -43,11 +46,13 @@
         email: "",
         message: null,
         messageColor: "red",
+        isLoading: false,
       };
     },
     methods: {
       async handleForgotPassword() {
         this.message = null;
+        this.isLoading = true;
         try {
           const response = await axios.post(`${process.env.VUE_APP_API_URL}/user/forgot-password`, {
             email: this.email,
@@ -61,6 +66,8 @@
             this.message = "Une erreur est survenue. Veuillez réessayer.";
           }
           this.messageColor = "red";
+        } finally {
+          this.isLoading = false;
         }
       },
     },

@@ -36,11 +36,15 @@
             {{ errorMessage }}
           </div>
           <div class="form-group btn-group">
-            <button type="submit" class="btn">Se connecter</button>
+            <button type="submit" class="btn text-color2" :disabled="isLoading">
+              <span v-if="isLoading">Chargement...</span>
+              <span v-else>Se connecter</span>
+            </button>
             <button
               type="button"
               class="btn btn-secondary"
               @click="goToSignup"
+              :disabled="isLoading"
             >
               Créer un compte
             </button>
@@ -56,6 +60,7 @@
 
 <script>
 import axios from "axios";
+import { useUserStore } from "@/stores/userStore";
 
 export default {
   name: "PageLogin",
@@ -65,6 +70,7 @@ export default {
       password: "",
       showPassword: false,
       errorMessage: null,
+      isLoading: false,
     };
   },
   methods: {
@@ -72,34 +78,31 @@ export default {
       this.showPassword = !this.showPassword;
     },
     async handleLogin() {
-      this.errorMessage = null;
+      this.isLoading = true;
       try {
-        const response = await axios.post(
-          `${process.env.VUE_APP_API_URL}/auth/login`,
-          {
-            email: this.email,
-            password: this.password,
-          },
-          {
-              withCredentials: true,
-          }
-        );
+        const response = await axios.post(`${process.env.VUE_APP_API_URL}/auth/login`, {
+          email: this.email,
+          password: this.password,
+        });
 
-        localStorage.setItem("token", response.data.token);
+        await this.userStore.setToken(response.data.token);
 
-        alert("Connexion réussie !");
-        this.$router.push("/"); 
+        await this.userStore.fetchUser();
+
+        this.$router.push("/");
       } catch (error) {
-        if (error.response && error.response.data) {
-          this.errorMessage = error.response.data.error;
-        } else {
-          this.errorMessage = "Une erreur est survenue. Veuillez réessayer.";
-        }
+        this.errorMessage = "Échec de la connexion. Veuillez vérifier vos identifiants.";
+      } finally {
+        this.isLoading = false;
       }
     },
     goToSignup() {
       this.$router.push("/signup");
     },
+  },
+  setup() {
+    const userStore = useUserStore();
+    return { userStore };
   },
 };
 </script>

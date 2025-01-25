@@ -1,9 +1,9 @@
 <template>
     <header class="top-header">
-      <div class="logo-container">
+      <router-link to="/" class="logo-link">
         <img src="/favicon.ico" alt="Logo du site" class="logo" />
         <span class="site-name">Hangulify</span>
-      </div>
+      </router-link>
     </header>
   </template>
   

@@ -55,14 +55,17 @@
           >
             <option value="" disabled>Choisissez un rôle</option>
             <option value="etudiant">Étudiant</option>
-            <option value="professor">Professeur</option>
+            <option value="professeur">Professeur</option>
           </select>
         </div>
         <div v-if="errorMessage" class="size-12 text-center" style="color: red;">
           {{ errorMessage }}
         </div>
         <div class="form-group btn-group">
-          <button type="submit" class="btn">S'inscrire</button>
+          <button type="submit" class="btn text-color2" :disabled="isLoading">
+            <span v-if="isLoading">Chargement...</span>
+            <span v-else>S'inscrire</span>
+          </button>
         </div>
         <div class="text-center size-12">
           <a href="/login">Vous avez déjà un compte ? Connectez-vous</a>
@@ -85,11 +88,16 @@ export default {
       role: "",
       showPassword: false,
       errorMessage: null,
+      isLoading: false,
     };
   },
   methods: {
+    togglePasswordVisibility() {
+      this.showPassword = !this.showPassword;
+    },
     async handleSignup() {
       this.errorMessage = null;
+      this.isLoading = true;
       try {
         const response = await axios.post(`${process.env.VUE_APP_API_URL}/auth/register`, {
           email: this.email,
@@ -105,6 +113,8 @@ export default {
         } else {
           this.errorMessage = "Une erreur est survenue. Veuillez réessayer.";
         }
+      } finally {
+        this.isLoading = false;
       }
     },
   },
