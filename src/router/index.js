@@ -11,6 +11,7 @@ import VerifyEmail from "../components/VerifyEmail.vue";
 import Profile from "../components/Profile.vue";
 import RestrictedAccess from "../components/RestrictedAccess.vue";
 import DeleteAccount from "@/components/DeleteAccount.vue";
+import ProfesseurDashboard from "@/components/ProfesseurDashboard.vue";
 
 const routes = [
   {
@@ -72,6 +73,12 @@ const routes = [
     name: "DeleteAccount",
     component: DeleteAccount,
     meta: { title: "Hangulify - Supprimer compte", requiresAuth: true },
+  },
+  {
+    path: "/professeur-dashboard",
+    name: "ProfesseurDashboard",
+    component: ProfesseurDashboard,
+    meta: { title: "Hangulify - Tableau de bord", requiresAuth: true },
   },
 ];
 

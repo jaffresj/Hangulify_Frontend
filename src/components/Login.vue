@@ -83,7 +83,9 @@ export default {
         const response = await axios.post(`${process.env.VUE_APP_API_URL}/auth/login`, {
           email: this.email,
           password: this.password,
-        });
+        },
+        { withCredentials: true }
+      );
 
         await this.userStore.setToken(response.data.token);
 

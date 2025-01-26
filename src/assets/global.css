@@ -267,6 +267,21 @@ html, body {
   background-color: #cc0000;
 }
 
+/* dashboard */
+.dashboard-container {
+  padding: 20px;
+}
+
+.dashboard-nav {
+  margin-bottom: 20px;
+}
+
+.dashboard-nav button {
+  margin-right: 10px;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
 /* access denied */
 .restricted-access {
   display: flex;

@@ -13,6 +13,9 @@
         <li><router-link to="/about">À propos</router-link></li>
         <li><router-link to="/contact">Contact</router-link></li>
         <li><router-link to="/help">Aide</router-link></li>
+        <li v-if="user?.role === 'professeur'">
+          <router-link to="/professeur-dashboard">Tableau de bord</router-link>
+        </li>
       </ul>
     </nav>
 
@@ -45,6 +48,11 @@ import { useUserStore } from "@/stores/userStore";
 
 export default {
   name: "ComposantHeader",
+  computed: {
+    user() {
+      return this.userStore.user;
+    },
+  },
   setup() {
     const userStore = useUserStore();
     const menuOpen = ref(false);
@@ -88,6 +96,7 @@ export default {
       goToLogin,
       goToSignup,
       goToProfile,
+      userStore,
     };
   },
 };
