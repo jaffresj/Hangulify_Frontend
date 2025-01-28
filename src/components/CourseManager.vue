@@ -1,16 +1,16 @@
 <template>
   <div class="course-manager-container">
-    <button class="form-group" @click="showCreateCourseForm = !showCreateCourseForm">
+    <button v-if="!editingCourse" class="btn-create-course"  @click="showCreateCourseForm = !showCreateCourseForm">
       {{ showCreateCourseForm ? "Annuler" : "Créer un nouveau cours" }}
     </button>
 
-    <div v-if="showCreateCourseForm" class="form-section">
+    <div v-if="showCreateCourseForm && !editingCourse" class="form-section">
       <h3>Créer un cours</h3>
       <input v-model="newCourseForm.title" placeholder="Titre du cours" />
       <textarea v-model="newCourseForm.description" placeholder="Description"></textarea>
       <label>
         Public
-        <input type="checkbox" v-model="newCourseForm.is_public" />
+        <input type="checkbox" v-model="newCourseForm.is_public" class="no-width" />
       </label>
 
       <h4>Sections du cours</h4>
@@ -21,18 +21,18 @@
           <option value="title">Titre</option>
         </select>
 
-        <div v-if="section.type === 'text'">
+        <div v-if="section.type === 'text'" class="section-item-div">
           <textarea v-model="section.content" placeholder="Contenu de la section"></textarea>
         </div>
 
-        <div v-else-if="section.type === 'file'">
+        <div v-else-if="section.type === 'file'" class="section-item-div">
           <input type="file" accept="image/*,application/pdf,audio/*,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation" @change="handleFileUpload($event, section)" />
           <div v-if="section.file_path">
             <a :href="section.file_path" target="_blank">Voir le fichier actuel</a>
           </div>
         </div>
 
-        <div v-else-if="section.type === 'title'">
+        <div v-else-if="section.type === 'title'" class="section-item-div">
           <input v-model="section.title" placeholder="Titre de la section" />
         </div>
 
@@ -48,7 +48,7 @@
       <button @click="createCourse">Créer</button>
     </div>
 
-    <ul>
+    <ul v-if="!showCreateCourseForm">
       <li v-for="course in filteredCourses" :key="course.id">
         <h4>{{ course.title }}</h4>
         <p>{{ course.description }}</p>
@@ -60,13 +60,13 @@
     </ul>
 
 
-    <div v-if="editingCourse" class="form-section">
+    <div v-if="editingCourse && !showCreateCourseForm" class="form-section">
       <h3>Modifier le cours</h3>
       <input v-model="editingCourseForm.title" placeholder="Titre du cours" />
       <textarea v-model="editingCourseForm.description" placeholder="Description"></textarea>
       <label>
         Public
-        <input type="checkbox" v-model="editingCourseForm.is_public" />
+        <input type="checkbox" v-model="editingCourseForm.is_public" class="no-width" />
       </label>
 
       <h4>Sections du cours</h4>
@@ -77,18 +77,18 @@
           <option value="title">Titre</option>
         </select>
 
-        <div v-if="section.type === 'text'">
+        <div v-if="section.type === 'text'" class="section-item-div">
           <textarea v-model="section.content" placeholder="Contenu de la section"></textarea>
         </div>
 
-        <div v-else-if="section.type === 'file'">
+        <div v-else-if="section.type === 'file'" class="section-item-div">
           <input type="file" accept="image/*,application/pdf,audio/*,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation" @change="handleFileUpload($event, section)" />
           <div v-if="section.file_path">
             <a :href="section.file_path" target="_blank">Voir le fichier actuel</a>
           </div>
         </div>
 
-        <div v-else-if="section.type === 'title'">
+        <div v-else-if="section.type === 'title'" class="section-item-div">
           <input v-model="section.title" placeholder="Titre de la section" />
         </div>
 
@@ -155,7 +155,8 @@ export default {
       } catch (error) {
         console.error("Erreur lors de la récupération des cours :", error.response?.data || error);
       }
-    },async createCourse() {
+    },
+    async createCourse() {
       try {
         const formData = new FormData();
         formData.append("title", this.newCourseForm.title);
@@ -164,7 +165,6 @@ export default {
 
         this.newCourseForm.sections.forEach((section, index) => {
           formData.append(`sections[${index}][type]`, section.type);
-
           if (section.type === "title") {
             formData.append(`sections[${index}][title]`, section.title);
           } else if (section.type === "text") {
@@ -201,6 +201,7 @@ export default {
 
         this.editingCourseForm.sections.forEach((section, index) => {
           formData.append(`sections[${index}][type]`, section.type);
+          formData.append(`sections[${index}][id]`, section.id);
           if (section.type === "title") {
             formData.append(`sections[${index}][title]`, section.title);
           } else if (section.type === "text") {
@@ -232,6 +233,8 @@ export default {
       }
     },
     async deleteCourse(courseId) {
+      const resp = confirm("Êtes-vous sûr de vouloir supprimer ce cours ?");
+      if (!resp) return;
       try {
         await axios.delete(`${process.env.VUE_APP_API_URL}/professor/courses/${courseId}`, {
           headers: {
@@ -252,6 +255,7 @@ export default {
         is_public: course.is_public,
         sections: course.sections.map((section) => ({
           type: section.section_type,
+          id: section.id,
           title: section.section_type === "title" ? section.title : null,
           content: section.section_type === "text" ? section.content : null,
           file_path: section.section_type === "file" ? section.file_path : null,
@@ -285,7 +289,7 @@ export default {
     },
     addSection(type = "create") {
       const targetForm = type === "create" ? this.newCourseForm : this.editingCourseForm;
-      targetForm.sections.push({ type: "title", title: "", content: "", file_path: null, file_type: null, file: null });
+      targetForm.sections.push({ type: "title", title: "", content: "", file_path: null, file_type: null, file: null, id: null });
     },
     removeSection(index, type = "create") {
       const targetForm = type === "create" ? this.newCourseForm : this.editingCourseForm;

@@ -26,10 +26,21 @@ export const useUserStore = defineStore("user", {
         });
         this.user = response.data;
       } catch (error) {
-        console.error("Erreur lors de la récupération des informations utilisateur :", error);
-        this.user = null;
-        this.token = null;
-        localStorage.removeItem("token");
+        if (error.response.data.error == "Token expiré") {
+          const refreshed = await this.refreshToken();
+          if (refreshed) {
+            await this.fetchUser();
+          } else {
+            this.user = null;
+            this.token = null;
+            localStorage.removeItem("token");
+          }
+        } else {
+          console.error("Erreur lors de la récupération du profil :", error);
+          this.user = null;
+          this.token = null;
+          localStorage.removeItem("token");
+        }
       } finally {
         this.isLoading = false;
       }
