@@ -535,6 +535,17 @@ html, body {
   background-color: var(--button-hover);
 }
 
+.course-manager-container .form-section button:disabled {
+  background-color: #666666;
+  color: #ccc;
+}
+
+.course-manager-container .form-section button:disabled:hover {
+  background-color: #666666;
+  color: #ccc;
+  cursor: default;
+}
+
 .course-manager-container .section-item {
   display: flex;
   flex-direction: column;

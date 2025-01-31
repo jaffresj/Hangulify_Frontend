@@ -8,6 +8,9 @@
       <h3>Créer un cours</h3>
       <input v-model="newCourseForm.title" placeholder="Titre du cours" />
       <textarea v-model="newCourseForm.description" placeholder="Description"></textarea>
+      <p class="info-text">
+        Le titre et la description du cours sont obligatoires.
+      </p>
       <label>
         Public
         <input type="checkbox" v-model="newCourseForm.is_public" class="no-width" />
@@ -64,6 +67,9 @@
       <h3>Modifier le cours</h3>
       <input v-model="editingCourseForm.title" placeholder="Titre du cours" />
       <textarea v-model="editingCourseForm.description" placeholder="Description"></textarea>
+      <p class="info-text">
+        Le titre et la description du cours sont obligatoires.
+      </p>
       <label>
         Public
         <input type="checkbox" v-model="editingCourseForm.is_public" class="no-width" />
@@ -158,6 +164,10 @@ export default {
     },
     async createCourse() {
       try {
+        if (this.newCourseForm.title === "" || this.newCourseForm.description === "") {
+          alert("Veuillez remplir tous les champs obligatoire.");
+          return;
+        }
         const formData = new FormData();
         formData.append("title", this.newCourseForm.title);
         formData.append("description", this.newCourseForm.description);
