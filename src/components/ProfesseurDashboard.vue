@@ -10,7 +10,7 @@
           <button @click="currentSection = 'courses'">Cours</button>
           <button @click="currentSection = 'exercises'" disabled>Exercices</button>
           <button @click="currentSection = 'homeworks'" disabled>Travaux Maison</button>
-          <button @click="currentSection = 'students'" disabled>Gestion des étudiants</button>
+          <button @click="currentSection = 'students'">Gestion des étudiants</button>
         </nav>
     
         <section v-if="currentSection === 'courses'">
@@ -29,7 +29,6 @@
         </section>
     
         <section v-if="currentSection === 'students'">
-          <h2>Gestion des étudiants</h2>
           <StudentManager />
         </section>
       </div>

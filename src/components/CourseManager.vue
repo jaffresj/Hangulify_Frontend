@@ -338,52 +338,162 @@ export default {
 <style scoped>
 .course-manager-container {
   padding: 20px;
+  background-color: var(--background-color);
+  border-radius: 10px;
+  box-shadow: 0 4px 8px var(--box-shadow);
 }
 
-.form-section {
-  margin: 20px 0;
-  padding: 15px;
-  border: 1px solid #ccc;
+.course-manager-container h3, h4 {
+  color: var(--text-color);
+  margin-bottom: 15px;
+}
+
+.course-manager-container .form-section {
+  margin-bottom: 20px;
+  padding: 20px;
+  border-radius: 10px;
+  background-color: var(--background-color);
+  box-shadow: 0 2px 4px var(--box-shadow);
+}
+
+.course-manager-container .form-section input,
+.course-manager-container .form-section textarea,
+.course-manager-container .form-section select {
+  width: 100%;
+  margin-bottom: 15px;
+  padding: 10px;
+  border: 1px solid var(--input-border);
   border-radius: 5px;
   background-color: var(--background-color);
+  color: var(--text-color);
+  box-sizing: border-box;
 }
 
-.section-item {
-  margin-bottom: 10px;
+.course-manager-container .section-item-div {
+  width: 100%;
+}
+
+.btn-create-course {
+  padding: 10px 15px;
+  background-color: var(--button-background);
+  color: var(--text-color2);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-create-course:hover {
+  background-color: var(--button-hover);
+}
+
+.course-manager-container .form-section button {
+  padding: 10px 15px;
+  margin-right: 10px;
+  border-radius: 5px;
+  border: none;
+  background-color: var(--button-background);
+  color: var(--text-color2);
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.course-manager-container .form-section button:hover {
+  background-color: var(--button-hover);
+}
+
+.course-manager-container .form-section button:disabled {
+  background-color: #666666;
+  color: #ccc;
+}
+
+.course-manager-container .form-section button:disabled:hover {
+  background-color: #666666;
+  color: #ccc;
+  cursor: default;
+}
+
+.course-manager-container .section-item {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: 10px;
+  margin-bottom: 15px;
+  padding: 15px;
+  background-color: var(--background-color);
+  border: 1px solid var(--input-border);
+  border-radius: 5px;
 }
 
-.section-item textarea {
-  flex-grow: 1;
+.course-manager-container .section-buttons {
+  display: flex;
+  gap: 5px;
 }
 
-.section-item input[type="file"] {
-  flex-grow: 1;
+.course-manager-container .section-buttons button {
+  background-color: var(--button-secondary);
+  color: var(--button-secondary-border);
+  border: 1px solid var(--button-secondary-border);
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
 }
 
-button {
-  margin-top: 10px;
+.course-manager-container .section-buttons button:hover {
+  background-color: var(--button-secondary-hover);
+  color: var(--text-color2);
 }
 
-.course-list {
+.course-manager-container ul {
+  list-style: none;
+  padding: 0;
   margin-top: 20px;
 }
 
-.course-list li {
-  border-bottom: 1px solid #ccc;
-  margin-bottom: 10px;
-  padding-bottom: 10px;
+.course-manager-container ul li {
+  margin-bottom: 20px;
+  padding: 15px;
+  background-color: var(--background-color);
+  border-radius: 10px;
+  box-shadow: 0 2px 4px var(--box-shadow);
 }
 
-.course-list .hidden {
-  display: none;
+.course-manager-container ul li h4 {
+  margin: 0;
+  color: var(--text-color);
 }
 
-button.move-up,
-button.move-down {
-  margin-left: 5px;
+.course-manager-container ul li p {
+  margin: 10px 0;
+  color: var(--text-color);
+}
+
+.course-manager-container ul li button {
+  padding: 8px 12px;
+  margin-right: 10px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+}
+
+.course-manager-container ul li button:first-of-type {
+  background-color: var(--error-color);
+  color: var(--text-color2);
+}
+
+.course-manager-container ul li button:first-of-type:hover {
+  background-color: #cc0000;
+}
+
+.course-manager-container ul li button:last-of-type {
+  background-color: var(--button-background);
+  color: var(--text-color2);
+}
+
+.course-manager-container ul li button:last-of-type:hover {
+  background-color: var(--button-hover);
+}
+
+.course-manager-container label {
+  display: flex;
 }
 </style>
-

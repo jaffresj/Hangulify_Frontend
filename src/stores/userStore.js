@@ -96,7 +96,6 @@ export const useUserStore = defineStore("user", {
       } catch (error) {
         console.error("Erreur lors de la déconnexion :", error);
       }
-      window.location.reload();
     },
   },
 });

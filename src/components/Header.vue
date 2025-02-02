@@ -12,7 +12,7 @@
       <ul>
         <li><router-link to="/about">À propos</router-link></li>
         <li><router-link to="/contact">Contact</router-link></li>
-        <li><router-link to="/help">Aide</router-link></li>
+        <li><router-link to="/courses-list">Liste cours</router-link></li>
         <li v-if="user?.role === 'professeur'">
           <router-link to="/professeur-dashboard">Tableau de bord</router-link>
         </li>
@@ -72,6 +72,7 @@ export default {
       await userStore.logout();
       menuOpen.value = false;
       mobileMenuOpen.value = false;
+      window.location.href = "/login";
     };
 
     const goToProfile = () => {

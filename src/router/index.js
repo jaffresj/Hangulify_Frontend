@@ -12,6 +12,9 @@ import Profile from "../components/Profile.vue";
 import RestrictedAccess from "../components/RestrictedAccess.vue";
 import DeleteAccount from "@/components/DeleteAccount.vue";
 import ProfesseurDashboard from "@/components/ProfesseurDashboard.vue";
+import CoursesList from "@/components/CoursesList.vue";
+import CourseDetails from "@/components/CourseDetails.vue";
+import StudentManager from "@/components/StudentManager.vue";
 
 const routes = [
   {
@@ -80,6 +83,24 @@ const routes = [
     component: ProfesseurDashboard,
     meta: { title: "Hangulify - Tableau de bord", requiresAuth: true },
   },
+  {
+    path: "/courses-list",
+    name: "CoursesList",
+    component: CoursesList,
+    meta: { title: "Hangulify - Liste des cours", requiresAuth: true },
+  },
+  {
+    path: "/course/:id",
+    name: "CourseDetails",
+    component: CourseDetails,
+    meta: { title: "Hangulify - Détails du cours", requiresAuth: true },
+  },
+  {
+    path: "/student-manager",
+    name: "StudentManager",
+    component: StudentManager,
+    meta: { title: "Hangulify - Gestion des étudiants", requiresAuth: true },
+  }
 ];
 
 const router = createRouter({
