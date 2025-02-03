@@ -8,10 +8,20 @@ export const useUserStore = defineStore("user", {
     isLoading: false,
   }),
   actions: {
+    loading() {
+      this.isLoading = !this.isLoading;
+    },
+
     setToken(token) {
       this.token = token;
       localStorage.setItem("token", token);
-      return 'ok';
+      return "ok";
+    },
+
+    clearAuth() {
+      this.user = null;
+      this.token = null;
+      localStorage.removeItem("token");
     },
 
     async fetchUser() {
@@ -26,21 +36,14 @@ export const useUserStore = defineStore("user", {
         });
         this.user = response.data;
       } catch (error) {
-        if (error.response.data.error == "Token expiré") {
+        if (error.response && error.response.data.error === "Token expiré") {
           const refreshed = await this.refreshToken();
           if (refreshed) {
-            await this.fetchUser();
-          } else {
-            this.user = null;
-            this.token = null;
-            localStorage.removeItem("token");
+            return await this.fetchUser(); // Relance la requête après refresh
           }
-        } else {
-          console.error("Erreur lors de la récupération du profil :", error);
-          this.user = null;
-          this.token = null;
-          localStorage.removeItem("token");
         }
+        console.error("Erreur lors de la récupération du profil :", error);
+        this.clearAuth();
       } finally {
         this.isLoading = false;
       }
@@ -52,34 +55,30 @@ export const useUserStore = defineStore("user", {
           `${process.env.VUE_APP_API_URL}/auth/has-refresh-token`,
           { withCredentials: true }
         );
-    
+
         if (!hasTokenResponse.data.hasRefreshToken) {
-          this.token = null;
-          localStorage.removeItem("token");
+          this.clearAuth();
           return false;
         }
-    
+
         const response = await axios.post(
           `${process.env.VUE_APP_API_URL}/auth/refresh-token`,
           {},
           { withCredentials: true }
         );
-        this.token = response.data.token;
-        localStorage.setItem("token", this.token);
+
+        this.setToken(response.data.token);
         return true;
       } catch (error) {
         console.error("Erreur lors du rafraîchissement du token :", error);
-        this.token = null;
-        localStorage.removeItem("token");
+        this.clearAuth();
         return false;
       }
-    },    
+    },
 
     async autoLogin() {
-      this.token = localStorage.getItem("token");
       if (!this.token) {
-        const refreshed = await this.refreshToken();
-        if (refreshed) {
+        if (await this.refreshToken()) {
           await this.fetchUser();
         }
       } else {
@@ -90,11 +89,10 @@ export const useUserStore = defineStore("user", {
     async logout() {
       try {
         await axios.post(`${process.env.VUE_APP_API_URL}/auth/logout`, {}, { withCredentials: true });
-        this.user = null;
-        this.token = null;
-        localStorage.removeItem("token");
       } catch (error) {
         console.error("Erreur lors de la déconnexion :", error);
+      } finally {
+        this.clearAuth();
       }
     },
   },

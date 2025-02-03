@@ -86,7 +86,6 @@ export default {
         },
         { withCredentials: true }
       );
-
         await this.userStore.setToken(response.data.token);
 
         await this.userStore.fetchUser();

@@ -8,7 +8,7 @@
     
         <nav class="dashboard-nav">
           <button @click="currentSection = 'courses'">Cours</button>
-          <button @click="currentSection = 'exercises'" disabled>Exercices</button>
+          <button @click="currentSection = 'exercises'">Exercices</button>
           <button @click="currentSection = 'homeworks'" disabled>Travaux Maison</button>
           <button @click="currentSection = 'students'">Gestion des étudiants</button>
         </nav>
