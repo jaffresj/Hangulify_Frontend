@@ -27,7 +27,7 @@ export const useUserStore = defineStore("user", {
     async fetchUser() {
       if (!this.token) return;
       
-      this.isLoading = true;
+      this.loading();
       try {
         const response = await axios.get(`${process.env.VUE_APP_API_URL}/user/profile`, {
           headers: {
@@ -39,13 +39,13 @@ export const useUserStore = defineStore("user", {
         if (error.response && error.response.data.error === "Token expiré") {
           const refreshed = await this.refreshToken();
           if (refreshed) {
-            return await this.fetchUser(); // Relance la requête après refresh
+            return await this.fetchUser();
           }
         }
         console.error("Erreur lors de la récupération du profil :", error);
         this.clearAuth();
       } finally {
-        this.isLoading = false;
+        this.loading();
       }
     },
 
