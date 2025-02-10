@@ -1,6 +1,5 @@
 <template>
   <div class="exercise-manager-container">
-    <!-- Bouton pour afficher/cacher le formulaire de création si l'on n'est pas en mode édition -->
     <button
       v-if="!editingExercise"
       class="btn-toggle-form"
@@ -9,7 +8,6 @@
       {{ showCreateForm ? "Annuler" : "Créer un nouvel exercice" }}
     </button>
 
-    <!-- Formulaire de création d'exercice -->
     <div v-if="showCreateForm && !editingExercise" class="form-section">
       <h3>Créer un exercice</h3>
       <input v-model="newExerciseForm.title" placeholder="Titre de l'exercice" />
@@ -31,13 +29,11 @@
         </select>
         <textarea v-model="question.text" placeholder="Texte de la question"></textarea>
 
-        <!-- Boutons pour changer l'ordre de la question -->
         <div class="question-order-buttons">
           <button @click="moveQuestionUp(qIndex, 'create')" :disabled="qIndex === 0">↑</button>
           <button @click="moveQuestionDown(qIndex, 'create')" :disabled="qIndex === newExerciseForm.questions.length - 1">↓</button>
         </div>
 
-        <!-- Gestion des options pour les questions à choix multiple -->
         <div v-if="question.type === 'multiple_choice'">
           <h5>Options</h5>
           <div
@@ -62,7 +58,6 @@
       <button @click="createExercise">Créer l'exercice</button>
     </div>
 
-    <!-- Liste des exercices -->
     <ul v-if="!showCreateForm && !editingExercise">
       <li v-for="exercise in exercises" :key="exercise.id" class="exercise-item">
         <h4>{{ exercise.title }}</h4>
@@ -75,7 +70,6 @@
       </li>
     </ul>
 
-    <!-- Formulaire d'édition d'exercice -->
     <div v-if="editingExercise && !showCreateForm" class="form-section">
       <h3>Modifier l'exercice</h3>
       <input v-model="editingExerciseForm.title" placeholder="Titre de l'exercice" />
@@ -97,13 +91,11 @@
         </select>
         <textarea v-model="question.text" placeholder="Texte de la question"></textarea>
 
-        <!-- Boutons pour changer l'ordre de la question -->
         <div class="question-order-buttons">
           <button @click="moveQuestionUp(qIndex, 'edit')" :disabled="qIndex === 0">↑</button>
           <button @click="moveQuestionDown(qIndex, 'edit')" :disabled="qIndex === editingExerciseForm.questions.length - 1">↓</button>
         </div>
 
-        <!-- Gestion des options pour les questions à choix multiple -->
         <div v-if="question.type === 'multiple_choice'">
           <h5>Options</h5>
           <div

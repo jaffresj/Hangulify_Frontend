@@ -15,6 +15,7 @@ import ProfesseurDashboard from "@/components/ProfesseurDashboard.vue";
 import CoursesList from "@/components/CoursesList.vue";
 import CourseDetails from "@/components/CourseDetails.vue";
 import StudentManager from "@/components/StudentManager.vue";
+import CourseExercise from "@/components/CourseExercise.vue";
 
 const routes = [
   {
@@ -100,6 +101,12 @@ const routes = [
     name: "StudentManager",
     component: StudentManager,
     meta: { title: "Hangulify - Gestion des étudiants", requiresAuth: true },
+  },
+  {
+    path: "/course-exercise/:id",
+    name: "CourseExercise",
+    component: CourseExercise,
+    meta: { title: "Hangulify - Exercice du cours", requiresAuth: true },
   }
 ];
 

@@ -1,6 +1,6 @@
 <template>
   <div class="course-manager-container">
-    <button v-if="!editingCourse" class="btn-create-course"  @click="showCreateCourseForm = !showCreateCourseForm">
+    <button v-if="!editingCourse" class="btn-create-course" @click="showCreateCourseForm = !showCreateCourseForm">
       {{ showCreateCourseForm ? "Annuler" : "Créer un nouveau cours" }}
     </button>
 
@@ -22,6 +22,7 @@
           <option value="text">Texte</option>
           <option value="file">Fichier</option>
           <option value="title">Titre</option>
+          <option value="exercise">Exercice</option>
         </select>
 
         <div v-if="section.type === 'text'" class="section-item-div">
@@ -29,7 +30,11 @@
         </div>
 
         <div v-else-if="section.type === 'file'" class="section-item-div">
-          <input type="file" accept="image/*,application/pdf,audio/*,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation" @change="handleFileUpload($event, section)" />
+          <input
+            type="file"
+            accept="image/*,application/pdf,audio/*,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation"
+            @change="handleFileUpload($event, section)"
+          />
           <div v-if="section.file_path">
             <a :href="section.file_path" target="_blank">Voir le fichier actuel</a>
           </div>
@@ -37,6 +42,15 @@
 
         <div v-else-if="section.type === 'title'" class="section-item-div">
           <input v-model="section.title" placeholder="Titre de la section" />
+        </div>
+
+        <div v-else-if="section.type === 'exercise'" class="section-item-div">
+          <select v-model="section.exercise_id">
+            <option value="" disabled>Choisir un exercice</option>
+            <option v-for="ex in exercises" :key="ex.id" :value="ex.id">
+              {{ ex.title }}
+            </option>
+          </select>
         </div>
 
         <div class="section-buttons">
@@ -62,7 +76,6 @@
       </li>
     </ul>
 
-
     <div v-if="editingCourse && !showCreateCourseForm" class="form-section">
       <h3>Modifier le cours</h3>
       <input v-model="editingCourseForm.title" placeholder="Titre du cours" />
@@ -81,6 +94,7 @@
           <option value="text">Texte</option>
           <option value="file">Fichier</option>
           <option value="title">Titre</option>
+          <option value="exercise">Exercice</option>
         </select>
 
         <div v-if="section.type === 'text'" class="section-item-div">
@@ -88,7 +102,11 @@
         </div>
 
         <div v-else-if="section.type === 'file'" class="section-item-div">
-          <input type="file" accept="image/*,application/pdf,audio/*,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation" @change="handleFileUpload($event, section)" />
+          <input
+            type="file"
+            accept="image/*,application/pdf,audio/*,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation"
+            @change="handleFileUpload($event, section)"
+          />
           <div v-if="section.file_path">
             <a :href="section.file_path" target="_blank">Voir le fichier actuel</a>
           </div>
@@ -96,6 +114,15 @@
 
         <div v-else-if="section.type === 'title'" class="section-item-div">
           <input v-model="section.title" placeholder="Titre de la section" />
+        </div>
+
+        <div v-else-if="section.type === 'exercise'" class="section-item-div">
+          <select v-model="section.exercise_id">
+            <option value="" disabled>Choisir un exercice</option>
+            <option v-for="ex in exercises" :key="ex.id" :value="ex.id">
+              {{ ex.title }}
+            </option>
+          </select>
         </div>
 
         <div class="section-buttons">
@@ -121,6 +148,7 @@ export default {
   data() {
     return {
       courses: [],
+      exercises: [],
       newCourseForm: {
         title: "",
         description: "",
@@ -145,6 +173,10 @@ export default {
     filteredCourses() {
       return this.courses.filter((course) => course.id !== this.editingCourseForm.id);
     },
+    professorId() {
+      const userStore = useUserStore();
+      return userStore.user?.id || null;
+    },
   },
   methods: {
     async fetchCourses() {
@@ -162,10 +194,21 @@ export default {
         console.error("Erreur lors de la récupération des cours :", error.response?.data || error);
       }
     },
+    async fetchExercises() {
+      try {
+        const response = await axios.get(
+          `${process.env.VUE_APP_API_URL}/professor/${this.professorId}/exercises`,
+          { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } }
+        );
+        this.exercises = response.data.exercises;
+      } catch (error) {
+        console.error("Erreur lors de la récupération des exercices :", error.response?.data || error);
+      }
+    },
     async createCourse() {
       try {
         if (this.newCourseForm.title === "" || this.newCourseForm.description === "") {
-          alert("Veuillez remplir tous les champs obligatoire.");
+          alert("Veuillez remplir tous les champs obligatoires.");
           return;
         }
         const formData = new FormData();
@@ -182,6 +225,8 @@ export default {
           } else if (section.type === "file") {
             formData.append(`sections[${index}][file_type]`, section.file_type);
             formData.append(`sections[${index}][file]`, section.file);
+          } else if (section.type === "exercise") {
+            formData.append(`sections[${index}][exercise_id]`, section.exercise_id);
           }
         });
 
@@ -219,6 +264,8 @@ export default {
           } else if (section.type === "file") {
             formData.append(`sections[${index}][file_type]`, section.file_type);
             formData.append(`sections[${index}][file]`, section.file);
+          } else if (section.type === "exercise") {
+            formData.append(`sections[${index}][exercise_id]`, section.exercise_id);
           }
         });
 
@@ -271,6 +318,7 @@ export default {
           file_path: section.section_type === "file" ? section.file_path : null,
           file_type: section.section_type === "file" ? section.file_type : null,
           file: section.section_type === "file" ? section.file : null,
+          exercise_id: section.section_type === "exercise" ? section.exercise_id : null,
         })),
       };
     },
@@ -299,7 +347,7 @@ export default {
     },
     addSection(type = "create") {
       const targetForm = type === "create" ? this.newCourseForm : this.editingCourseForm;
-      targetForm.sections.push({ type: "title", title: "", content: "", file_path: null, file_type: null, file: null, id: null });
+      targetForm.sections.push({ type: "title", title: "", content: "", file_path: null, file_type: null, file: null, exercise_id: null, id: null });
     },
     removeSection(index, type = "create") {
       const targetForm = type === "create" ? this.newCourseForm : this.editingCourseForm;
@@ -331,6 +379,7 @@ export default {
   },
   mounted() {
     this.fetchCourses();
+    this.fetchExercises();
   },
 };
 </script>
@@ -343,7 +392,8 @@ export default {
   box-shadow: 0 4px 8px var(--box-shadow);
 }
 
-.course-manager-container h3, h4 {
+.course-manager-container h3,
+.course-manager-container h4 {
   color: var(--text-color);
   margin-bottom: 15px;
 }
