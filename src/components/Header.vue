@@ -16,6 +16,9 @@
         <li v-if="user?.role === 'professeur'">
           <router-link to="/professeur-dashboard">Tableau de bord</router-link>
         </li>
+        <li v-if="user?.role === 'etudiant'">
+          <router-link to="/student-homework-list">List devoirs</router-link>
+        </li>
       </ul>
     </nav>
 

@@ -16,6 +16,8 @@ import CoursesList from "@/components/CoursesList.vue";
 import CourseDetails from "@/components/CourseDetails.vue";
 import StudentManager from "@/components/StudentManager.vue";
 import CourseExercise from "@/components/CourseExercise.vue";
+import StudentHomeworkList from "@/components/StudentHomeworkList.vue";
+import StudentSubmitHomework from "@/components/StudentSubmitHomework.vue";
 
 const routes = [
   {
@@ -107,7 +109,19 @@ const routes = [
     name: "CourseExercise",
     component: CourseExercise,
     meta: { title: "Hangulify - Exercice du cours", requiresAuth: true },
-  }
+  },
+  {
+    path: "/student-homework-list",
+    name: "StudentHomeworkList",
+    component: StudentHomeworkList,
+    meta: { title: "Hangulify - Liste des devoirs", requiresAuth: true },
+  },
+  {
+    path: "/student-submit-homework/:id",
+    name: "StudentSubmitHomework",
+    component: StudentSubmitHomework,
+    meta: { title: "Hangulify - Soumettre devoir", requiresAuth: true },
+  },
 ];
 
 const router = createRouter({
