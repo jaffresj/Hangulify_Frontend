@@ -90,13 +90,13 @@ const routes = [
     path: "/courses-list",
     name: "CoursesList",
     component: CoursesList,
-    meta: { title: "Hangulify - Liste des cours", requiresAuth: true },
+    meta: { title: "Hangulify - Liste des cours" },
   },
   {
     path: "/course/:id",
     name: "CourseDetails",
     component: CourseDetails,
-    meta: { title: "Hangulify - Détails du cours", requiresAuth: true },
+    meta: { title: "Hangulify - Détails du cours" },
   },
   {
     path: "/student-manager",
@@ -108,7 +108,7 @@ const routes = [
     path: "/course-exercise/:id",
     name: "CourseExercise",
     component: CourseExercise,
-    meta: { title: "Hangulify - Exercice du cours", requiresAuth: true },
+    meta: { title: "Hangulify - Exercice du cours" },
   },
   {
     path: "/student-homework-list",
@@ -168,14 +168,14 @@ router.beforeEach((to, from, next) => {
                 next();
               })
               .catch(() => {
-                next("/login?message=session-expired");
+                next({ name: "Login", query: { message: "session-expired", redirect: to.fullPath } });
               });
           } else {
-            next("/restricted-access");
+            next({ name: "RestrictedAccess", query: { redirect: to.fullPath } });
           }
         })
         .catch(() => {
-          next("/restricted-access");
+          next({ name: "RestrictedAccess", query: { redirect: to.fullPath } });
         });
     } else {
       validateToken()
@@ -190,7 +190,7 @@ router.beforeEach((to, from, next) => {
             })
             .catch(() => {
               localStorage.clear();
-              next("/login?message=session-expired");
+              next({ name: "Login", query: { message: "session-expired", redirect: to.fullPath } });
             });
         });
     }

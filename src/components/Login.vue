@@ -90,7 +90,8 @@ export default {
 
         await this.userStore.fetchUser();
 
-        this.$router.push("/");
+        const redirect = this.$route.query.redirect || "/";
+        this.$router.push(redirect);
       } catch (error) {
         this.errorMessage = "Échec de la connexion. Veuillez vérifier vos identifiants.";
       } finally {

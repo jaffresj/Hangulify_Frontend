@@ -5,54 +5,64 @@
       <p>Chargement...</p>
     </div>
     <div v-else-if="homework">
-      <h3>{{ homework.title }}</h3>
-      <p>{{ homework.description }}</p>
-      <p>Date limite : {{ formatDate(homework.due_date) }}</p>
+      <div v-if="isPastDue">
+        <p>La date limite de rendu est dépassée. Vous ne pouvez plus rendre le devoir.</p>
+      </div>
+      <div v-else>
+        <h3>{{ homework.title }}</h3>
+        <p>{{ homework.description }}</p>
+        <p>Date limite : {{ formatDate(homework.due_date) }}</p>
 
-      <!-- Pour un exercice interactif, on affiche les questions -->
-      <div v-if="homework.exercise">
-        <p>Ceci est un exercice interactif. Veuillez répondre aux questions ci-dessous :</p>
-        <div 
-          v-for="(question, index) in homework.exercise.ExerciseQuestions" 
-          :key="question.id" 
-          class="question-item"
-        >
-          <p>{{ index + 1 }}. {{ question.question_text }}</p>
-          
-          <div v-if="question.question_type === 'text'">
-            <input 
-              v-model="answers[question.id]" 
-              type="text" 
-              placeholder="Votre réponse"
-            />
-          </div>
-          
-          <div v-else-if="question.question_type === 'multiple_choice'">
-            <div v-for="option in parseOptions(question.options)" :key="option">
-              <label>
-                <input 
-                  type="radio" 
-                  :name="'question-' + question.id" 
-                  :value="option" 
-                  v-model="answers[question.id]"
-                />
-                {{ option }}
-              </label>
+        <!-- Pour un exercice interactif, on affiche les questions -->
+        <div v-if="homework.exercise">
+          <p>Ceci est un exercice interactif. Veuillez répondre aux questions ci-dessous :</p>
+          <div 
+            v-for="(question, index) in homework.exercise.ExerciseQuestions" 
+            :key="question.id" 
+            class="question-item"
+          >
+            <p>{{ index + 1 }}. {{ question.question_text }}</p>
+            
+            <div v-if="question.question_type === 'text'">
+              <input 
+                v-model="answers[question.id]" 
+                type="text" 
+                placeholder="Votre réponse"
+              />
+            </div>
+            
+            <div v-else-if="question.question_type === 'multiple_choice'">
+              <div v-for="option in parseOptions(question.options)" :key="option">
+                <label>
+                  <input 
+                    type="radio" 
+                    :name="'question-' + question.id" 
+                    :value="option" 
+                    v-model="answers[question.id]"
+                  />
+                  {{ option }}
+                </label>
+              </div>
             </div>
           </div>
+          <button @click="submitInteractive">Soumettre vos réponses</button>
         </div>
-        <button @click="submitInteractive">Soumettre vos réponses</button>
-      </div>
 
-      <!-- Pour un devoir de document, on propose l'upload -->
-      <div v-else-if="homework.file_path">
-        <p>Ceci est un devoir document. Veuillez uploader votre document :</p>
-        <input type="file" accept="application/pdf" @change="handleFileUpload" />
-        <button @click="submitDocument">Soumettre le document</button>
+        <!-- Pour un devoir de document, on propose l'upload -->
+        <div v-else-if="homework.file_path">
+          <p>Ceci est un devoir document. Veuillez uploader votre document :</p>
+          <input type="file" accept="application/pdf" @change="handleFileUpload" />
+          <button @click="submitDocument">Soumettre le document</button>
+        </div>
       </div>
     </div>
     <div v-if="message" class="message success">{{ message }}</div>
     <div v-if="error" class="message error">{{ error }}</div>
+
+    <!-- Bouton pour revenir à la liste des devoirs -->
+    <div class="back-button">
+      <button @click="$router.push('/student-homework-list')">Retour à la liste des devoirs</button>
+    </div>
   </div>
 </template>
 
@@ -64,12 +74,19 @@ export default {
     return {
       homework: null,
       loading: false,
-      // On stocke les réponses dans un objet où la clé est l'id de la question
       answers: {},
       documentFile: null,
       message: '',
       error: ''
     };
+  },
+  computed: {
+    isPastDue() {
+      if (!this.homework || !this.homework.due_date) return false;
+      const dueDate = new Date(this.homework.due_date);
+      const now = new Date();
+      return now > dueDate;
+    }
   },
   methods: {
     async fetchHomework() {
@@ -82,7 +99,7 @@ export default {
         this.homework = response.data.homework;
       } catch (err) {
         console.error("Erreur lors de la récupération du devoir", err);
-        this.error = "Erreur lors de la récupération du devoir";
+        this.error = err.response.data.error;
       } finally {
         this.loading = false;
       }
@@ -91,6 +108,10 @@ export default {
       this.documentFile = event.target.files[0];
     },
     async submitInteractive() {
+      if (this.isPastDue) {
+        window.alert("La date limite est dépassée, vous ne pouvez plus soumettre ce devoir.");
+        return;
+      }
       this.message = '';
       this.error = '';
       const unanswered = this.homework.exercise.ExerciseQuestions.some(question => {
@@ -117,10 +138,14 @@ export default {
         this.message = response.data.message;
       } catch (err) {
         console.error("Erreur lors de la soumission interactive", err);
-        this.error = "Erreur lors de la soumission interactive";
+        this.error = err.response.data.error;
       }
     },
     async submitDocument() {
+      if (this.isPastDue) {
+        window.alert("La date limite est dépassée, vous ne pouvez plus soumettre ce devoir.");
+        return;
+      }
       this.message = '';
       this.error = '';
       if (!this.documentFile) {
@@ -144,7 +169,7 @@ export default {
         this.message = response.data.message;
       } catch (err) {
         console.error("Erreur lors de la soumission du document", err);
-        this.error = "Erreur lors de la soumission du document";
+        this.error = err.response.data.error;
       }
     },
     parseOptions(options) {
@@ -184,5 +209,13 @@ export default {
 .error {
   background-color: #f8d7da;
   color: #721c24;
+}
+.back-button {
+  margin-top: 20px;
+}
+.back-button button {
+  padding: 10px 20px;
+  font-size: 14px;
+  cursor: pointer;
 }
 </style>
