@@ -42,6 +42,14 @@
           </tbody>
         </table>
       </section>
+
+      <section>
+        <h2>Mode maintenance</h2>
+        <label>
+          <input type="checkbox" v-model="maintenanceMode" @change="toggleMaintenance" />
+          Activer le mode maintenance
+        </label>
+      </section>
     </div>
     <div v-else class="loading-container">
       <p>Vous n'avez pas accès à cette page.</p>
@@ -66,7 +74,8 @@
     data() {
       return {
         users: [],
-        courses: []
+        courses: [],
+        maintenanceMode: false
       };
     },
     methods: {
@@ -106,10 +115,22 @@
         } catch (error) {
           console.error("Erreur lors de la mise à jour du rôle de l'utilisateur", error);
         }
+      },
+      async fetchMaintenance() {
+        const res = await axios.get(`${process.env.VUE_APP_API_URL}/maintenance`);
+        this.maintenanceMode = res.data.maintenance;
+      },
+
+      async toggleMaintenance() {
+        await axios.post(`${process.env.VUE_APP_API_URL}/maintenance`, 
+          { maintenance: this.maintenanceMode },
+          { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } }
+        );
       }
     },
     mounted() {
       this.fetchUsers();
+      this.fetchMaintenance();
     },
     setup() {
       const userStore = useUserStore();

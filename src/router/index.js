@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from "vue-router";
 import axios from "axios";
+import { useUserStore } from "@/stores/userStore.js";
 
 import Accueil from "../components/Accueil.vue";
 import Login from "../components/Login.vue";
@@ -24,6 +25,7 @@ import ConditionsUtilisation from '@/components/ConditionsUtilisation.vue'
 import PolitiqueConfidentialite from '@/components/PolitiqueConfidentialite.vue'
 import Accessibilite from "@/components/Accessibilite.vue";
 import Cookies from "@/components/Cookies.vue";
+import Maintenance from "@/components/Maintenance.vue";
 
 const routes = [
   {
@@ -164,6 +166,12 @@ const routes = [
     component: Cookies,
     meta: { title: "Hangulify - Cookies", footer: true },
   },
+  {
+    path: "/maintenance",
+    name: "Maintenance",
+    component: Maintenance,
+    meta: { title: "Hangulify - Maintenance", footer: true },
+  },
 ];
 
 const router = createRouter({
@@ -199,64 +207,86 @@ router.beforeEach((to, from, next) => {
     );
   };
 
-  if (to.meta.requiresAuth) {
-    if (!token) {
-      hasTokenResponse()
-        .then((response) => {
-          if (response.data.hasRefreshToken) {
-            refreshToken()
+  const maintenance = () => {
+    return axios.get(
+      `${process.env.VUE_APP_API_URL}/maintenance`,
+      {},
+      { withCredentials: true }
+    );
+  };
+
+  maintenance()
+    .then((response) => {
+      const data = response.data;
+
+      const user = useUserStore().user;
+      console.log("Maintenance status:", data.maintenance);
+
+      
+      if ((user == null || user.role !== 'admin' && user.role !== 'superAdmin') && data.maintenance && to.name !== "Maintenance") {
+        next({ name: "Maintenance" });
+      }
+      else {
+        if (to.meta.requiresAuth) {
+          if (!token) {
+            hasTokenResponse()
               .then((response) => {
-                localStorage.setItem("token", response.data.token);
+                if (response.data.hasRefreshToken) {
+                  refreshToken()
+                    .then((response) => {
+                      localStorage.setItem("token", response.data.token);
+                      next();
+                    })
+                    .catch(() => {
+                      next({ name: "Login", query: { redirect: to.fullPath } });
+                    });
+                } else {
+                  next({ name: "RestrictedAccess", query: { redirect: to.fullPath } });
+                }
+              })
+              .catch(() => {
+                next({ name: "RestrictedAccess", query: { redirect: to.fullPath } });
+              });
+          } else {
+            validateToken()
+              .then(() => {
                 next();
               })
               .catch(() => {
-                next({ name: "Login", query: { redirect: to.fullPath } });
+                refreshToken()
+                  .then((response) => {
+                    localStorage.setItem("token", response.data.token);
+                    next();
+                  })
+                  .catch(() => {
+                    localStorage.clear();
+                    next({ name: "Login", query: { redirect: to.fullPath } });
+                  });
               });
-          } else {
-            next({ name: "RestrictedAccess", query: { redirect: to.fullPath } });
           }
-        })
-        .catch(() => {
-          next({ name: "RestrictedAccess", query: { redirect: to.fullPath } });
-        });
-    } else {
-      validateToken()
-        .then(() => {
-          next();
-        })
-        .catch(() => {
-          refreshToken()
-            .then((response) => {
-              localStorage.setItem("token", response.data.token);
-              next();
+        } else if ((to.path === "/login" || to.path === "/signup") && token) {
+          validateToken()
+            .then(() => {
+              const redirectPath = to.query.redirect ? to.query.redirect : "/";
+              next(redirectPath);
             })
             .catch(() => {
-              localStorage.clear();
-              next({ name: "Login", query: { redirect: to.fullPath } });
+              refreshToken()
+                .then((response) => {
+                  localStorage.setItem("token", response.data.token);
+                  const redirectPath = to.query.redirect ? to.query.redirect : "/";
+                  next(redirectPath);
+                })
+                .catch(() => {
+                  localStorage.clear();
+                  next();
+                });
             });
-        });
-    }
-  } else if ((to.path === "/login" || to.path === "/signup") && token) {
-    validateToken()
-      .then(() => {
-        const redirectPath = to.query.redirect ? to.query.redirect : "/";
-        next(redirectPath);
-      })
-      .catch(() => {
-        refreshToken()
-          .then((response) => {
-            localStorage.setItem("token", response.data.token);
-            const redirectPath = to.query.redirect ? to.query.redirect : "/";
-            next(redirectPath);
-          })
-          .catch(() => {
-            localStorage.clear();
-            next();
-          });
-      });
-  } else {
-    next();
-  }  
+        } else {
+          next();
+        }  
+      }
+    })
 });
 
 export default router;
