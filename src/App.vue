@@ -4,7 +4,9 @@
     <div v-else>
       <Header v-if="!$route.meta.hideHeader" />
       <TopHeaderLow v-else />
-      <router-view />
+      <router-view v-if="$route.meta.footer" class="main-step"/>
+      <router-view v-else/>
+      <Footer  v-if="$route.meta.footer" />
     </div>
   </div>
 </template>
@@ -14,12 +16,14 @@ import axios from "axios";
 import Header from "./components/Header.vue";
 import TopHeaderLow from "./components/TopHeaderLow.vue";
 import { useUserStore } from "@/stores/userStore";
+import Footer from "@/components/Footer.vue";
 
 export default {
   name: "App",
   components: {
     Header,
     TopHeaderLow,
+    Footer,
   },
   data() {
     return {
@@ -29,20 +33,10 @@ export default {
   },
   async mounted() {
     await this.checkApiStatus();
-
-    if (!this.apiUnavailable && this.$route.query.message === "session-expired") {
-      this.message = "Votre session a expiré. Veuillez vous reconnecter.";
-    }
   },
   watch: {
-    async $route(to) {
+    async $route() {
       await this.checkApiStatus();
-
-      if (!this.apiUnavailable && to.query.message === "session-expired") {
-        this.message = "Votre session a expiré. Veuillez vous reconnecter.";
-      } else {
-        this.message = null;
-      }
     },
   },
   methods: {
@@ -55,8 +49,6 @@ export default {
         if (!error.response) {
           this.apiUnavailable = true;
           this.message = "Le serveur est indisponible. Veuillez réessayer plus tard.";
-        } else if (error.response.status === 401) {
-          this.message = "Votre session a expiré. Veuillez vous reconnecter.";
         } else {
           this.message = "Une erreur est survenue. Veuillez réessayer.";
         }
@@ -71,3 +63,9 @@ export default {
   },
 };
 </script>
+
+<style scoped>
+.main-step {
+  min-height: calc(100vh - 191px);
+}
+</style>

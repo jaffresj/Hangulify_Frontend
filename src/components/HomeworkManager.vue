@@ -1,120 +1,46 @@
 <template>
-  <div class="homework-manager">
-    <h2>Gestion des travaux maison</h2>
+  <div class="homework-manager block-formB">
+    <h2 class="text-center">Gestion des travaux maison</h2>
 
     <!-- Formulaire d'assignation d'un nouveau devoir -->
     <div class="assignment-section">
       <h3>Assigner un nouveau devoir</h3>
-      <!-- On précise l'enctype pour l'upload de fichier -->
       <form @submit.prevent="assignHomework" class="assignment-form" enctype="multipart/form-data">
         <div class="form-group">
-          <input
-            v-model="newHomework.title"
-            placeholder="Titre du devoir"
-            class="input-field"
-            required
-          />
+          <input v-model="newHomework.title" placeholder="Titre du devoir" class="form-control" required />
         </div>
         <div class="form-group">
-          <textarea
-            v-model="newHomework.description"
-            placeholder="Description du devoir"
-            class="input-field"
-            required
-          ></textarea>
+          <textarea v-model="newHomework.description" placeholder="Description du devoir" class="form-control" required></textarea>
         </div>
         <div class="form-group">
-          <input
-            type="date"
-            v-model="newHomework.due_date"
-            class="input-field"
-            required
-          />
+          <input type="date" v-model="newHomework.due_date" class="form-control" required />
         </div>
-
-        <!-- Choix du type de contenu -->
         <div class="form-group">
-          <label>Type de contenu :</label>
-          <div class="radio-group">
-            <label>
-              <input
-                type="radio"
-                value="exercise"
-                v-model="newHomework.homeworkContentType"
-              />
-              Exercice
-            </label>
-            <label>
-              <input
-                type="radio"
-                value="document"
-                v-model="newHomework.homeworkContentType"
-              />
-              Document
-            </label>
-          </div>
-        </div>
-
-        <!-- Si l'option Exercice est sélectionnée -->
-        <div class="form-group" v-if="newHomework.homeworkContentType === 'exercise'">
-          <label>Choisir l'exercice :</label>
-          <select v-model="newHomework.exercise_id" class="input-field" required>
-            <option value="">Sélectionnez un exercice</option>
-            <option v-for="exercise in exercises" :key="exercise.id" :value="exercise.id">
-              {{ exercise.title }}
-            </option>
-          </select>
-        </div>
-
-        <!-- Si l'option Document est sélectionnée -->
-        <div class="form-group" v-if="newHomework.homeworkContentType === 'document'">
           <label>Choisir un document (PDF) :</label>
-          <input
-            type="file"
-            accept="application/pdf"
-            @change="handleDocumentUpload"
-            class="input-field"
-            required
-          />
+          <input type="file" accept="application/pdf" @change="handleDocumentUpload" class="form-control input-file" required />
         </div>
-
-        <!-- Sélection des étudiants -->
         <div class="form-group">
           <label>Étudiants :</label>
           <div v-if="students.length">
             <div v-for="student in students" :key="student.id" class="checkbox-group">
-              <input
-                type="checkbox"
-                :id="'student-' + student.id"
-                :value="student.id"
-                v-model="newHomework.student_ids"
-              />
-              <label :for="'student-' + student.id">
-                {{ student.username }} ({{ student.email }})
-              </label>
+              <input type="checkbox" :id="'student-' + student.id" :value="student.id" v-model="newHomework.student_ids" />
+              <label :for="'student-' + student.id">{{ student.username }} ({{ student.email }})</label>
             </div>
           </div>
           <div v-else>
             <p>Chargement des étudiants...</p>
           </div>
         </div>
-
-        <button type="submit" class="assign-btn">Assigner le devoir</button>
+        <button type="submit" class="btn btnSp">Assigner le devoir</button>
       </form>
-
-      <!-- Affichage des messages -->
       <div v-if="message" class="message success">{{ message }}</div>
       <div v-if="error" class="message error">{{ error }}</div>
     </div>
 
     <!-- Liste des devoirs assignés -->
     <div class="homework-list-section">
-      <h3>Liste des devoirs assignés</h3>
-      <input
-        v-model="searchQuery"
-        placeholder="Rechercher..."
-        class="search-bar"
-      />
+      <h3 class="text-center">Liste des devoirs assignés</h3>
+      <input v-model="searchQuery" placeholder="Rechercher..." class="form-control" />
       <div v-if="loadingHomeworks">
         <p>Chargement des devoirs...</p>
       </div>
@@ -126,6 +52,7 @@
             <th>Date limite</th>
             <th>Contenu</th>
             <th>Étudiant</th>
+            <th>Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -134,19 +61,81 @@
             <td>{{ homework.description }}</td>
             <td>{{ formatDate(homework.due_date) }}</td>
             <td>
-              <template v-if="homework.exercise">
-                {{ homework.exercise.title }}
-              </template>
-              <template v-else-if="homework.file_path">
-                <a :href="homework.file_path" target="_blank">Document PDF</a>
-              </template>
+              <a :href="homework.file_path" target="_blank" class="download-link">Télécharger le document</a>
             </td>
-            <td>
-              {{ homework.student.username }} ({{ homework.student.email }})
+            <td>{{ homework.student.username }} ({{ homework.student.email }})</td>
+            <td class="action-buttons">
+              <button @click="openEditForm(homework)" class="btn btn-secondary no-width">Modifier</button>
+              <button @click="deleteHomework(homework.id)" class="btn delete-btn no-width">Supprimer</button>
+              <button @click="fetchSubmissions(homework)" class="btn btn-secondary no-width">Voir les rendus</button>
             </td>
           </tr>
         </tbody>
       </table>
+    </div>
+
+    <!-- Rendus des élèves -->
+    <div class="submission-section" v-if="selectedSubmissions.length">
+      <h3>Rendus pour le devoir : {{ selectedHomeworkTitle }}</h3>
+      <table class="submissions-table">
+        <thead>
+          <tr>
+            <th>Étudiant</th>
+            <th>Fichier</th>
+            <th>Commentaire</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="submission in selectedSubmissions" :key="submission.id">
+            <td>{{ submission.student.username }} ({{ submission.student.email }})</td>
+            <td><a :href="submission.file_path" target="_blank">Télécharger</a></td>
+            <td>{{ submission.comment || 'Aucun' }}</td>
+            <td>
+              <button @click="openCommentForm(submission)" class="btn btn-secondary no-width">Ajouter/Modifier</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <button @click="selectedSubmissions = []" class="btn btn-secondary no-width">Fermer</button>
+    </div>
+
+    <!-- Modification du devoir -->
+    <div class="edit-homework-section" v-if="showEditForm">
+      <h3>Modifier le devoir</h3>
+      <form @submit.prevent="updateHomework" class="edit-form" enctype="multipart/form-data">
+        <div class="form-group">
+          <input v-model="editHomework.title" placeholder="Titre du devoir" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <textarea v-model="editHomework.description" placeholder="Description du devoir" class="form-control" required></textarea>
+        </div>
+        <div class="form-group">
+          <input type="date" v-model="editHomework.due_date" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label>Modifier le document :</label>
+          <input type="file" accept="application/pdf" @change="handleEditDocumentUpload" class="form-control  input-file" />
+        </div>
+        <div class="action-buttons">
+          <button type="submit" class="btn btnSp">Enregistrer les modifications</button>
+          <button type="button" @click="cancelEdit" class="btn btn-secondary btnSp">Annuler</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Commentaire sur une soumission -->
+    <div class="comment-section" v-if="showCommentForm">
+      <h3>Ajouter/Modifier le commentaire</h3>
+      <form @submit.prevent="submitComment" class="comment-form">
+        <div class="form-group">
+          <textarea v-model="commentData.comment" placeholder="Votre commentaire" class="form-control" required></textarea>
+        </div>
+        <div class="action-buttons">
+          <button type="submit" class="btn btnSp">Envoyer</button>
+          <button type="button" @click="cancelComment" class="btn btn-secondary btnSp">Annuler</button>
+        </div>
+      </form>
     </div>
   </div>
 </template>
@@ -160,16 +149,32 @@ export default {
     return {
       students: [],
       homeworks: [],
-      exercises: [],
       searchQuery: '',
       newHomework: {
         title: '',
         description: '',
         due_date: '',
-        homeworkContentType: 'exercise', // Valeur par défaut
-        exercise_id: '',
-        documentFile: null, // Pour stocker le fichier sélectionné
+        documentFile: null,
         student_ids: []
+      },
+      // Objet pour stocker les informations du devoir à modifier
+      editHomework: {
+        id: null,
+        title: '',
+        description: '',
+        due_date: '',
+        documentFile: null,
+      },
+      showEditForm: false,
+      // Pour afficher les rendus d'un devoir
+      selectedSubmissions: [],
+      selectedHomeworkTitle: '',
+      selectedHomework: null,
+      // Pour le formulaire de commentaire sur une soumission
+      showCommentForm: false,
+      commentData: {
+        submissionId: null,
+        comment: ''
       },
       message: '',
       error: '',
@@ -220,19 +225,6 @@ export default {
         this.loadingHomeworks = false;
       }
     },
-    async fetchExercises() {
-      try {
-        const response = await axios.get(
-          `${process.env.VUE_APP_API_URL}/professor/exercises`,
-          {
-            headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
-          }
-        );
-        this.exercises = response.data.exercises;
-      } catch (err) {
-        console.error("Erreur lors de la récupération des exercices :", err);
-      }
-    },
     handleDocumentUpload(event) {
       const file = event.target.files[0];
       this.newHomework.documentFile = file;
@@ -240,65 +232,39 @@ export default {
     async assignHomework() {
       this.message = '';
       this.error = '';
-
       if (!this.newHomework.student_ids.length) {
         this.error = "Veuillez sélectionner au moins un étudiant.";
         return;
       }
-      if (this.newHomework.homeworkContentType === 'exercise' && !this.newHomework.exercise_id) {
-        this.error = "Veuillez sélectionner un exercice.";
-        return;
-      }
-      if (this.newHomework.homeworkContentType === 'document' && !this.newHomework.documentFile) {
+      if (!this.newHomework.documentFile) {
         this.error = "Veuillez sélectionner un document.";
         return;
       }
-
       try {
-        let payload, config;
-        if (this.newHomework.homeworkContentType === 'document') {
-          payload = new FormData();
-          payload.append("title", this.newHomework.title);
-          payload.append("description", this.newHomework.description);
-          payload.append("due_date", this.newHomework.due_date);
-          payload.append("student_ids", JSON.stringify(this.newHomework.student_ids));
-          payload.append("exercise_id", "");
-          payload.append("document", this.newHomework.documentFile);
-          config = {
-            headers: {
-              Authorization: `Bearer ${localStorage.getItem('token')}`,
-              "Content-Type": "multipart/form-data"
-            }
-          };
-        } else {
-          payload = {
-            title: this.newHomework.title,
-            description: this.newHomework.description,
-            due_date: this.newHomework.due_date,
-            exercise_id: this.newHomework.exercise_id,
-            student_ids: this.newHomework.student_ids
-          };
-          config = {
-            headers: {
-              Authorization: `Bearer ${localStorage.getItem('token')}`,
-              "Content-Type": "application/json"
-            }
-          };
-        }
-
+        let payload = new FormData();
+        payload.append("title", this.newHomework.title);
+        payload.append("description", this.newHomework.description);
+        payload.append("due_date", this.newHomework.due_date);
+        payload.append("student_ids", JSON.stringify(this.newHomework.student_ids));
+        payload.append("sections[file]", this.newHomework.documentFile);
+        const config = {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem('token')}`,
+            "Content-Type": "multipart/form-data"
+          }
+        };
         const response = await axios.post(
           `${process.env.VUE_APP_API_URL}/professor/homeworks`,
           payload,
           config
         );
         this.message = response.data.message;
+        // Réinitialiser le formulaire d'assignation
         this.newHomework.title = '';
         this.newHomework.description = '';
         this.newHomework.due_date = '';
-        this.newHomework.exercise_id = '';
         this.newHomework.documentFile = null;
         this.newHomework.student_ids = [];
-        this.newHomework.homeworkContentType = 'exercise';
         this.fetchAssignedHomeworks();
       } catch (err) {
         console.error("Erreur lors de l'assignation du devoir :", err);
@@ -306,6 +272,133 @@ export default {
           err.response?.data?.error ||
           "Erreur lors de l'assignation du devoir";
       }
+    },
+    // Ouvrir le formulaire d'édition prérempli avec les infos du devoir sélectionné
+    openEditForm(homework) {
+      this.cancelComment();
+      this.selectedSubmissions = [];
+      this.editHomework.id = homework.id;
+      this.editHomework.title = homework.title;
+      this.editHomework.description = homework.description;
+      this.editHomework.due_date = homework.due_date ? homework.due_date.split('T')[0] : '';
+      this.editHomework.documentFile = null;
+      this.showEditForm = true;
+    },
+    handleEditDocumentUpload(event) {
+      const file = event.target.files[0];
+      this.editHomework.documentFile = file;
+    },
+    async updateHomework() {
+      this.message = '';
+      this.error = '';
+      try {
+        let payload = new FormData();
+        payload.append("title", this.editHomework.title);
+        payload.append("description", this.editHomework.description);
+        payload.append("due_date", this.editHomework.due_date);
+        if (this.editHomework.documentFile) {
+          payload.append("sections[file]", this.editHomework.documentFile);
+        }
+        const config = {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem('token')}`,
+            "Content-Type": "multipart/form-data"
+          }
+        };
+        const response = await axios.put(
+          `${process.env.VUE_APP_API_URL}/professor/homeworks/${this.editHomework.id}`,
+          payload,
+          config
+        );
+        this.message = response.data.message;
+        this.showEditForm = false;
+        this.editHomework = { id: null, title: '', description: '', due_date: '', documentFile: null };
+        this.fetchAssignedHomeworks();
+      } catch (err) {
+        console.error("Erreur lors de la mise à jour du devoir :", err);
+        this.error =
+          err.response?.data?.error ||
+          "Erreur lors de la mise à jour du devoir";
+      }
+    },
+    async deleteHomework(homeworkId) {
+      this.message = '';
+      this.error = '';
+      if (!confirm("Êtes-vous sûr de vouloir supprimer ce devoir ?")) return;
+      try {
+        const response = await axios.delete(
+          `${process.env.VUE_APP_API_URL}/professor/homeworks/${homeworkId}`,
+          {
+            headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
+          }
+        );
+        this.message = response.data.message;
+        this.fetchAssignedHomeworks();
+      } catch (err) {
+        console.error("Erreur lors de la suppression du devoir :", err);
+        this.error =
+          err.response?.data?.error ||
+          "Erreur lors de la suppression du devoir";
+      }
+    },
+    async fetchSubmissions(homework) {
+      this.message = '';
+      this.error = '';
+      try {
+        const response = await axios.get(
+          `${process.env.VUE_APP_API_URL}/professor/homeworks/${homework.id}/submissions`,
+          {
+            headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
+          }
+        );
+        this.selectedSubmissions = response.data.submissions;
+        this.selectedHomeworkTitle = homework.title;
+        this.selectedHomework = homework;
+      } catch (err) {
+        console.error("Erreur lors de la récupération des rendus :", err);
+        this.error =
+          err.response?.data?.error ||
+          "Erreur lors de la récupération des rendus";
+      }
+    },
+    // Ouvrir le formulaire pour ajouter/modifier un commentaire sur une soumission
+    openCommentForm(submission) {
+      this.commentData.submissionId = submission.id;
+      this.commentData.comment = submission.comment || '';
+      this.showCommentForm = true;
+    },
+    async submitComment() {
+      this.message = '';
+      this.error = '';
+      try {
+        const payload = { comment: this.commentData.comment };
+        const config = {
+          headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
+        };
+        const response = await axios.post(
+          `${process.env.VUE_APP_API_URL}/professor/homeworks/${this.commentData.submissionId}/comments`,
+          payload,
+          config
+        );
+        this.message = response.data.message;
+        this.showCommentForm = false;
+        this.commentData = { submissionId: null, comment: '' };
+        // Mettre à jour la liste des soumissions pour afficher le commentaire
+        this.fetchSubmissions(this.selectedHomework);
+      } catch (err) {
+        console.error("Erreur lors de l'envoi du commentaire :", err);
+        this.error =
+          err.response?.data?.error ||
+          "Erreur lors de l'envoi du commentaire";
+      }
+    },
+    cancelEdit() {
+      this.showEditForm = false;
+      this.editHomework = { id: null, title: '', description: '', due_date: '', documentFile: null };
+    },
+    cancelComment() {
+      this.showCommentForm = false;
+      this.commentData = { submissionId: null, comment: '' };
     },
     formatDate(dateStr) {
       const date = new Date(dateStr);
@@ -315,13 +408,11 @@ export default {
   mounted() {
     this.fetchStudents();
     this.fetchAssignedHomeworks();
-    this.fetchExercises();
   }
 };
 </script>
 
 <style scoped>
-/* Exemples de styles – à adapter selon vos besoins */
 .input-field {
   width: 100%;
   padding: 8px;
@@ -338,6 +429,17 @@ export default {
 .assign-btn:hover {
   background-color: #0056b3;
 }
+.cancel-btn {
+  margin-left: 10px;
+  background-color: #6c757d;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.cancel-btn:hover {
+  background-color: #5a6268;
+}
 .message {
   margin-top: 10px;
   padding: 8px;
@@ -350,5 +452,62 @@ export default {
 .error {
   background-color: #f8d7da;
   color: #721c24;
+}
+.action-btn {
+  margin: 2px;
+  padding: 4px 8px;
+  border: none;
+  cursor: pointer;
+}
+.edit-btn {
+  background-color: #ffc107;
+  color: white;
+}
+.edit-btn:hover {
+  background-color: #e0a800;
+}
+.delete-btn {
+  background-color: #dc3545;
+  color: white;
+}
+.delete-btn:hover {
+  background-color: #c82333;
+}
+.view-btn {
+  background-color: #17a2b8;
+  color: white;
+}
+.view-btn:hover {
+  background-color: #138496;
+}
+
+.input-file {
+  border: none !important;
+}
+
+td {
+  text-align: center;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.homeworks-table{
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.submissions-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.btnSp {
+  width: auto !important;
 }
 </style>

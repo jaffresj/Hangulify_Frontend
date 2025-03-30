@@ -1,7 +1,7 @@
 <template>
-  <div class="student-submit-homework">
-    <h2>Rendre le devoir</h2>
-    <div v-if="loading">
+  <div class="student-submit-homework block-formB">
+    <h2 class="text-center">Rendre le devoir</h2>
+    <div v-if="loading" class="loading-container">
       <p>Chargement...</p>
     </div>
     <div v-else-if="homework">
@@ -13,55 +13,21 @@
         <p>{{ homework.description }}</p>
         <p>Date limite : {{ formatDate(homework.due_date) }}</p>
 
-        <!-- Pour un exercice interactif, on affiche les questions -->
-        <div v-if="homework.exercise">
-          <p>Ceci est un exercice interactif. Veuillez répondre aux questions ci-dessous :</p>
-          <div 
-            v-for="(question, index) in homework.exercise.ExerciseQuestions" 
-            :key="question.id" 
-            class="question-item"
-          >
-            <p>{{ index + 1 }}. {{ question.question_text }}</p>
-            
-            <div v-if="question.question_type === 'text'">
-              <input 
-                v-model="answers[question.id]" 
-                type="text" 
-                placeholder="Votre réponse"
-              />
-            </div>
-            
-            <div v-else-if="question.question_type === 'multiple_choice'">
-              <div v-for="option in parseOptions(question.options)" :key="option">
-                <label>
-                  <input 
-                    type="radio" 
-                    :name="'question-' + question.id" 
-                    :value="option" 
-                    v-model="answers[question.id]"
-                  />
-                  {{ option }}
-                </label>
-              </div>
-            </div>
-          </div>
-          <button @click="submitInteractive">Soumettre vos réponses</button>
-        </div>
-
-        <!-- Pour un devoir de document, on propose l'upload -->
-        <div v-else-if="homework.file_path">
+        <div>
+          <a :href="homework.file_path" target="_blank" class="download-link">
+            Télécharger le fichier du devoir
+          </a>
           <p>Ceci est un devoir document. Veuillez uploader votre document :</p>
-          <input type="file" accept="application/pdf" @change="handleFileUpload" />
-          <button @click="submitDocument">Soumettre le document</button>
+          <input type="file" accept="application/pdf" @change="handleFileUpload" class="form-control input-file" />
+          <button @click="submitDocument" class="btn btnSp">Soumettre le document</button>
         </div>
       </div>
     </div>
     <div v-if="message" class="message success">{{ message }}</div>
     <div v-if="error" class="message error">{{ error }}</div>
 
-    <!-- Bouton pour revenir à la liste des devoirs -->
-    <div class="back-button">
-      <button @click="$router.push('/student-homework-list')">Retour à la liste des devoirs</button>
+    <div class="back-button btn-group">
+      <button class="btn btn-secondary no-width" @click="$router.push('/student-homework-list')">Retour à la liste des devoirs</button>
     </div>
   </div>
 </template>
@@ -99,47 +65,13 @@ export default {
         this.homework = response.data.homework;
       } catch (err) {
         console.error("Erreur lors de la récupération du devoir", err);
-        this.error = err.response.data.error;
+        this.error = err.response?.data?.error || "Erreur lors du chargement du devoir.";
       } finally {
         this.loading = false;
       }
     },
     handleFileUpload(event) {
       this.documentFile = event.target.files[0];
-    },
-    async submitInteractive() {
-      if (this.isPastDue) {
-        window.alert("La date limite est dépassée, vous ne pouvez plus soumettre ce devoir.");
-        return;
-      }
-      this.message = '';
-      this.error = '';
-      const unanswered = this.homework.exercise.ExerciseQuestions.some(question => {
-        const answer = this.answers[question.id];
-        return !answer || (typeof answer === "string" && answer.trim() === "");
-      });
-      if (unanswered) {
-        window.alert("Veuillez répondre à toutes les questions avant de soumettre l'exercice.");
-        return;
-      }
-      try {
-        const payload = {
-          homework_id: this.homework.id,
-          answers: Object.keys(this.answers).map(qId => ({
-            question_id: parseInt(qId),
-            response: this.answers[qId]
-          }))
-        };
-        const response = await axios.post(
-          `${process.env.VUE_APP_API_URL}/student/homeworks/${this.$route.params.id}/submit-interactive`,
-          payload,
-          { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } }
-        );
-        this.message = response.data.message;
-      } catch (err) {
-        console.error("Erreur lors de la soumission interactive", err);
-        this.error = err.response.data.error;
-      }
     },
     async submitDocument() {
       if (this.isPastDue) {
@@ -152,10 +84,11 @@ export default {
         this.error = "Veuillez sélectionner un document.";
         return;
       }
+
       try {
         const formData = new FormData();
         formData.append("homework_id", this.homework.id);
-        formData.append("document", this.documentFile);
+        formData.append("sections[file]", this.documentFile);
         const response = await axios.post(
           `${process.env.VUE_APP_API_URL}/student/homeworks/${this.$route.params.id}/submit`,
           formData,
@@ -169,14 +102,7 @@ export default {
         this.message = response.data.message;
       } catch (err) {
         console.error("Erreur lors de la soumission du document", err);
-        this.error = err.response.data.error;
-      }
-    },
-    parseOptions(options) {
-      try {
-        return options ? JSON.parse(options).map(opt => opt.trim()) : [];
-      } catch (e) {
-        return [];
+        this.error = err.response?.data?.error || "Erreur lors de la soumission.";
       }
     },
     formatDate(dateStr) {
@@ -191,31 +117,46 @@ export default {
 </script>
 
 <style scoped>
-.student-submit-homework {
+.block-formB {
   padding: 20px;
+  background-color: var(--background-color);
 }
-.question-item {
-  margin-bottom: 20px;
-}
-.message {
+
+.download-link {
+  display: inline-block;
   margin-top: 10px;
-  padding: 8px;
-  border-radius: 4px;
+  padding: 8px 12px;
+  background-color: var(--button-background);
+  color: var(--text-color2);
+  border-radius: 5px;
+  text-decoration: none;
 }
+
+.download-link:hover {
+  background-color: var(--button-hover);
+}
+
+.message {
+  margin-top: 15px;
+  padding: 10px;
+  border-radius: 5px;
+}
+
 .success {
   background-color: #d4edda;
   color: #155724;
 }
+
 .error {
   background-color: #f8d7da;
   color: #721c24;
 }
-.back-button {
-  margin-top: 20px;
+
+.btnSp {
+  margin-top: 10px;
 }
-.back-button button {
-  padding: 10px 20px;
-  font-size: 14px;
-  cursor: pointer;
+
+.input-file {
+  border: none !important;
 }
 </style>

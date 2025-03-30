@@ -15,64 +15,70 @@ import ProfesseurDashboard from "@/components/ProfesseurDashboard.vue";
 import CoursesList from "@/components/CoursesList.vue";
 import CourseDetails from "@/components/CourseDetails.vue";
 import StudentManager from "@/components/StudentManager.vue";
-import CourseExercise from "@/components/CourseExercise.vue";
 import StudentHomeworkList from "@/components/StudentHomeworkList.vue";
 import StudentSubmitHomework from "@/components/StudentSubmitHomework.vue";
+import About from "@/components/About.vue";
+import AdminDashboard from "@/components/AdminDashboard.vue";
+import MentionsLegales from '@/components/MentionsLegales.vue'
+import ConditionsUtilisation from '@/components/ConditionsUtilisation.vue'
+import PolitiqueConfidentialite from '@/components/PolitiqueConfidentialite.vue'
+import Accessibilite from "@/components/Accessibilite.vue";
+import Cookies from "@/components/Cookies.vue";
 
 const routes = [
   {
     path: "/",
     name: "Accueil",
     component: Accueil,
-    meta: { title: "Hangulify" },
+    meta: { title: "Hangulify", footer: true },
   },
   {
     path: "/login",
     name: "Login",
     component: Login,
-    meta: { title: "Hangulify - Connexion", hideHeader: true },
+    meta: { title: "Hangulify - Connexion", hideHeader: true, footer: false },
   },
   {
     path: "/signup",
     name: "Signup",
     component: Signup,
-    meta: { title: "Hangulify - Inscription", hideHeader: true },
+    meta: { title: "Hangulify - Inscription", hideHeader: true, footer: false },
   },
   {
     path: "/forgotPassword",
     name: "forgotPassword",
     component: ForgotPassword,
-    meta: { title: "Hangulify - Mot de passe oublié", hideHeader: true },
+    meta: { title: "Hangulify - Mot de passe oublié", hideHeader: true, footer: false },
   },
   {
     path: "/resetPassword",
     name: "resetPassword",
     component: ResetPassword,
-    meta: { title: "Hangulify - Réinitialiser mot de passe", hideHeader: true },
+    meta: { title: "Hangulify - Réinitialiser mot de passe", hideHeader: true, footer: false },
   },
   {
     path: "/:pathMatch(.*)*",
     name: "NotFound",
     component: NotFound,
-    meta: { title: "Hangulify - Page non trouvée", hideHeader: true },
+    meta: { title: "Hangulify - Page non trouvée", hideHeader: true, footer: false },
   },
   {
     path: "/verify-email",
     name: "VerifyEmail",
     component: VerifyEmail,
-    meta: { title: "Hangulify - Vérification email", hideHeader: true },
+    meta: { title: "Hangulify - Vérification email", hideHeader: true, footer: false },
   },
   {
     path: "/profile",
     name: "Profile",
     component: Profile,
-    meta: { title: "Hangulify - Profil", requiresAuth: true },
+    meta: { title: "Hangulify - Profil", requiresAuth: true, footer: true },
   },
   {
     path: "/restricted-access",
     name: "RestrictedAccess",
     component: RestrictedAccess,
-    meta: { title: "Hangulify - Accès restreint", hideHeader: true },
+    meta: { title: "Hangulify - Accès restreint", hideHeader: true, footer: false },
   },
   {
     path: "/delete-account",
@@ -90,37 +96,73 @@ const routes = [
     path: "/courses-list",
     name: "CoursesList",
     component: CoursesList,
-    meta: { title: "Hangulify - Liste des cours" },
+    meta: { title: "Hangulify - Liste des cours", footer: true },
   },
   {
     path: "/course/:id",
     name: "CourseDetails",
     component: CourseDetails,
-    meta: { title: "Hangulify - Détails du cours" },
+    meta: { title: "Hangulify - Détails du cours", footer: true },
   },
   {
     path: "/student-manager",
     name: "StudentManager",
     component: StudentManager,
-    meta: { title: "Hangulify - Gestion des étudiants", requiresAuth: true },
-  },
-  {
-    path: "/course-exercise/:id",
-    name: "CourseExercise",
-    component: CourseExercise,
-    meta: { title: "Hangulify - Exercice du cours" },
+    meta: { title: "Hangulify - Gestion des étudiants", requiresAuth: true, footer: true },
   },
   {
     path: "/student-homework-list",
     name: "StudentHomeworkList",
     component: StudentHomeworkList,
-    meta: { title: "Hangulify - Liste des devoirs", requiresAuth: true },
+    meta: { title: "Hangulify - Liste des devoirs", requiresAuth: true, footer: true },
   },
   {
     path: "/student-submit-homework/:id",
     name: "StudentSubmitHomework",
     component: StudentSubmitHomework,
-    meta: { title: "Hangulify - Soumettre devoir", requiresAuth: true },
+    meta: { title: "Hangulify - Soumettre devoir", requiresAuth: true, footer: true },
+  },
+  {
+    path: "/about",
+    name: "About",
+    component: About,
+    meta: { title: "Hangulify - À propos", footer: true },
+  },
+  {
+    path: "/admin-dashboard",
+    name: "AdminDashboard",
+    component: AdminDashboard,
+    meta: { title: "Hangulify - Tableau de bord admin", requiresAuth: true },
+  },
+  {
+    path: "/mentions-legales",
+    name: "MentionsLegales",
+    component: MentionsLegales,
+    meta: { title: "Hangulify - Mentions légales", footer: true },
+  },
+  {
+    path: "/conditions-utilisation",
+    name: "ConditionsUtilisation",
+    component: ConditionsUtilisation,
+    meta: { title: "Hangulify - Conditions d'utilisation", footer: true },
+  },
+  {
+    path: "/politique-confidentialite",
+    name: "PolitiqueConfidentialite",
+    component: PolitiqueConfidentialite,
+    meta: { title: "Hangulify - Politique de confidentialité", footer: true },
+  },
+  {
+    path: "/accessibilite",
+    name: "Accessibilite",
+    component: Accessibilite,
+    meta: { title: "Hangulify - Accessibilité", footer: true },
+  },
+  {
+    path: "/cookies",
+    name: "Cookies",
+    component: Cookies,
+    meta: { title: "Hangulify - Cookies", footer: true },
   },
 ];
 
@@ -168,7 +210,7 @@ router.beforeEach((to, from, next) => {
                 next();
               })
               .catch(() => {
-                next({ name: "Login", query: { message: "session-expired", redirect: to.fullPath } });
+                next({ name: "Login", query: { redirect: to.fullPath } });
               });
           } else {
             next({ name: "RestrictedAccess", query: { redirect: to.fullPath } });
@@ -190,20 +232,22 @@ router.beforeEach((to, from, next) => {
             })
             .catch(() => {
               localStorage.clear();
-              next({ name: "Login", query: { message: "session-expired", redirect: to.fullPath } });
+              next({ name: "Login", query: { redirect: to.fullPath } });
             });
         });
     }
   } else if ((to.path === "/login" || to.path === "/signup") && token) {
     validateToken()
       .then(() => {
-        next("/");
+        const redirectPath = to.query.redirect ? to.query.redirect : "/";
+        next(redirectPath);
       })
       .catch(() => {
         refreshToken()
           .then((response) => {
             localStorage.setItem("token", response.data.token);
-            next("/");
+            const redirectPath = to.query.redirect ? to.query.redirect : "/";
+            next(redirectPath);
           })
           .catch(() => {
             localStorage.clear();

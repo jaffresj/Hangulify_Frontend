@@ -11,13 +11,15 @@
       </button>
       <ul>
         <li><router-link to="/about">À propos</router-link></li>
-        <li><router-link to="/contact">Contact</router-link></li>
         <li><router-link to="/courses-list">Liste cours</router-link></li>
         <li v-if="user?.role === 'professeur'">
           <router-link to="/professeur-dashboard">Tableau de bord</router-link>
         </li>
         <li v-if="user?.role === 'etudiant'">
           <router-link to="/student-homework-list">List devoirs</router-link>
+        </li>
+        <li v-if="user?.role === 'admin' || user?.role === 'superAdmin'">
+          <router-link to="/admin-dashboard">Tableau de bord</router-link>
         </li>
       </ul>
     </nav>

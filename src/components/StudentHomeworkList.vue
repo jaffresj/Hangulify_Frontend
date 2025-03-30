@@ -1,49 +1,48 @@
 <template>
-    <div class="student-homework-list">
-      <h2>Mes devoirs</h2>
-      <div v-if="loading">
+    <div class="student-homeworks block-formB">
+      <h2 class="text-center">Mes devoirs assignés</h2>
+  
+      <div v-if="loading" class="loading-container">
         <p>Chargement des devoirs...</p>
       </div>
+  
       <div v-else>
-        <ul>
-          <li v-for="hw in homeworks" :key="hw.id">
+        <ul v-if="homeworks.length" class="homework-list">
+          <li v-for="hw in homeworks" :key="hw.id" class="homework-item">
             <h3>{{ hw.title }}</h3>
             <p>{{ hw.description }}</p>
-            <p>Date limite : {{ formatDate(hw.due_date) }}</p>
-            <p v-if="hw.exercise">
-              Type : Exercice - {{ hw.exercise.title }}
-            </p>
-            <p v-else-if="hw.file_path">
-              Type : Document
-            </p>
-            <button @click="goToSubmission(hw.id)">Rendre</button>
+            <p><strong>Date limite :</strong> {{ formatDate(hw.due_date) }}</p>
+            <div class="btn-group">
+              <router-link :to="`/student-submit-homework/${hw.id}`" class="btn">Soumettre</router-link>
+            </div>
           </li>
         </ul>
+  
+        <p v-else class="text-center">Aucun devoir assigné pour le moment.</p>
       </div>
     </div>
   </template>
   
   <script>
   import axios from 'axios';
+  
   export default {
-    name: "StudentHomeworkList",
+    name: 'StudentHomeworkList',
     data() {
       return {
         homeworks: [],
-        loading: false,
+        loading: true
       };
     },
     methods: {
       async fetchHomeworks() {
-        this.loading = true;
         try {
-          const response = await axios.get(
-            `${process.env.VUE_APP_API_URL}/student/homeworks`,
-            { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } }
-          );
-          this.homeworks = response.data.homeworks;
+          const res = await axios.get(`${process.env.VUE_APP_API_URL}/student/homeworks`, {
+            headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
+          });
+          this.homeworks = res.data.homeworks;
         } catch (error) {
-          console.error("Erreur lors de la récupération des devoirs", error);
+          console.error("Erreur lors de la récupération des devoirs :", error);
         } finally {
           this.loading = false;
         }
@@ -51,18 +50,52 @@
       formatDate(dateStr) {
         const date = new Date(dateStr);
         return date.toLocaleDateString();
-      },
-      goToSubmission(homeworkId) {
-        this.$router.push(`/student-submit-homework/${homeworkId}`);
-      },
+      }
     },
     mounted() {
       this.fetchHomeworks();
-    },
+    }
   };
   </script>
   
   <style scoped>
-  /* Ajoutez vos styles ici */
-  </style>
+  .block-formB {
+    padding: 20px;
+    background-color: var(--background-color);
+  }
   
+  .homework-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+  }
+  
+  .homework-item {
+    border: 1px solid var(--input-border);
+    background-color: var(--background-color);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    color: var(--text-color);
+    box-shadow: 0 2px 4px var(--box-shadow);
+  }
+  
+  .homework-item h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+  }
+  
+  .download-link {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 12px;
+    background-color: var(--button-background);
+    color: var(--text-color2);
+    border-radius: 5px;
+    text-decoration: none;
+  }
+  
+  .download-link:hover {
+    background-color: var(--button-hover);
+  }
+  </style>

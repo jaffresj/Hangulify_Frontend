@@ -1,19 +1,19 @@
 <template>
-  <div class="student-manager">
-    <h2>Gestion des étudiants</h2>
-    
-    <input v-model="searchQuery" placeholder="Rechercher un étudiant..." class="search-bar" />
-    
-    <ul>
-      <li v-for="student in filteredStudents" :key="student.id">
+  <div class="student-manager block-formB">
+    <h2 class="text-center">Gestion des étudiants</h2>
+
+    <input v-model="searchQuery" placeholder="Rechercher un étudiant..." class="form-control" />
+
+    <ul class="student-list">
+      <li v-for="student in filteredStudents" :key="student.id" class="student-item">
         {{ student.username }} ({{ student.email }})
-        <button @click="removeStudent(student.id)" class="remove-btn">Supprimer</button>
+        <button @click="removeStudent(student.id)" class="btn delete-btn btnSp">Supprimer</button>
       </li>
     </ul>
 
     <h3>Ajouter un étudiant</h3>
-    <input v-model="newStudentEmail" placeholder="Email de l'étudiant" class="input-email" />
-    <button @click="inviteStudent" class="invite-btn">Inviter</button>
+    <input v-model="newStudentEmail" placeholder="Email de l'étudiant" class="form-control input-invite" />
+    <button @click="inviteStudent" class="btn btnSp">Inviter</button>
   </div>
 </template>
 
@@ -49,6 +49,11 @@ export default {
     },
     async inviteStudent() {
       try {
+        if (!this.newStudentEmail) {
+          alert("Veuillez entrer un email valide.");
+          return;
+        }
+
         await axios.post(`${process.env.VUE_APP_API_URL}/professor/students/invite`,
           { email: this.newStudentEmail },
           { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } }
@@ -81,20 +86,38 @@ export default {
 .student-manager {
   padding: 20px;
 }
-.search-bar, .input-email {
-  width: 100%;
-  padding: 8px;
+
+.student-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 15px;
+  margin-bottom: 25px;
+}
+
+.student-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid var(--input-border);
+  border-radius: 5px;
   margin-bottom: 10px;
+  background-color: var(--background-color);
+  color: var(--text-color);
 }
-.invite-btn, .remove-btn {
-  background-color: #007bff;
-  color: white;
-  border: none;
-  padding: 8px 12px;
-  cursor: pointer;
-  margin-top: 10px;
+
+h2, h3 {
+  margin-bottom: 15px;
+  margin-top: 30px;
 }
-.invite-btn:hover, .remove-btn:hover {
-  background-color: #0056b3;
+
+.btnSp {
+  width: auto !important;
+}
+
+.input-invite {
+  box-sizing: border-box;
+  width: 100%;
+  margin-bottom: 10px;
 }
 </style>
