@@ -15,7 +15,6 @@ import DeleteAccount from "@/components/DeleteAccount.vue";
 import ProfesseurDashboard from "@/components/ProfesseurDashboard.vue";
 import CoursesList from "@/components/CoursesList.vue";
 import CourseDetails from "@/components/CourseDetails.vue";
-import StudentManager from "@/components/StudentManager.vue";
 import StudentHomeworkList from "@/components/StudentHomeworkList.vue";
 import StudentSubmitHomework from "@/components/StudentSubmitHomework.vue";
 import About from "@/components/About.vue";
@@ -92,7 +91,7 @@ const routes = [
     path: "/professeur-dashboard",
     name: "ProfesseurDashboard",
     component: ProfesseurDashboard,
-    meta: { title: "Hangulify - Tableau de bord", requiresAuth: true },
+    meta: { title: "Hangulify - Tableau de bord", requiresAuth: true, footer: true },
   },
   {
     path: "/courses-list",
@@ -105,12 +104,6 @@ const routes = [
     name: "CourseDetails",
     component: CourseDetails,
     meta: { title: "Hangulify - Détails du cours", footer: true },
-  },
-  {
-    path: "/student-manager",
-    name: "StudentManager",
-    component: StudentManager,
-    meta: { title: "Hangulify - Gestion des étudiants", requiresAuth: true, footer: true },
   },
   {
     path: "/student-homework-list",
@@ -170,7 +163,7 @@ const routes = [
     path: "/maintenance",
     name: "Maintenance",
     component: Maintenance,
-    meta: { title: "Hangulify - Maintenance", footer: true },
+    meta: { title: "Hangulify - Maintenance", footer: true, hideHeader: true },
   },
 ];
 
@@ -220,12 +213,15 @@ router.beforeEach((to, from, next) => {
       const data = response.data;
 
       const user = useUserStore().user;
-      console.log("Maintenance status:", data.maintenance);
 
       
-      if ((user == null || user.role !== 'admin' && user.role !== 'superAdmin') && data.maintenance && to.name !== "Maintenance") {
+      if ((user == null || (user.role !== 'admin' && user.role !== 'superAdmin')) &&
+          data.maintenance &&
+          data.pages.includes(to.name) &&
+          to.name !== "Maintenance") 
+        {
         next({ name: "Maintenance" });
-      }
+    }
       else {
         if (to.meta.requiresAuth) {
           if (!token) {

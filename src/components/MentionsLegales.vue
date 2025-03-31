@@ -10,7 +10,7 @@
 
     <h2>Hébergement</h2>
     <p>
-      Le site est hébergé par OVH SAS, 2 rue Kellermann, 59100 Roubaix, France.<br />
+      Le site est hébergé par OVH SAS, Strasbourg, France.<br />
       Site web : <a href="https://www.ovh.com" target="_blank">www.ovh.com</a>
     </p>
 
@@ -32,7 +32,7 @@ export default {
 .mentions-legales {
   max-width: 800px;
   margin: 2em auto;
-  padding: 0 1em;
   font-family: Arial, sans-serif;
+  padding: 30px;
 }
 </style>

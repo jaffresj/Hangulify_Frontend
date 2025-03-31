@@ -40,8 +40,8 @@
   .politique-confidentialite {
     max-width: 800px;
     margin: 2em auto;
-    padding: 0 1em;
     font-family: Arial, sans-serif;
+    padding: 30px;
   }
   </style>
   

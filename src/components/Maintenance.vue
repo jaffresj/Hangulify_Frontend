@@ -1,7 +1,7 @@
 <template>
     <div class="maintenance">
-      <h1>🚧 Site en maintenance</h1>
-      <p>Le site est momentanément indisponible. Merci de revenir plus tard.</p>
+      <h1>🚧 Page en maintenance</h1>
+      <p>La page est momentanément indisponible. Merci de revenir plus tard.</p>
     </div>
   </template>
   
@@ -14,8 +14,9 @@ export default {
   <style scoped>
   .maintenance {
     text-align: center;
-    margin-top: 100px;
-    max-height: calc(100vh - 131px);
+    padding: 30px;
+    padding-top: 90px;
+    min-height: calc(100vh - 170px);
   }
   </style>
   

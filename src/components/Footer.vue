@@ -18,14 +18,19 @@
   
   <style scoped>
   .footer {
-    background-color: #f8f8f8;
+    background-color: var(--background-color);
     padding: 1em;
     text-align: center;
+  }
+  .footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
   }
   .footer nav a {
     margin: 0 10px;
     text-decoration: none;
-    color: #333;
+    color: var(--text-color);
   }
   </style>
   

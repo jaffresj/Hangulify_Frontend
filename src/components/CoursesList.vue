@@ -1,7 +1,7 @@
 <template>
     <div class="block-formB">
       <h1 class="text-center">Liste des cours</h1>
-      <input v-model="searchQuery" @input="fetchCourses" placeholder="Rechercher un cours par titre ou professeur..." class="form-control" />
+      <input v-model="searchQuery" @input="fetchCourses" placeholder="Rechercher un cours par titre ou professeur..." class="form-control search-bar" />
       <div v-if="courses.length">
         <ul>
           <li v-for="course in courses" :key="course.id" class="course-item">
@@ -82,6 +82,8 @@
   ul {
     list-style-type: none;
     padding: 0;
+    max-height: 55vh;
+    overflow-y: auto;
   }
   
   .course-link p {

@@ -1,12 +1,14 @@
 <template>
   <div id="app">
     <p v-if="message" class="error-message">{{ message }}</p>
-    <div v-else>
+    <div v-else class="container">
       <Header v-if="!$route.meta.hideHeader" />
       <TopHeaderLow v-else />
-      <router-view v-if="$route.meta.footer" class="main-step"/>
-      <router-view v-else/>
-      <Footer  v-if="$route.meta.footer" />
+      <!-- Conteneur principal pour le contenu -->
+      <div :class="!$route.meta.hideHeader ? 'main-content' : ''">
+        <router-view :class="!$route.meta.hideHeader ? 'main-step header-sub' : ''" />
+      </div>
+      <Footer v-if="$route.meta.footer" />
     </div>
   </div>
 </template>
@@ -65,7 +67,24 @@ export default {
 </script>
 
 <style scoped>
-.main-step {
-  min-height: calc(100vh - 191px);
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;   
+  margin-bottom: 90px;
+}
+
+.header-sub {
+  margin-top: 80px !important;
 }
 </style>

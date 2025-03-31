@@ -4,7 +4,7 @@
       {{ showCreateCourseForm ? "Annuler" : "Créer un nouveau cours" }}
     </button>
 
-    <div v-if="showCreateCourseForm && !editingCourse" class="form-section">
+    <div v-if="showCreateCourseForm && !editingCourse" class="form-section create-course">
       <h3>Créer un cours</h3>
       <input v-model="newCourseForm.title" placeholder="Titre du cours" />
       <textarea v-model="newCourseForm.description" placeholder="Description"></textarea>
@@ -51,8 +51,10 @@
         <button @click="removeSection(index)">Supprimer la section</button>
       </div>
 
-      <button @click="addSection('create')">Ajouter une section</button>
-      <button @click="createCourse">Créer</button>
+      <div class="button-collone">
+        <button @click="addSection('create')">Ajouter une section</button>
+        <button @click="createCourse">Créer</button>
+      </div>
     </div>
 
     <ul v-if="!showCreateCourseForm">
@@ -113,9 +115,13 @@
         <button @click="removeSection(index, 'edit')">Supprimer la section</button>
       </div>
 
-      <button @click="addSection('edit')">Ajouter une section</button>
-      <button @click="updateCourse">Mettre à jour</button>
-      <button @click="cancelEditing">Annuler</button>
+      <div class="button-collone">
+        <button @click="addSection('edit')">Ajouter une section</button>
+        <div>
+          <button @click="updateCourse">Mettre à jour</button>
+          <button @click="cancelEditing">Annuler</button>
+        </div>
+      </div>
     </div>
   </div>
 </template>
@@ -350,8 +356,6 @@ export default {
 .course-manager-container {
   padding: 20px;
   background-color: var(--background-color);
-  border-radius: 10px;
-  box-shadow: 0 4px 8px var(--box-shadow);
 }
 
 .course-manager-container h3,
@@ -507,5 +511,16 @@ export default {
 
 .course-manager-container label {
   display: flex;
+}
+
+.create-course {
+  margin-top: 20px;
+}
+
+.button-collone {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 28px;
 }
 </style>

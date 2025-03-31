@@ -1,5 +1,5 @@
 <template>
-  <div class="center-all">
+  <div class="about-page">
     <div class="block-formB">
       <h1 class="text-center">A propos</h1>
       <p>
@@ -20,9 +20,8 @@ p {
   line-height: 1.6;
   margin-top: 20px;
 }
-
-.center-all {
-  height: calc(100vh - 131px);
+.about-page {
+  padding: 30px;
 }
 </style>
   

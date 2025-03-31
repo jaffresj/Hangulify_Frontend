@@ -30,7 +30,7 @@
           {{ mobileMenuOpen ? "close" : "menu" }}
         </span>
       </button>
-      <div class="auth-container" v-if="!isLoggedIn">
+      <div class="auth-container ffx-wrap" v-if="!isLoggedIn">
         <button @click="goToLogin" class="btn-hearder text-color2">Login</button>
         <button @click="goToSignup" class="btn-hearder text-color2">Signup</button>
       </div>
@@ -107,3 +107,9 @@ export default {
   },
 };
 </script>
+
+<style scoped>
+.ffx-wrap {
+  flex-wrap: wrap;
+}
+</style>

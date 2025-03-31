@@ -320,8 +320,9 @@ html, body {
   color: var(--text-color);
   box-shadow: 0 2px 5px var(--box-shadow);
   z-index: 1000;
-  position: sticky;
+  position: fixed;
   top: 0;
+  width: calc(100% - 40px);
 }
 
 .logo-link {
@@ -466,6 +467,18 @@ html, body {
   justify-content: space-between;
   align-items: center;
   gap: 20px;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--background-color);
+  border-radius: 5px;
+  padding: 10px;
+  box-shadow: 0 2px 5px var(--box-shadow);
+  width: 100%;
+  box-sizing: border-box;
 }
 
 

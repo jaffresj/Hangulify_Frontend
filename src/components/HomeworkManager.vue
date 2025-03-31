@@ -16,13 +16,16 @@
           <input type="date" v-model="newHomework.due_date" class="form-control" required />
         </div>
         <div class="form-group">
-          <label>Choisir un document (PDF) :</label>
+          <label>Choisir un document :</label>
           <input type="file" accept="application/pdf" @change="handleDocumentUpload" class="form-control input-file" required />
         </div>
         <div class="form-group">
           <label>Étudiants :</label>
-          <div v-if="students.length">
-            <div v-for="student in students" :key="student.id" class="checkbox-group">
+          <div v-if="!loadingStudents">
+            <div v-if="students.length === 0">
+              <p>Aucun étudiant disponible.</p>
+            </div>
+            <div v-else v-for="student in students" :key="student.id" class="checkbox-group">
               <input type="checkbox" :id="'student-' + student.id" :value="student.id" v-model="newHomework.student_ids" />
               <label :for="'student-' + student.id">{{ student.username }} ({{ student.email }})</label>
             </div>
@@ -178,7 +181,8 @@ export default {
       },
       message: '',
       error: '',
-      loadingHomeworks: false
+      loadingHomeworks: false,
+      loadingStudents: false
     };
   },
   computed: {
@@ -197,6 +201,7 @@ export default {
   },
   methods: {
     async fetchStudents() {
+      this.loadingStudents = true;
       try {
         const response = await axios.get(
           `${process.env.VUE_APP_API_URL}/professor/students`,
@@ -207,6 +212,8 @@ export default {
         this.students = response.data;
       } catch (err) {
         console.error("Erreur lors de la récupération des étudiants :", err);
+      } finally {
+        this.loadingStudents = false;
       }
     },
     async fetchAssignedHomeworks() {

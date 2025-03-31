@@ -34,9 +34,9 @@ export default {
 .cookies {
   max-width: 800px;
   margin: 2em auto;
-  padding: 0 1em;
   font-family: Arial, sans-serif;
-  color: #333;
+  color: var(--text-color);
+  padding: 30px;
 }
 .cookies h1 {
   text-align: center;
