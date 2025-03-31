@@ -1,0 +1,11 @@
+User-agent: *
+Disallow: /verify-email
+Disallow: /restricted-acces
+Disallow: /delete-account
+Disallow: /student-submit-homework/
+Disallow: /admin-dashboard
+Disallow: /restricted-access
+Disallow: /maintenance
+Allow: /
+
+Sitemap: https://www.hangulify.fr/sitemap.xml
