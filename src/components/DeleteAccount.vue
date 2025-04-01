@@ -1,24 +1,26 @@
 <template>
-    <div class="profile-page">
-      <h1>Suppression de compte</h1>
-      <p>
-        Pour supprimer votre compte, veuillez taper <strong>"SUPPRESSION COMPTE"</strong> dans le champ ci-dessous.
-      </p>
-      <input
-        type="text"
-        v-model="confirmationText"
-        placeholder="Entrez SUPPRESSION COMPTE"
-        class="form-control password-input"
-      />
-      <div class="btn-group">
-        <button @click="deleteAccount" :disabled="!isConfirmValid" class="btn delete-btn">
-          Supprimer mon compte
-        </button>
-        <button @click="$router.push('/profile')" class="btn btn-secondary">Annuler</button>
-      </div>
-      <div v-if="message" class="message" :class="{ error: isError }">{{ message }}</div>
+  <div class="profile-page">
+    <h1>{{ $t('deleteAccountPage.title') }}</h1>
+    <p>
+      {{ $t('deleteAccountPage.instruction') }}
+    </p>
+    <input
+      type="text"
+      v-model="confirmationText"
+      :placeholder="$t('deleteAccountPage.inputPlaceholder')"
+      class="form-control password-input"
+    />
+    <div class="btn-group">
+      <button @click="deleteAccount" :disabled="!isConfirmValid" class="btn delete-btn">
+        {{ $t('deleteAccountPage.deleteButton') }}
+      </button>
+      <button @click="$router.push('/profile')" class="btn btn-secondary">
+        {{ $t('deleteAccountPage.cancelButton') }}
+      </button>
     </div>
-  </template>
+    <div v-if="message" class="message" :class="{ error: isError }">{{ message }}</div>
+  </div>
+</template>
   
   <script>
   import axios from "axios";
@@ -35,7 +37,7 @@
     },
     computed: {
       isConfirmValid() {
-        return this.confirmationText === "SUPPRESSION COMPTE";
+        return this.confirmationText === this.$t('deleteAccountPage.confirmationValue');
       },
     },
     methods: {

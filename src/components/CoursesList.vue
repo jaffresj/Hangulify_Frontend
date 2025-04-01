@@ -1,14 +1,22 @@
 <template>
   <div class="block-formB">
-    <h1 class="text-center">Liste des cours</h1>
-    <input v-model="searchQuery" @input="goToPage(1)" placeholder="Rechercher un cours par titre ou professeur..." class="form-control search-bar" />
+    <h1 class="text-center">{{ $t('courseList.title') }}</h1>
+    <input
+      v-model="searchQuery"
+      @input="goToPage(1)"
+      :placeholder="$t('courseList.searchPlaceholder')"
+      class="form-control search-bar"
+    />
     <div v-if="courses.length">
       <ul>
         <li v-for="course in courses" :key="course.id" class="course-item">
           <router-link :to="`/course/${course.id}`" class="course-link">
             <h2>{{ course.title }}</h2>
             <p>{{ course.description }}</p>
-            <p><strong>Professeur :</strong> {{ course.professor.username }}</p>
+            <p>
+              <strong>{{ $t('courseList.professor') }}</strong>
+              {{ course.professor.username }}
+            </p>
           </router-link>
         </li>
       </ul>
@@ -21,7 +29,7 @@
       </div>
     </div>
     <div v-else class="text-center">
-      <p>Aucun cours disponible.</p>
+      <p>{{ $t('courseList.noCourses') }}</p>
     </div>
   </div>
 </template>

@@ -1,23 +1,23 @@
 <template>
   <div>
-    <section class="accessibilite">
-      <h1>Accessibilité</h1>
+    <section class="accessibility">
+      <h1>{{ $t('accessibility.title') }}</h1>
 
-      <p>
-        Nous nous engageons à rendre notre plateforme accessible à tous les utilisateurs, quel que soit leur niveau de capacité ou leur équipement.
-      </p>
+      <p>{{ $t('accessibility.intro') }}</p>
 
-      <h2>Principes suivis</h2>
+      <h2>{{ $t('accessibility.principlesTitle') }}</h2>
       <ul>
-        <li>Navigation claire avec un contraste suffisant pour tous les contenus.</li>
-        <li>Compatibilité avec les lecteurs d’écran et la navigation clavier.</li>
-        <li>Contenus structurés avec des balises sémantiques appropriées.</li>
+        <li>{{ $t('accessibility.principle1') }}</li>
+        <li>{{ $t('accessibility.principle2') }}</li>
+        <li>{{ $t('accessibility.principle3') }}</li>
       </ul>
 
-      <h2>Améliorations continues</h2>
+      <h2>{{ $t('accessibility.improvementsTitle') }}</h2>
       <p>
-        Nous travaillons en continu pour améliorer l’accessibilité. Si vous rencontrez un problème ou souhaitez nous faire une suggestion, vous pouvez nous écrire à
-        <a href="mailto:support@hangulify.fr">support@hangulify.fr</a>.
+        {{ $t('accessibility.improvementsText') }}
+        <a :href="'mailto:' + $t('accessibility.contactEmail')">
+          {{ $t('accessibility.contactEmail') }}
+        </a>.
       </p>
     </section>
   </div>
@@ -30,31 +30,31 @@ export default {
 </script>
 
 <style scoped>
-.accessibilite {
+.accessibility {
   max-width: 800px;
   margin: 2em auto;
   font-family: Arial, sans-serif;
   color: var(--text-color);
   padding: 30px;
 }
-.accessibilite h1 {
+.accessibility h1 {
   text-align: center;
   margin-bottom: 1em;
   font-size: 2em;
 }
-.accessibilite h2 {
+.accessibility h2 {
   margin-top: 1.5em;
   margin-bottom: 0.5em;
   font-size: 1.5em;
 }
-.accessibilite p {
+.accessibility p {
   line-height: 1.6;
 }
-.accessibilite ul {
+.accessibility ul {
   padding-left: 1.2em;
   line-height: 1.6;
 }
-.accessibilite a {
+.accessibility a {
   color: #0066cc;
   text-decoration: underline;
 }

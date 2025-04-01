@@ -1,23 +1,15 @@
 <template>
-  <section class="mentions-legales">
-    <h1>Mentions Légales</h1>
+  <section class="legal-notice">
+    <h1>{{ $t('legalNotice.title') }}</h1>
 
-    <h2>Éditeur du site</h2>
-    <p>
-      Ce site est édité par un particulier sous le pseudonyme “Juju”.<br />
-      Contact : <a href="mailto:support@hangulify.fr">support@hangulify.fr</a>
-    </p>
+    <h2>{{ $t('legalNotice.publisherTitle') }}</h2>
+    <p v-html="$t('legalNotice.publisherText')"></p>
 
-    <h2>Hébergement</h2>
-    <p>
-      Le site est hébergé par OVH SAS, Strasbourg, France.<br />
-      Site web : <a href="https://www.ovh.com" target="_blank">www.ovh.com</a>
-    </p>
+    <h2>{{ $t('legalNotice.hostingTitle') }}</h2>
+    <p v-html="$t('legalNotice.hostingText')"></p>
 
-    <h2>Confidentialité</h2>
-    <p>
-      L’éditeur n’est pas tenu de publier son identité publiquement, mais ses coordonnées sont communiquées à l’hébergeur et aux autorités compétentes en cas de demande légale.
-    </p>
+    <h2>{{ $t('legalNotice.privacyTitle') }}</h2>
+    <p>{{ $t('legalNotice.privacyText') }}</p>
   </section>
 </template>
 
@@ -29,7 +21,7 @@ export default {
 </script>
 
 <style scoped>
-.mentions-legales {
+.legal-notice {
   max-width: 800px;
   margin: 2em auto;
   font-family: Arial, sans-serif;

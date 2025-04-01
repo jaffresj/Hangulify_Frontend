@@ -2,60 +2,64 @@
   <div class="center-all">
     <div class="block-form1">
       <form @submit.prevent="handleSignup">
-        <h1 class="text-form text-center">Créer un compte</h1>
+        <h1 class="text-form text-center">{{ $t('signupPage.title') }}</h1>
         <div class="form-group-c">
-          <label for="email">Email</label>
+          <label for="email">{{ $t('signupPage.emailLabel') }}</label>
           <input
             type="email"
             id="email"
             class="form-control"
             v-model="email"
-            placeholder="Entrez votre adresse email"
+            :placeholder="$t('signupPage.emailPlaceholder')"
             required
           />
           <p class="info-text">
-            Deux comptes ne peuvent pas être créés avec la même adresse email.
+            {{ $t('signupPage.emailInfo') }}
           </p>
         </div>
         <div class="form-group-c">
-          <label for="username">Nom d'utilisateur</label>
+          <label for="username">{{ $t('signupPage.usernameLabel') }}</label>
           <input
             type="text"
             id="username"
             class="form-control"
             v-model="username"
-            placeholder="Choisissez un nom d'utilisateur"
+            :placeholder="$t('signupPage.usernamePlaceholder')"
             required
           />
         </div>
         <div class="form-group-c">
-          <label for="password">Mot de passe</label>
-            <div class="password-input-wrapper">
-              <input
-                :type="showPassword ? 'text' : 'password'"
-                class="form-control password-input"
-                id="password"
-                v-model="password"
-            placeholder="Créez un mot de passe"
-                required
-              />
-              <button type="button" class="toggle-password" @click="togglePasswordVisibility">
-                <span v-if="showPassword"><span class="material-symbols-outlined color-logo-btn">visibility</span></span>
-                <span v-else><span class="material-symbols-outlined color-logo-btn">visibility_off</span></span>
-              </button>
-            </div>
+          <label for="password">{{ $t('signupPage.passwordLabel') }}</label>
+          <div class="password-input-wrapper">
+            <input
+              :type="showPassword ? 'text' : 'password'"
+              class="form-control password-input"
+              id="password"
+              v-model="password"
+              :placeholder="$t('signupPage.passwordPlaceholder')"
+              required
+            />
+            <button type="button" class="toggle-password" @click="togglePasswordVisibility">
+              <span v-if="showPassword">
+                <span class="material-symbols-outlined color-logo-btn">visibility</span>
+              </span>
+              <span v-else>
+                <span class="material-symbols-outlined color-logo-btn">visibility_off</span>
+              </span>
+            </button>
+          </div>
         </div>
         <div class="form-group-c">
-          <label for="role">Rôle</label>
+          <label for="role">{{ $t('signupPage.roleLabel') }}</label>
           <select
             id="role"
             class="form-control"
             v-model="role"
             required
           >
-            <option value="" disabled>Choisissez un rôle</option>
-            <option value="etudiant">Étudiant</option>
-            <option value="professeur">Professeur</option>
+            <option value="" disabled>{{ $t('signupPage.roleDefault') }}</option>
+            <option value="etudiant">{{ $t('signupPage.roleStudent') }}</option>
+            <option value="professeur">{{ $t('signupPage.roleTeacher') }}</option>
           </select>
         </div>
         <div v-if="errorMessage" class="size-12 text-center" style="color: red;">
@@ -63,12 +67,12 @@
         </div>
         <div class="form-group btn-group">
           <button type="submit" class="btn text-color2" :disabled="isLoading">
-            <span v-if="isLoading">Chargement...</span>
-            <span v-else>S'inscrire</span>
+            <span v-if="isLoading">{{ $t('signupPage.loadingText') }}</span>
+            <span v-else>{{ $t('signupPage.signupButton') }}</span>
           </button>
         </div>
         <div class="text-center size-12">
-          <a href="/login">Vous avez déjà un compte ? Connectez-vous</a>
+          <a href="/login">{{ $t('signupPage.alreadyHaveAccount') }}</a>
         </div>
       </form>
     </div>

@@ -4,12 +4,14 @@ import App from "./App.vue";
 import router from "./router";
 import { useUserStore } from "@/stores/userStore";
 import "./assets/global.css";
-
+import i18n from "./i18n";
 
 async function initializeApp() {
   const app = createApp(App);
+
   app.use(createPinia());
   app.use(router);
+  app.use(i18n); 
 
   const userStore = useUserStore();
   await userStore.autoLogin();

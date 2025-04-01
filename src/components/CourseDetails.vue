@@ -2,15 +2,17 @@
   <div class="block-formB">
     <div v-if="errorMessage" class="text-center">
       <p class="message error">{{ errorMessage }}</p>
-      <button class="btn" @click="$router.go(-1)">Retour</button>
+      <button class="btn" @click="$router.go(-1)">{{ $t('courseDetails.back') }}</button>
     </div>
     <div v-else>
-      <button class="btn btn-secondary no-width" @click="$router.go(-1)">Retour</button>
-      <p><strong>Professeur :</strong> {{ course.professor.username }}</p>
+      <button class="btn btn-secondary no-width" @click="$router.go(-1)">{{ $t('courseDetails.back') }}</button>
+      <p>
+        <strong>{{ $t('courseDetails.professor') }}</strong> {{ course.professor.username }}
+      </p>
       <h1 class="text-center">{{ course.title }}</h1>
       <p>{{ course.description }}</p>
 
-      <h2>Contenu du cours</h2>
+      <h2>{{ $t('courseDetails.courseContent') }}</h2>
       <div v-if="course.sections.length > 0">
         <div
           v-for="(section, index) in course.sections"
@@ -24,7 +26,7 @@
             <img
               v-if="section.file_type.includes('image')"
               :src="section.file_path"
-              alt="Image du cours"
+              alt="Course image"
               class="course-image"
             />
             <audio
@@ -38,12 +40,12 @@
               target="_blank"
               class="download-link"
             >
-              Télécharger le fichier ({{ section.file_type }})
+              Download file ({{ section.file_type }})
             </a>
           </div>
         </div>
       </div>
-      <p v-else>Aucune section disponible.</p>
+      <p v-else>{{ $t('courseDetails.noSection') }}</p>
     </div>
   </div>
 </template>

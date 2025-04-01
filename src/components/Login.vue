@@ -3,32 +3,36 @@
     <div class="center-all">
       <div class="block-form1">
         <form @submit.prevent="handleLogin">
-          <h1 class="text-form text-center">Connexion</h1>
+          <h1 class="text-form text-center">{{ $t('loginPage.title') }}</h1>
           <div class="form-group-c">
-            <label for="email">Email</label>
+            <label for="email">{{ $t('loginPage.emailLabel') }}</label>
             <input
               type="email"
               class="form-control"
               id="email"
               v-model="email"
-              placeholder="Entrez votre adresse email"
+              :placeholder="$t('loginPage.emailPlaceholder')"
               required
             />
           </div>
           <div class="form-group-c">
-            <label for="password">Mot de passe</label>
+            <label for="password">{{ $t('loginPage.passwordLabel') }}</label>
             <div class="password-input-wrapper">
               <input
                 :type="showPassword ? 'text' : 'password'"
                 class="form-control password-input"
                 id="password"
                 v-model="password"
-                placeholder="Entrez votre mot de passe"
+                :placeholder="$t('loginPage.passwordPlaceholder')"
                 required
               />
               <button type="button" class="toggle-password" @click="togglePasswordVisibility">
-                <span v-if="showPassword"><span class="material-symbols-outlined color-logo-btn">visibility</span></span>
-                <span v-else><span class="material-symbols-outlined color-logo-btn">visibility_off</span></span>
+                <span v-if="showPassword">
+                  <span class="material-symbols-outlined color-logo-btn">visibility</span>
+                </span>
+                <span v-else>
+                  <span class="material-symbols-outlined color-logo-btn">visibility_off</span>
+                </span>
               </button>
             </div>
           </div>
@@ -37,8 +41,8 @@
           </div>
           <div class="form-group btn-group">
             <button type="submit" class="btn text-color2" :disabled="isLoading">
-              <span v-if="isLoading">Chargement...</span>
-              <span v-else>Se connecter</span>
+              <span v-if="isLoading">{{ $t('loginPage.loadingText') }}</span>
+              <span v-else>{{ $t('loginPage.loginButton') }}</span>
             </button>
             <button
               type="button"
@@ -46,11 +50,11 @@
               @click="goToSignup"
               :disabled="isLoading"
             >
-              Créer un compte
+              {{ $t('loginPage.signupButton') }}
             </button>
           </div>
           <div class="text-center size-12">
-            <a class="form-link" href="forgotPassword">Mot de passe oublié</a>
+            <a class="form-link" href="forgotPassword">{{ $t('loginPage.forgotPassword') }}</a>
           </div>
         </form>
       </div>

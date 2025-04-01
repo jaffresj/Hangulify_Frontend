@@ -1,32 +1,32 @@
 <template>
   <section class="conditions-utilisation">
-    <h1>Conditions d’Utilisation</h1>
+    <h1>{{ $t('terms.title') }}</h1>
 
-    <h2>1. Introduction</h2>
+    <h2>{{ $t('terms.introductionTitle') }}</h2>
     <p>
-      L’utilisation de notre plateforme implique l’acceptation pleine et entière des présentes conditions. Si vous ne les acceptez pas, merci de ne pas utiliser nos services.
+      {{ $t('terms.introductionText') }}
     </p>
 
-    <h2>2. Description du service</h2>
+    <h2>{{ $t('terms.serviceDescriptionTitle') }}</h2>
     <p>
-      Notre plateforme permet aux étudiants et enseignants d’accéder à des cours, de déposer ou corriger des devoirs, et de communiquer de manière sécurisée.
+      {{ $t('terms.serviceDescriptionText') }}
     </p>
 
-    <h2>3. Règles de bonne conduite</h2>
+    <h2>{{ $t('terms.codeOfConductTitle') }}</h2>
     <ul>
-      <li>Utiliser la plateforme dans le respect des lois françaises.</li>
-      <li>Ne pas perturber le fonctionnement du service (spam, intrusion, etc.).</li>
-      <li>Respecter les autres utilisateurs (pas de propos offensants).</li>
+      <li>{{ $t('terms.codeOfConductItem1') }}</li>
+      <li>{{ $t('terms.codeOfConductItem2') }}</li>
+      <li>{{ $t('terms.codeOfConductItem3') }}</li>
     </ul>
 
-    <h2>4. Comptes utilisateurs</h2>
+    <h2>{{ $t('terms.userAccountsTitle') }}</h2>
     <p>
-      Les comptes sont personnels. Vous êtes responsable de la sécurité de vos identifiants. En cas de suspicion d’usage frauduleux, contactez-nous rapidement.
+      {{ $t('terms.userAccountsText') }}
     </p>
 
-    <h2>5. Suspension de compte</h2>
+    <h2>{{ $t('terms.accountSuspensionTitle') }}</h2>
     <p>
-      En cas de non-respect des règles, nous nous réservons le droit de suspendre ou supprimer votre accès à la plateforme.
+      {{ $t('terms.accountSuspensionText') }}
     </p>
   </section>
 </template>
@@ -44,7 +44,7 @@ export default {
   margin: 2em auto;
   font-family: Arial, sans-serif;
   color: var(--text-color);
-  padding: 30px;
+  padding: 30px 30px 0 30px;
 }
 .conditions-utilisation h1 {
   text-align: center;

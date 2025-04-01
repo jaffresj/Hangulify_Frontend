@@ -1,9 +1,9 @@
 <template>
   <div class="restricted-access">
     <div class="rest-access-block">
-      <h1>Accès restreint</h1>
-      <p>Vous n'avez pas les permissions nécessaires pour accéder à cette page.</p>
-      <button @click="goToLogin" class="btn">Aller à la connexion</button>
+      <h1>{{ $t('restrictedAccess.title') }}</h1>
+      <p>{{ $t('restrictedAccess.message') }}</p>
+      <button @click="goToLogin" class="btn">{{ $t('restrictedAccess.button') }}</button>
     </div>
   </div>
 </template>

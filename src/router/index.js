@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from "vue-router";
 import axios from "axios";
 import { useUserStore } from "@/stores/userStore.js";
+import i18n from '@/i18n';
 
 import Accueil from "../components/Accueil.vue";
 import Login from "../components/Login.vue";
@@ -31,139 +32,139 @@ const routes = [
     path: "/",
     name: "Accueil",
     component: Accueil,
-    meta: { title: "Hangulify", footer: true },
+    meta: { title: "homePage.welcomeTitleSingle", footer: true },
   },
   {
     path: "/login",
     name: "Login",
     component: Login,
-    meta: { title: "Hangulify - Connexion", hideHeader: true, footer: false },
+    meta: { title: "loginPage.title", hideHeader: true, footer: false },
   },
   {
     path: "/signup",
     name: "Signup",
     component: Signup,
-    meta: { title: "Hangulify - Inscription", hideHeader: true, footer: false },
+    meta: { title: "signupPage.title", hideHeader: true, footer: false },
   },
   {
     path: "/forgotPassword",
     name: "forgotPassword",
     component: ForgotPassword,
-    meta: { title: "Hangulify - Mot de passe oublié", hideHeader: true, footer: false },
+    meta: { title: "forgotPasswordPage.title", hideHeader: true, footer: false },
   },
   {
     path: "/resetPassword",
     name: "resetPassword",
     component: ResetPassword,
-    meta: { title: "Hangulify - Réinitialiser mot de passe", hideHeader: true, footer: false },
+    meta: { title: "resetPasswordPage.title", hideHeader: true, footer: false },
   },
   {
     path: "/:pathMatch(.*)*",
     name: "NotFound",
     component: NotFound,
-    meta: { title: "Hangulify - Page non trouvée", hideHeader: true, footer: false },
+    meta: { title: "error404.title", hideHeader: true, footer: false },
   },
   {
     path: "/verify-email",
     name: "VerifyEmail",
     component: VerifyEmail,
-    meta: { title: "Hangulify - Vérification email", hideHeader: true, footer: false },
+    meta: { title: "accountVerification.title", hideHeader: true, footer: false },
   },
   {
     path: "/profile",
     name: "Profile",
     component: Profile,
-    meta: { title: "Hangulify - Profil", requiresAuth: true, footer: true },
+    meta: { title: "profilePage.title", requiresAuth: true, footer: true },
   },
   {
     path: "/restricted-access",
     name: "RestrictedAccess",
     component: RestrictedAccess,
-    meta: { title: "Hangulify - Accès restreint", hideHeader: true, footer: false },
+    meta: { title: "restrictedAccess.title", hideHeader: true, footer: false },
   },
   {
     path: "/delete-account",
     name: "DeleteAccount",
     component: DeleteAccount,
-    meta: { title: "Hangulify - Supprimer compte", requiresAuth: true },
+    meta: { title: "deleteAccountPage.title", requiresAuth: true },
   },
   {
     path: "/professeur-dashboard",
     name: "ProfesseurDashboard",
     component: ProfesseurDashboard,
-    meta: { title: "Hangulify - Tableau de bord", requiresAuth: true, footer: true },
+    meta: { title: "header.teacherDashboard", requiresAuth: true, footer: true },
   },
   {
     path: "/courses-list",
     name: "CoursesList",
     component: CoursesList,
-    meta: { title: "Hangulify - Liste des cours", footer: true },
+    meta: { title: "courseList.title", footer: true },
   },
   {
     path: "/course/:id",
     name: "CourseDetails",
     component: CourseDetails,
-    meta: { title: "Hangulify - Détails du cours", footer: true },
+    meta: { title: "courseDetails.courseContent", footer: true },
   },
   {
     path: "/student-homework-list",
     name: "StudentHomeworkList",
     component: StudentHomeworkList,
-    meta: { title: "Hangulify - Liste des devoirs", requiresAuth: true, footer: true },
+    meta: { title: "studentHomeworks.title", requiresAuth: true, footer: true },
   },
   {
     path: "/student-submit-homework/:id",
     name: "StudentSubmitHomework",
     component: StudentSubmitHomework,
-    meta: { title: "Hangulify - Soumettre devoir", requiresAuth: true, footer: true },
+    meta: { title: "studentSubmitHomework.title", requiresAuth: true, footer: true },
   },
   {
     path: "/about",
     name: "About",
     component: About,
-    meta: { title: "Hangulify - À propos", footer: true },
+    meta: { title: "aboutPage.title", footer: true },
   },
   {
     path: "/admin-dashboard",
     name: "AdminDashboard",
     component: AdminDashboard,
-    meta: { title: "Hangulify - Tableau de bord admin", requiresAuth: true },
+    meta: { title: "header.adminDashboard", requiresAuth: true },
   },
   {
-    path: "/mentions-legales",
+    path: "/legal-notice",
     name: "MentionsLegales",
     component: MentionsLegales,
-    meta: { title: "Hangulify - Mentions légales", footer: true },
+    meta: { title: "legalNotice.title", footer: true },
   },
   {
-    path: "/conditions-utilisation",
+    path: "/terms-of-use",
     name: "ConditionsUtilisation",
     component: ConditionsUtilisation,
-    meta: { title: "Hangulify - Conditions d'utilisation", footer: true },
+    meta: { title: "terms.title", footer: true },
   },
   {
-    path: "/politique-confidentialite",
+    path: "/privacy-policy",
     name: "PolitiqueConfidentialite",
     component: PolitiqueConfidentialite,
-    meta: { title: "Hangulify - Politique de confidentialité", footer: true },
+    meta: { title: "privacyPolicy.title", footer: true },
   },
   {
-    path: "/accessibilite",
+    path: "/accessibility",
     name: "Accessibilite",
     component: Accessibilite,
-    meta: { title: "Hangulify - Accessibilité", footer: true },
+    meta: { title: "accessibility.title", footer: true },
   },
   {
     path: "/cookies",
     name: "Cookies",
     component: Cookies,
-    meta: { title: "Hangulify - Cookies", footer: true },
+    meta: { title: "cookies.title", footer: true },
   },
   {
     path: "/maintenance",
     name: "Maintenance",
     component: Maintenance,
-    meta: { title: "Hangulify - Maintenance", footer: true, hideHeader: true },
+    meta: { title: "maintenance.title", footer: true, hideHeader: true },
   },
 ];
 
@@ -173,7 +174,12 @@ const router = createRouter({
 });
 
 router.beforeEach((to, from, next) => {
-  document.title = to.meta.title || "Hangulify";
+  const title = to.meta.title;
+  if (title) {
+    document.title = "Hangulify - " + i18n.global.t(title);
+  } else {
+    document.title = "Hangulify";
+  }
   document.hideHeader = to.meta.hideHeader || false;
 
   const token = localStorage.getItem("token");

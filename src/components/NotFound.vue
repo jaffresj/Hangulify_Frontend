@@ -1,12 +1,12 @@
 <template>
-    <div id="404-page">
-        <div class="center-all column">
-        <h1>404</h1>
-        <p>Oups ! La page que vous cherchez n'existe pas.</p>
-        <router-link to="/">Retour à l'accueil</router-link>
-        </div>
+  <div id="404-page">
+    <div class="center-all column">
+      <h1>{{ $t('error404.title') }}</h1>
+      <p>{{ $t('error404.message') }}</p>
+      <router-link to="/">{{ $t('error404.backHome') }}</router-link>
     </div>
-  </template>
+  </div>
+</template>
   
   <script>
   export default {

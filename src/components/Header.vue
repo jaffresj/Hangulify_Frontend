@@ -1,7 +1,7 @@
 <template>
   <header class="header">
     <router-link to="/" class="logo-link">
-      <img src="/favicon.ico" alt="Logo du site" class="logo" />
+      <img src="/favicon.ico" :alt="$t('header.siteLogoAlt')" class="logo" />
       <span class="site-name">Hangulify</span>
     </router-link>
 
@@ -10,16 +10,26 @@
         <span class="material-symbols-outlined">close</span>
       </button>
       <ul>
-        <li><router-link to="/about">À propos</router-link></li>
-        <li><router-link to="/courses-list">Liste cours</router-link></li>
+        <li><router-link to="/about">{{ $t('header.about') }}</router-link></li>
+        <li><router-link to="/courses-list">{{ $t('header.courseList') }}</router-link></li>
         <li v-if="user?.role === 'professeur'">
-          <router-link to="/professeur-dashboard">Tableau de bord</router-link>
+          <router-link to="/professeur-dashboard">{{ $t('header.teacherDashboard') }}</router-link>
         </li>
         <li v-if="user?.role === 'etudiant'">
-          <router-link to="/student-homework-list">List devoirs</router-link>
+          <router-link to="/student-homework-list">{{ $t('header.studentHomeworkList') }}</router-link>
         </li>
         <li v-if="user?.role === 'admin' || user?.role === 'superAdmin'">
-          <router-link to="/admin-dashboard">Tableau de bord</router-link>
+          <router-link to="/admin-dashboard">{{ $t('header.adminDashboard') }}</router-link>
+        </li>
+        <li>
+          <select class="language-select" :value="currentLocale" @change="updateLocale($event.target.value)">
+            <option 
+              v-for="lang in supportedLanguages" 
+              :key="lang" 
+              :value="lang">
+              {{ lang }}
+            </option>
+          </select>
         </li>
       </ul>
     </nav>
@@ -31,16 +41,16 @@
         </span>
       </button>
       <div class="auth-container ffx-wrap" v-if="!isLoggedIn">
-        <button @click="goToLogin" class="btn-hearder text-color2">Login</button>
-        <button @click="goToSignup" class="btn-hearder text-color2">Signup</button>
+        <button @click="goToLogin" class="btn-hearder text-color2">{{ $t('header.login') }}</button>
+        <button @click="goToSignup" class="btn-hearder text-color2">{{ $t('header.signup') }}</button>
       </div>
       <div v-else class="user-menu">
         <button @click="toggleMenu" class="btn-user-menu">
           <span class="material-symbols-outlined">person</span>
         </button>
         <div v-if="menuOpen" class="dropdown-menu">
-          <button @click="goToProfile" class="dropdown-item">Profile</button>
-          <button @click="handleLogout" class="dropdown-item">Se déconnecter</button>
+          <button @click="goToProfile" class="dropdown-item">{{ $t('header.profile') }}</button>
+          <button @click="handleLogout" class="dropdown-item">{{ $t('header.logout') }}</button>
         </div>
       </div>
     </div>
@@ -50,6 +60,8 @@
 <script>
 import { ref, computed } from "vue";
 import { useUserStore } from "@/stores/userStore";
+import { useI18n } from "vue-i18n";
+import messages from "@/i18n/messages";
 
 export default {
   name: "ComposantHeader",
@@ -92,6 +104,18 @@ export default {
       window.location.href = "/signup";
     };
 
+    const { locale } = useI18n();
+
+    const supportedLanguages = Object.keys(messages);
+
+    const currentLocale = ref(locale.value);
+ 
+    const updateLocale = (newLocale) => {
+      currentLocale.value = newLocale;
+      locale.value = newLocale;
+      localStorage.setItem("locale", newLocale);
+    };
+
     return {
       isLoggedIn,
       menuOpen,
@@ -103,6 +127,9 @@ export default {
       goToSignup,
       goToProfile,
       userStore,
+      currentLocale,
+      supportedLanguages,
+      updateLocale
     };
   },
 };
@@ -111,5 +138,12 @@ export default {
 <style scoped>
 .ffx-wrap {
   flex-wrap: wrap;
+}
+.language-select {
+  background-color: var(--background-color);
+  border: none;
+  border-radius: 5px;
+  color: var(--text-color);
+  cursor: pointer;
 }
 </style>

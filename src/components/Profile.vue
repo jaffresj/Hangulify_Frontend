@@ -1,11 +1,11 @@
 <template>
   <div class="profile-page">
-    <h1 class="text-center">Profil Utilisateur</h1>
+    <h1 class="text-center">{{ $t('profilePage.title') }}</h1>
 
     <div class="profile-section">
-      <h2>Informations personnelles</h2>
+      <h2>{{ $t('profilePage.personalInfo') }}</h2>
       <div class="form-group">
-        <label for="username">Nom d'utilisateur</label>
+        <label for="username">{{ $t('profilePage.usernameLabel') }}</label>
         <input
           type="text"
           id="username"
@@ -14,52 +14,60 @@
         />
       </div>
       <div class="form-group">
-        <label>Email</label>
+        <label>{{ $t('profilePage.emailLabel') }}</label>
         <p>{{ email }}</p>
       </div>
       <button class="btn" @click="updateUsername" :disabled="isUpdating">
-        <span v-if="isUpdating">Mise à jour...</span>
-        <span v-else>Mettre à jour le nom d'utilisateur</span>
+        <span v-if="isUpdating">{{ $t('profilePage.updating') }}</span>
+        <span v-else>{{ $t('profilePage.updateUsernameButton') }}</span>
       </button>
     </div>
 
     <div class="profile-section">
-      <h2>Changer le mot de passe</h2>
+      <h2>{{ $t('profilePage.changePassword') }}</h2>
       <div class="form-group">
-        <label for="oldPassword">Ancien mot de passe</label>
+        <label for="oldPassword">{{ $t('profilePage.oldPasswordLabel') }}</label>
         <div class="password-input-wrapper">
           <input
             :type="showPassword ? 'text' : 'password'"
             class="form-control password-input"
             id="oldPassword"
             v-model="oldPassword"
-            placeholder="Entrez votre ancien mot de passe"
+            :placeholder="$t('profilePage.oldPasswordPlaceholder')"
           />
           <button type="button" class="toggle-password" @click="togglePasswordVisibility">
-            <span v-if="showPassword"><span class="material-symbols-outlined color-logo-btn">visibility</span></span>
-            <span v-else><span class="material-symbols-outlined color-logo-btn">visibility_off</span></span>
+            <span v-if="showPassword">
+              <span class="material-symbols-outlined color-logo-btn">visibility</span>
+            </span>
+            <span v-else>
+              <span class="material-symbols-outlined color-logo-btn">visibility_off</span>
+            </span>
           </button>
         </div>
       </div>
       <div class="form-group">
-        <label for="newPassword">Nouveau mot de passe</label>
+        <label for="newPassword">{{ $t('profilePage.newPasswordLabel') }}</label>
         <div class="password-input-wrapper">
           <input
             :type="showPassword2 ? 'text' : 'password'"
             class="form-control password-input"
             id="newPassword"
             v-model="newPassword"
-            placeholder="Entrez votre nouveau mot de passe"
+            :placeholder="$t('profilePage.newPasswordPlaceholder')"
           />
           <button type="button" class="toggle-password" @click="togglePasswordVisibility2">
-            <span v-if="showPassword2"><span class="material-symbols-outlined color-logo-btn">visibility</span></span>
-            <span v-else><span class="material-symbols-outlined color-logo-btn">visibility_off</span></span>
+            <span v-if="showPassword2">
+              <span class="material-symbols-outlined color-logo-btn">visibility</span>
+            </span>
+            <span v-else>
+              <span class="material-symbols-outlined color-logo-btn">visibility_off</span>
+            </span>
           </button>
         </div>
       </div>
       <button class="btn" @click="updatePassword" :disabled="isUpdatingPassword">
-        <span v-if="isUpdatingPassword">Mise à jour...</span>
-        <span v-else>Mettre à jour le mot de passe</span>
+        <span v-if="isUpdatingPassword">{{ $t('profilePage.updating') }}</span>
+        <span v-else>{{ $t('profilePage.updatePasswordButton') }}</span>
       </button>
     </div>
 
@@ -68,8 +76,10 @@
     </div>
 
     <div class="profile-section">
-      <h2>Suppression de compte</h2>
-      <button class="btn delete-btn" @click="goToDeleteAccount">Supprimer le compte</button>
+      <h2>{{ $t('profilePage.accountDeletion') }}</h2>
+      <button class="btn delete-btn" @click="goToDeleteAccount">
+        {{ $t('profilePage.deleteAccountButton') }}
+      </button>
     </div>
   </div>
 </template>

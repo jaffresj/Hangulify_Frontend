@@ -1,28 +1,27 @@
 <template>
   <div class="home-page">
     <div v-if="isLoading" class="loading-container">
-      <p>Chargement...</p>
+      <p>{{ $t('homePage.loading') }}</p>
     </div>
 
     <div v-else>
       <div v-if="isLoggedIn" class="welcome-block">
-        <h1 class="text-center">Bienvenue {{ user?.username }} !</h1>
+        <h1 class="text-center">{{ $t('homePage.welcomeTitle', { username: user?.username }) }}</h1>
         <p class="text-center">
-          Vous êtes connecté en tant que
-          <strong>{{ user?.role }}</strong>.
+          {{ $t('homePage.loggedInText', { role: user?.role }) }}
         </p>
       </div>
 
       <div v-else class="visitor-block">
-        <h1 class="text-center">Bienvenue sur notre plateforme éducative</h1>
-        <p class="text-center">Découvrez des cours enrichissants, suivez vos devoirs, et connectez-vous avec vos enseignants.</p>
+        <h1 class="text-center">{{ $t('homePage.visitorTitle') }}</h1>
+        <p class="text-center">{{ $t('homePage.visitorText') }}</p>
       </div>
 
       <div class="info-section">
-        <h2>Ce que vous pouvez faire ici</h2>
+        <h2>{{ $t('homePage.infoTitle') }}</h2>
         <ul>
-          <li>📚 Accédez à une bibliothèque de cours organisée par des professeurs</li>
-          <li>📝 Gérez et soumettez vos devoirs en ligne</li>
+          <li>{{ $t('homePage.infoListItem1') }}</li>
+          <li>{{ $t('homePage.infoListItem2') }}</li>
         </ul>
       </div>
     </div>

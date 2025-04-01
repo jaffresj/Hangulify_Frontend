@@ -1,27 +1,32 @@
 <template>
-    <div class="student-homeworks block-formB">
-      <h2 class="text-center">Mes devoirs assignés</h2>
+  <div class="student-homeworks block-formB">
+    <h2 class="text-center">{{ $t('studentHomeworks.title') }}</h2>
   
-      <div v-if="loading" class="loading-container">
-        <p>Chargement des devoirs...</p>
-      </div>
-  
-      <div v-else>
-        <ul v-if="homeworks.length" class="homework-list">
-          <li v-for="hw in homeworks" :key="hw.id" class="homework-item">
-            <h3>{{ hw.title }}</h3>
-            <p>{{ hw.description }}</p>
-            <p><strong>Date limite :</strong> {{ formatDate(hw.due_date) }}</p>
-            <div class="btn-group">
-              <router-link :to="`/student-submit-homework/${hw.id}`" class="btn">Soumettre</router-link>
-            </div>
-          </li>
-        </ul>
-  
-        <p v-else class="text-center">Aucun devoir assigné pour le moment.</p>
-      </div>
+    <div v-if="loading" class="loading-container">
+      <p>{{ $t('studentHomeworks.loading') }}</p>
     </div>
-  </template>
+  
+    <div v-else>
+      <ul v-if="homeworks.length" class="homework-list">
+        <li v-for="hw in homeworks" :key="hw.id" class="homework-item">
+          <h3>{{ hw.title }}</h3>
+          <p>{{ hw.description }}</p>
+          <p>
+            <strong>{{ $t('studentHomeworks.dueDateLabel') }}</strong>
+            {{ formatDate(hw.due_date) }}
+          </p>
+          <div class="btn-group">
+            <router-link :to="`/student-submit-homework/${hw.id}`" class="btn">
+              {{ $t('studentHomeworks.submitButton') }}
+            </router-link>
+          </div>
+        </li>
+      </ul>
+  
+      <p v-else class="text-center">{{ $t('studentHomeworks.noHomework') }}</p>
+    </div>
+  </div>
+</template>
   
   <script>
   import axios from 'axios';

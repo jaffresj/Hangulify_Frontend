@@ -1,14 +1,14 @@
 <template>
-    <footer class="footer">
-      <nav>
-        <router-link to="/mentions-legales">Mentions légales</router-link>
-        <router-link to="/conditions-utilisation">Conditions d'utilisation</router-link>
-        <router-link to="/politique-confidentialite">Politique de confidentialité</router-link>
-        <router-link to="/accessibilite">Accessibilite</router-link>
-        <router-link to="/cookies">Cookies</router-link>
-      </nav>
-    </footer>
-  </template>
+  <footer class="footer">
+    <nav>
+      <router-link to="/legal-notice">{{ $t('footer.legalNotice') }}</router-link>
+      <router-link to="/terms-of-use">{{ $t('footer.termsOfUse') }}</router-link>
+      <router-link to="/privacy-policy">{{ $t('footer.privacyPolicy') }}</router-link>
+      <router-link to="/accessibility">{{ $t('footer.accessibility') }}</router-link>
+      <router-link to="/cookies">{{ $t('footer.cookies') }}</router-link>
+    </nav>
+  </footer>
+</template>
   
   <script>
   export default {

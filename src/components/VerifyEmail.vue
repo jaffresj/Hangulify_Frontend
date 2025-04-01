@@ -1,22 +1,22 @@
 <template>
-    <div>
-      <div class="center-all">
-        <div class="block-form1">
-          <h1 class="text-form text-center">Vérification du compte</h1>
-          <div v-if="message" class="size-12 text-center" :style="{ color: messageColor }">
-            {{ message }}
-          </div>
-          <div v-if="!message" class="loader">
-            <p>Vérification en cours...</p>
-          </div>
-          <div class="text-center size-12">
-            <a class="form-link" href="/login">Retour à la connexion</a>
-          </div>
+  <div>
+    <div class="center-all">
+      <div class="block-form1">
+        <h1 class="text-form text-center">{{ $t('accountVerification.title') }}</h1>
+        <div v-if="message" class="size-12 text-center" :style="{ color: messageColor }">
+          {{ message }}
+        </div>
+        <div v-if="!message" class="loader">
+          <p>{{ $t('accountVerification.verifying') }}</p>
+        </div>
+        <div class="text-center size-12">
+          <a class="form-link" href="/login">{{ $t('accountVerification.backToLogin') }}</a>
         </div>
       </div>
     </div>
-  </template>
-  
+  </div>
+</template>
+
   <script>
   import axios from "axios";
   

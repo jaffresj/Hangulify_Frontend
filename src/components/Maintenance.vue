@@ -1,10 +1,10 @@
 <template>
-    <div class="maintenance">
-      <h1>🚧 Page en maintenance</h1>
-      <p>La page est momentanément indisponible. Merci de revenir plus tard.</p>
-    </div>
-  </template>
-  
+  <div class="maintenance">
+    <h1>{{ $t('maintenance.title') }}</h1>
+    <p>{{ $t('maintenance.message') }}</p>
+  </div>
+</template>
+
   <script>
 export default {
   name: 'MaintenancePage',

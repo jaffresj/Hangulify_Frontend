@@ -1,25 +1,25 @@
 <template>
   <section class="cookies">
-    <h1>Politique de Cookies</h1>
+    <h1>{{ $t('cookies.title') }}</h1>
 
     <p>
-      Notre site utilise des cookies uniquement pour assurer le bon fonctionnement des services.
+      {{ $t('cookies.intro') }}
     </p>
 
-    <h2>Qu’est-ce qu’un cookie ?</h2>
+    <h2>{{ $t('cookies.whatIsCookieTitle') }}</h2>
     <p>
-      Un cookie est un petit fichier stocké sur votre appareil lors de votre visite sur notre site. Il ne permet pas de vous identifier directement, mais il facilite votre navigation.
+      {{ $t('cookies.whatIsCookieText') }}
     </p>
 
-    <h2>Cookies utilisés</h2>
+    <h2>{{ $t('cookies.cookiesUsedTitle') }}</h2>
     <ul>
-      <li>Cookies fonctionnels : nécessaires au fonctionnement du site.</li>
-      <li>Cookies de mesure d’audience : anonymes, pour comprendre l’usage du site.</li>
+      <li>{{ $t('cookies.functionalCookie') }}</li>
+      <li>{{ $t('cookies.audienceCookie') }}</li>
     </ul>
 
-    <h2>Gestion des cookies</h2>
+    <h2>{{ $t('cookies.cookieManagementTitle') }}</h2>
     <p>
-      Vous pouvez désactiver les cookies via les paramètres de votre navigateur. Notez que cela peut affecter certaines fonctionnalités du site.
+      {{ $t('cookies.cookieManagementText') }}
     </p>
   </section>
 </template>

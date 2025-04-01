@@ -1,45 +1,49 @@
 <template>
-    <div class="center-all">
-      <div class="block-form1">
-        <form @submit.prevent="handleResetPassword">
-          <h1 class="text-form text-center">Réinitialiser le mot de passe</h1>
+  <div class="center-all">
+    <div class="block-form1">
+      <form @submit.prevent="handleResetPassword">
+        <h1 class="text-form text-center">{{ $t('resetPasswordPage.title') }}</h1>
   
-          <div v-if="!tokenNotValid" class="form-group-c">
-            <label for="newPassword">Nouveau mot de passe</label>
-            <div class="password-input-wrapper">
-              <input
-                :type="showPassword ? 'text' : 'password'"
-                class="form-control password-input"
-                id="newPassword"
-                v-model="newPassword"
-                placeholder="Entrez votre nouveau mot de passe"
-                required
-              />
-              <button type="button" class="toggle-password" @click="togglePasswordVisibility">
-                <span v-if="showPassword"><span class="material-symbols-outlined color-logo-btn">visibility</span></span>
-                <span v-else><span class="material-symbols-outlined color-logo-btn">visibility_off</span></span>
-              </button>
-            </div>
-          </div>
-  
-          <div v-if="message" class="size-12 text-center" :style="{ color: messageColor }">
-            {{ message }}
-          </div>
-  
-          <div v-if="!tokenNotValid" class="form-group btn-group">
-            <button type="submit" class="btn text-color2" :disabled="isLoading">
-              <span v-if="isLoading">Chargement...</span>
-              <span v-else>Réinitialiser</span>
+        <div v-if="!tokenNotValid" class="form-group-c">
+          <label for="newPassword">{{ $t('resetPasswordPage.newPasswordLabel') }}</label>
+          <div class="password-input-wrapper">
+            <input
+              :type="showPassword ? 'text' : 'password'"
+              class="form-control password-input"
+              id="newPassword"
+              v-model="newPassword"
+              :placeholder="$t('resetPasswordPage.newPasswordPlaceholder')"
+              required
+            />
+            <button type="button" class="toggle-password" @click="togglePasswordVisibility">
+              <span v-if="showPassword">
+                <span class="material-symbols-outlined color-logo-btn">visibility</span>
+              </span>
+              <span v-else>
+                <span class="material-symbols-outlined color-logo-btn">visibility_off</span>
+              </span>
             </button>
           </div>
+        </div>
+  
+        <div v-if="message" class="size-12 text-center" :style="{ color: messageColor }">
+          {{ message }}
+        </div>
+  
+        <div v-if="!tokenNotValid" class="form-group btn-group">
+          <button type="submit" class="btn text-color2" :disabled="isLoading">
+            <span v-if="isLoading">{{ $t('resetPasswordPage.loadingText') }}</span>
+            <span v-else>{{ $t('resetPasswordPage.resetButton') }}</span>
+          </button>
+        </div>
 
-          <div class="text-center size-12">
-            <a class="form-link" href="/login">Retour à la page de connexion</a>
-          </div>
-        </form>
-      </div>
+        <div class="text-center size-12">
+          <a class="form-link" href="/login">{{ $t('resetPasswordPage.backToLogin') }}</a>
+        </div>
+      </form>
     </div>
-  </template>
+  </div>
+</template>
   
   <script>
   import axios from "axios";

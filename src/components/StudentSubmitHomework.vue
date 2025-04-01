@@ -1,25 +1,30 @@
 <template>
   <div class="student-submit-homework block-formB">
-    <h2 class="text-center">Rendre le devoir</h2>
+    <h2 class="text-center">{{ $t('studentSubmitHomework.title') }}</h2>
     <div v-if="loading" class="loading-container">
-      <p>Chargement...</p>
+      <p>{{ $t('studentSubmitHomework.loading') }}</p>
     </div>
     <div v-else-if="homework">
       <div v-if="isPastDue">
-        <p>La date limite de rendu est dépassée. Vous ne pouvez plus rendre le devoir.</p>
+        <p>{{ $t('studentSubmitHomework.pastDue') }}</p>
       </div>
       <div v-else>
         <h3>{{ homework.title }}</h3>
         <p>{{ homework.description }}</p>
-        <p>Date limite : {{ formatDate(homework.due_date) }}</p>
+        <p>
+          {{ $t('studentSubmitHomework.dueDateLabel') }}
+          {{ formatDate(homework.due_date) }}
+        </p>
 
         <div>
           <a :href="homework.file_path" target="_blank" class="download-link">
-            Télécharger le fichier du devoir
+            {{ $t('studentSubmitHomework.downloadLink') }}
           </a>
-          <p>Ceci est un devoir document. Veuillez uploader votre document :</p>
+          <p>{{ $t('studentSubmitHomework.uploadInstruction') }}</p>
           <input type="file" accept="application/pdf" @change="handleFileUpload" class="form-control input-file" />
-          <button @click="submitDocument" class="btn btnSp">Soumettre le document</button>
+          <button @click="submitDocument" class="btn btnSp">
+            {{ $t('studentSubmitHomework.submitButton') }}
+          </button>
         </div>
       </div>
     </div>
@@ -27,7 +32,9 @@
     <div v-if="error" class="message error">{{ error }}</div>
 
     <div class="back-button btn-group">
-      <button class="btn btn-secondary no-width" @click="$router.push('/student-homework-list')">Retour à la liste des devoirs</button>
+      <button class="btn btn-secondary no-width" @click="$router.push('/student-homework-list')">
+        {{ $t('studentSubmitHomework.backToList') }}
+      </button>
     </div>
   </div>
 </template>

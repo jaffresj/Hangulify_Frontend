@@ -1,19 +1,23 @@
 <template>
   <div class="student-manager block-formB">
-    <h2 class="text-center">Gestion des étudiants</h2>
+    <h2 class="text-center">{{ $t('studentManager.title') }}</h2>
 
-    <input v-model="searchQuery" placeholder="Rechercher un étudiant..." class="form-control" />
+    <input v-model="searchQuery" :placeholder="$t('studentManager.searchPlaceholder')" class="form-control" />
 
     <ul class="student-list">
       <li v-for="student in filteredStudents" :key="student.id" class="student-item">
         {{ student.username }} ({{ student.email }})
-        <button @click="removeStudent(student.id)" class="btn delete-btn btnSp">Supprimer</button>
+        <button @click="removeStudent(student.id)" class="btn delete-btn btnSp">
+          {{ $t('studentManager.deleteButton') }}
+        </button>
       </li>
     </ul>
 
-    <h3>Ajouter un étudiant</h3>
-    <input v-model="newStudentEmail" placeholder="Email de l'étudiant" class="form-control input-invite" />
-    <button @click="inviteStudent" class="btn btnSp">Inviter</button>
+    <h3>{{ $t('studentManager.addStudentTitle') }}</h3>
+    <input v-model="newStudentEmail" :placeholder="$t('studentManager.newStudentPlaceholder')" class="form-control input-invite" />
+    <button @click="inviteStudent" class="btn btnSp">
+      {{ $t('studentManager.inviteButton') }}
+    </button>
   </div>
 </template>
 
