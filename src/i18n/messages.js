@@ -14,8 +14,7 @@ export default {
           principle2: "Compatibility with screen readers and keyboard navigation.",
           principle3: "Structured content with appropriate semantic tags.",
           improvementsTitle: "Continuous Improvements",
-          improvementsText: "We continuously work to improve accessibility. If you encounter an issue or would like to make a suggestion, you can write to us at",
-          contactEmail: "support@hangulify.fr"
+          improvementsText: "We continuously work to improve accessibility. If you encounter an issue or would like to make a suggestion, you can write to us at"
         },
         // Accueil.vue
         homePage: {
@@ -130,9 +129,9 @@ export default {
         legalNotice: {
           title: "Legal Notice",
           publisherTitle: "Site Publisher",
-          publisherText: "This site is published by an individual under the pseudonym “Juju”.\nContact: <a href=\"mailto:support@hangulify.fr\">support@hangulify.fr</a>",
+          publisherText: "This site is published by an individual under the pseudonym “Juju”.\nContact:",
           hostingTitle: "Hosting",
-          hostingText: "The site is hosted by OVH SAS, Strasbourg, France.\nWebsite: <a href=\"https://www.ovh.com\" target=\"_blank\">www.ovh.com</a>",
+          hostingText: "The site is hosted by OVH SAS, Strasbourg, France.\nWebsite:",
           privacyTitle: "Privacy",
           privacyText: "The publisher is not required to publicly disclose their identity, but their contact information is provided to the hosting provider and relevant authorities in case of legal request."
         },
@@ -152,8 +151,7 @@ export default {
           securityTitle: "4. Security",
           securityText: "We implement security measures to protect your data (encrypted passwords, secure connections).",
           rightsTitle: "5. Your Rights",
-          rightsText: "In accordance with the law, you can access your data, correct it, or request its deletion by contacting us at: ",
-          contactEmail: "support@hangulify.fr"
+          rightsText: "In accordance with the law, you can access your data, correct it, or request its deletion by contacting us at: "
         },
         // ProfesseurDashboard.vue
         // A faire plus tard
@@ -249,8 +247,7 @@ export default {
         principle2: "Compatibilité avec les lecteurs d'écran et la navigation au clavier.",
         principle3: "Contenus structurés avec des balises sémantiques appropriées.",
         improvementsTitle: "Améliorations continues",
-        improvementsText: "Nous travaillons continuellement pour améliorer l'accessibilité. Si vous rencontrez un problème ou souhaitez nous faire une suggestion, vous pouvez nous écrire à",
-        contactEmail: "support@hangulify.fr"
+        improvementsText: "Nous travaillons continuellement pour améliorer l'accessibilité. Si vous rencontrez un problème ou souhaitez nous faire une suggestion, vous pouvez nous écrire à"
       },
       // Accueil.vue
       homePage: {
@@ -369,9 +366,9 @@ export default {
       legalNotice: {
         title: "Mentions légales",
         publisherTitle: "Éditeur du site",
-        publisherText: "Ce site est édité par un particulier sous le pseudonyme “Juju”.\nContact : <a href=\"mailto:support@hangulify.fr\">support@hangulify.fr</a>",
+        publisherText: "Ce site est édité par un particulier sous le pseudonyme “Juju”.\nContact :",
         hostingTitle: "Hébergement",
-        hostingText: "Le site est hébergé par OVH SAS, Strasbourg, France.\nSite web : <a href=\"https://www.ovh.com\" target=\"_blank\">www.ovh.com</a>",
+        hostingText: "Le site est hébergé par OVH SAS, Strasbourg, France.\nSite web :",
         privacyTitle: "Confidentialité",
         privacyText: "L'éditeur n'est pas tenu de publier son identité publiquement, mais ses coordonnées sont communiquées à l'hébergeur et aux autorités compétentes en cas de demande légale."
       },
@@ -393,8 +390,7 @@ export default {
         securityTitle: "4. Sécurité",
         securityText: "Nous appliquons des mesures de sécurité pour protéger vos données (mot de passe chiffré, connexions sécurisées).",
         rightsTitle: "5. Vos droits",
-        rightsText: "Conformément à la loi, vous pouvez accéder à vos données, les corriger ou demander leur suppression en nous contactant à : ",
-        contactEmail: "support@hangulify.fr"
+        rightsText: "Conformément à la loi, vous pouvez accéder à vos données, les corriger ou demander leur suppression en nous contactant à : "
       },
       // Profile Page
       profilePage: {
@@ -496,8 +492,7 @@ export default {
         principle2: "스크린 리더 및 키보드 내비게이션과의 호환성.",
         principle3: "적절한 시맨틱 태그를 사용한 구조화된 콘텐츠.",
         improvementsTitle: "지속적인 개선",
-        improvementsText: "저희는 접근성을 개선하기 위해 지속적으로 노력하고 있습니다. 문제가 발생하거나 제안이 있으시면",
-        contactEmail: "support@hangulify.fr"
+        improvementsText: "저희는 접근성을 개선하기 위해 지속적으로 노력하고 있습니다. 문제가 발생하거나 제안이 있으시면"
       },
       // Accueil.vue
       homePage: {
@@ -616,9 +611,9 @@ export default {
       legalNotice: {
         title: "법적 고지",
         publisherTitle: "사이트 발행자",
-        publisherText: "이 사이트는 'Juju'라는 필명으로 개인에 의해 발행되었습니다.\n문의: <a href=\"mailto:support@hangulify.fr\">support@hangulify.fr</a>",
+        publisherText: "이 사이트는 'Juju'라는 필명으로 개인에 의해 발행되었습니다.\n문의:",
         hostingTitle: "호스팅",
-        hostingText: "이 사이트는 프랑스 스트라스부르에 위치한 OVH SAS에서 호스팅됩니다.\n웹사이트: <a href=\"https://www.ovh.com\" target=\"_blank\">www.ovh.com</a>",
+        hostingText: "이 사이트는 프랑스 스트라스부르에 위치한 OVH SAS에서 호스팅됩니다.\n웹사이트:",
         privacyTitle: "개인정보 보호",
         privacyText: "발행자는 공개적으로 신원을 밝힐 의무가 없으나, 법적 요청 시 호스팅 업체 및 관련 당국에 연락처가 제공됩니다."
       },
@@ -640,8 +635,7 @@ export default {
         securityTitle: "4. 보안",
         securityText: "암호화된 비밀번호와 보안 연결 등, 데이터를 보호하기 위한 보안 조치를 적용하고 있습니다.",
         rightsTitle: "5. 사용자 권리",
-        rightsText: "법에 따라 귀하는 자신의 데이터에 접근, 수정 또는 삭제를 요청할 수 있으며, 문의는 다음 주소로 해 주십시오: ",
-        contactEmail: "support@hangulify.fr"
+        rightsText: "법에 따라 귀하는 자신의 데이터에 접근, 수정 또는 삭제를 요청할 수 있으며, 문의는 다음 주소로 해 주십시오: "
       },
       // Profile Page
       profilePage: {

@@ -3,10 +3,16 @@
     <h1>{{ $t('legalNotice.title') }}</h1>
 
     <h2>{{ $t('legalNotice.publisherTitle') }}</h2>
-    <p v-html="$t('legalNotice.publisherText')"></p>
+    <p>
+      {{ $t('legalNotice.publisherText') }}
+      <a href="mailto:support@hangulify.fr">support@hangulify.fr</a>
+    </p>
 
-    <h2>{{ $t('legalNotice.hostingTitle') }}</h2>
-    <p v-html="$t('legalNotice.hostingText')"></p>
+    <h2>{{ $t('legalNotice.hostingTitle') }}</h2> 
+    <p>
+      {{ $t('legalNotice.hostingText') }}
+      <a href="https://www.ovh.com" target="_blank">www.ovh.com</a>
+    </p>
 
     <h2>{{ $t('legalNotice.privacyTitle') }}</h2>
     <p>{{ $t('legalNotice.privacyText') }}</p>

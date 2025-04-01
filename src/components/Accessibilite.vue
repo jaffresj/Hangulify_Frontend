@@ -15,9 +15,7 @@
       <h2>{{ $t('accessibility.improvementsTitle') }}</h2>
       <p>
         {{ $t('accessibility.improvementsText') }}
-        <a :href="'mailto:' + $t('accessibility.contactEmail')">
-          {{ $t('accessibility.contactEmail') }}
-        </a>.
+        <a href="mailto:support@hangulify.fr">support@hangulify.fr</a>.
       </p>
     </section>
   </div>

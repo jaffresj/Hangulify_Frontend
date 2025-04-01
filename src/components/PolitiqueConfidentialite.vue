@@ -17,7 +17,7 @@
     <h2>{{ $t('privacyPolicy.rightsTitle') }}</h2>
     <p>
       {{ $t('privacyPolicy.rightsText') }}
-      <a :href="'mailto:' + $t('privacyPolicy.contactEmail')">{{ $t('privacyPolicy.contactEmail') }}</a>.
+      <a href="mailto:support@hangulify.fr">support@hangulify.fr</a>.
     </p>
   </section>
 </template>
