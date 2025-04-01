@@ -25,7 +25,7 @@
               <td>{{ user.username }}</td>
               <td>{{ user.email }}</td>
               <td>
-                <select v-model="user.role" @change="updateUserRole(user)">
+                <select v-model="user.role" @change="updateUserRole(user)" v-if="user.role !== 'superAdmin'">
                   <option value="etudiant">Étudiant</option>
                   <option value="professeur">Professeur</option>
                   <option value="admin">Admin</option>
@@ -34,6 +34,9 @@
               </td>
               <td>{{ user.isSuspended ? 'Oui' : 'Non' }}</td>
               <td>
+                <button v-if="user.role === 'professeur' && !user.isApproved" @click="approveUser(user)">
+                  Approuver
+                </button>
                 <button @click="toggleSuspend(user)" v-if="user.email !== userS.email && user.role !== 'superAdmin'">
                   {{ user.isSuspended ? 'Réactiver' : 'Suspendre' }}
                 </button>
@@ -126,6 +129,18 @@ export default {
         console.error("Erreur lors de la mise à jour du statut de l'utilisateur", error);
       }
     },
+    async approveUser(user) {
+      try {
+        await axios.put(
+          `${process.env.VUE_APP_API_URL}/admin/users/${user.id}/approve`,
+          {},
+          { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } }
+        );
+        this.fetchUsers();
+      } catch (error) {
+        console.error("Erreur lors de l'approbation de l'utilisateur", error);
+      }
+    },
     async updateUserRole(user) {
       try {
         await axios.put(
@@ -142,7 +157,6 @@ export default {
       try {
         const res = await axios.get(`${process.env.VUE_APP_API_URL}/maintenance`);
         this.maintenanceMode = res.data.maintenance;
-        // Assurez-vous que res.data.pages est bien un tableau sinon on initialise avec un tableau vide
         this.selectedPages = res.data.pages || [];
       } catch (error) {
         console.error("Erreur lors de la récupération du mode maintenance", error);
