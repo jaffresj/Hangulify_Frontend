@@ -233,8 +233,15 @@ export default {
       }
     },
     handleDocumentUpload(event) {
+      const maxSize = 12 * 1024 * 1024; // 12 MB
+
       const file = event.target.files[0];
-      this.newHomework.documentFile = file;
+      if (file && file.size > maxSize) {
+        alert(`La taille du fichier dépasse la limite autorisée de 12 MB.`);
+        event.target.value = null;
+      } else {
+        this.newHomework.documentFile = file;
+      }
     },
     async assignHomework() {
       this.message = '';

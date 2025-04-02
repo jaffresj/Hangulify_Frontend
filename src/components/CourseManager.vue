@@ -341,9 +341,16 @@ export default {
       }
     },
     handleFileUpload(event, section) {
+      const maxSize = 12 * 1024 * 1024; // 12 MB
+
       const file = event.target.files[0];
-      section.file_type = file.type;
-      section.file = file;
+      if (file && file.size > maxSize) {
+        alert(`La taille du fichier dépasse la limite autorisée de 12 MB.`);
+        event.target.value = null;
+      } else {
+        section.file_type = file.type;
+        section.file = file;
+      }
     },
   },
   mounted() {
