@@ -81,7 +81,7 @@ export default {
       const maxSize = 12 * 1024 * 1024; // 12 MB
 
       this.documentFile = event.target.files[0];
-      if (documentFile && documentFile.size > maxSize) {
+      if (this.documentFile && this.documentFile.size > maxSize) {
         alert(`La taille du fichier dépasse la limite autorisée de 12 MB.`);
         event.target.value = null;
         this.documentFile = null;
