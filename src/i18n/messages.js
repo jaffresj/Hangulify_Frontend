@@ -1,9 +1,134 @@
 export default {
-    en: { 
+    en: {
+        // ProfesseurDashboard.vue
+        dashboard: {
+          loading: "Loading...",
+          accessDenied: "You do not have access to this page.",
+          professorDashboard: "Dashboard - Teacher",
+          nav: {
+            courses: "Courses",
+            homeworks: "Homeworks",
+            students: "Students"
+          }
+        },
+        // homeworkManager.vue
+        homeworkManager: {
+          title: "Homework Management",
+          assignmentSection: {
+            title: "Assign a New Homework",
+            assignmentForm: {
+              titlePlaceholder: "Homework title",
+              descriptionPlaceholder: "Homework description",
+              dueDatePlaceholder: "Due date",
+              documentLabel: "Choose a document:",
+              submitButton: "Assign Homework"
+            }
+          },
+          students: {
+            label: "Students:",
+            noStudents: "No students available.",
+            loading: "Loading students..."
+          },
+          assignmentMessage: {
+            success: "Homework assigned successfully",
+            error: "Error assigning homework"
+          },
+          homeworkListSection: {
+            title: "Assigned Homeworks List",
+            searchPlaceholder: "Search...",
+            tableHeaders: {
+              title: "Title",
+              description: "Description",
+              dueDate: "Due Date",
+              content: "Content",
+              student: "Student",
+              actions: "Actions"
+            },
+            downloadLink: "Download document",
+            actionButtons: {
+              edit: "Edit",
+              delete: "Delete",
+              viewSubmissions: "View submissions"
+            },
+            loading: "Loading homeworks..."
+          },
+          submissionSection: {
+            title: "Submissions for Homework: {homeworkTitle}",
+            tableHeaders: {
+              student: "Student",
+              file: "File",
+              comment: "Comment",
+              actions: "Actions"
+            },
+            noComment: "None",
+            commentButton: "Add/Edit",
+            closeButton: "Close"
+          },
+          editHomeworkSection: {
+            title: "Edit Homework",
+            editForm: {
+              titlePlaceholder: "Homework title",
+              descriptionPlaceholder: "Homework description",
+              dueDatePlaceholder: "Due date",
+              documentLabel: "Change document:",
+              submitButton: "Save changes",
+              cancelButton: "Cancel"
+            }
+          }
+        },
+        // courseManager.vue
+        courseManager: {
+          title: "Course Management",
+          createCourseButton: "Create a new course",
+          cancelButton: "Cancel",
+          createCourseForm: {
+            title: "Create a Course",
+            courseTitlePlaceholder: "Course title",
+            courseDescriptionPlaceholder: "Description",
+            infoText: "The course title and description are required.",
+            publicLabel: "Public",
+            sectionsTitle: "Course Sections",
+            addSectionButton: "Add a Section",
+            createButton: "Create"
+          },
+          section: {
+            selectLabel: "Select section type",
+            optionText: "Text",
+            optionFile: "File",
+            optionTitle: "Title",
+            textPlaceholder: "Section content",
+            fileUploadLabel: "View current file",
+            titlePlaceholder: "Section title",
+            moveUp: "↑",
+            moveDown: "↓",
+            removeSection: "Remove section"
+          },
+          courseList: {
+            courseItem: {
+              publicText: "This course is public.",
+              privateText: "This course is private.",
+              deleteButton: "Delete",
+              editButton: "Edit"
+            }
+          },
+          editCourseForm: {
+            title: "Edit Course",
+            courseTitlePlaceholder: "Course title",
+            courseDescriptionPlaceholder: "Description",
+            infoText: "The course title and description are required.",
+            publicLabel: "Public",
+            sectionsTitle: "Course Sections",
+            addSectionButton: "Add a Section",
+            updateButton: "Update",
+            cancelButton: "Cancel"
+          }
+        },
         // About.vue
         aboutPage: {
           title: "About Us",
-          content: "Welcome to our online course platform! <br /> We are delighted to welcome you and offer you an enriching learning experience. <br /> Our goal is to make education accessible to everyone, wherever you are and at any time."
+          line1: "Welcome to our online course platform!",
+          line2: "We are delighted to welcome you and offer you an enriching learning experience.",
+          line3: "Our goal is to make education accessible to everyone, wherever you are and at any time."
         },
         // Accessibilite.vue
         accessibility: {
@@ -18,6 +143,7 @@ export default {
         },
         // Accueil.vue
         homePage: {
+          description: "Access enriching courses, manage your assignments, and interact with your teachers on our intuitive educational platform.",
           loading: "Loading...",
           welcomeTitle: "Welcome, {username}!",
           welcomeTitleSingle: "Welcome!",
@@ -63,8 +189,6 @@ export default {
           courseContent: "Course Content",
           noSection: "No sections available."
         },
-        // CourseManager.vue
-        // A faire plus tard
         courseList: {
           title: "Course List",
           searchPlaceholder: "Search for a course by title or professor...",
@@ -233,10 +357,135 @@ export default {
         },
     },
     fr: { 
+        // ProfesseurDashboard.vue
+        dashboard: {
+          loading: "Chargement en cours...",
+          accessDenied: "Vous n'avez pas accès à cette page.",
+          professorDashboard: "Tableau de bord - Professeur",
+          nav: {
+            courses: "Cours",
+            homeworks: "Travaux Maison",
+            students: "Étudiants"
+          }
+        },
+        // homeworkManager.vue
+        homeworkManager: {
+          title: "Gestion des travaux maison",
+          assignmentSection: {
+            title: "Assigner un nouveau devoir",
+            assignmentForm: {
+              titlePlaceholder: "Titre du devoir",
+              descriptionPlaceholder: "Description du devoir",
+              dueDatePlaceholder: "Date limite",
+              documentLabel: "Choisir un document :",
+              submitButton: "Assigner le devoir"
+            }
+          },
+          students: {
+            label: "Étudiants :",
+            noStudents: "Aucun étudiant disponible.",
+            loading: "Chargement des étudiants..."
+          },
+          assignmentMessage: {
+            success: "Devoir assigné avec succès",
+            error: "Erreur lors de l'assignation du devoir"
+          },
+          homeworkListSection: {
+            title: "Liste des devoirs assignés",
+            searchPlaceholder: "Rechercher...",
+            tableHeaders: {
+              title: "Titre",
+              description: "Description",
+              dueDate: "Date limite",
+              content: "Contenu",
+              student: "Étudiant",
+              actions: "Actions"
+            },
+            downloadLink: "Télécharger le document",
+            actionButtons: {
+              edit: "Modifier",
+              delete: "Supprimer",
+              viewSubmissions: "Voir les rendus"
+            },
+            loading: "Chargement des devoirs..."
+          },
+          submissionSection: {
+            title: "Rendus pour le devoir : {homeworkTitle}",
+            tableHeaders: {
+              student: "Étudiant",
+              file: "Fichier",
+              comment: "Commentaire",
+              actions: "Actions"
+            },
+            noComment: "Aucun",
+            commentButton: "Ajouter/Modifier",
+            closeButton: "Fermer"
+          },
+          editHomeworkSection: {
+            title: "Modifier le devoir",
+            editForm: {
+              titlePlaceholder: "Titre du devoir",
+              descriptionPlaceholder: "Description du devoir",
+              dueDatePlaceholder: "Date limite",
+              documentLabel: "Modifier le document :",
+              submitButton: "Enregistrer les modifications",
+              cancelButton: "Annuler"
+            }
+          }
+        },  
+      // courseManager.vue
+      courseManager: {
+        title: "Gestion des cours",
+        createCourseButton: "Créer un nouveau cours",
+        cancelButton: "Annuler",
+        createCourseForm: {
+          title: "Créer un cours",
+          courseTitlePlaceholder: "Titre du cours",
+          courseDescriptionPlaceholder: "Description",
+          infoText: "Le titre et la description du cours sont obligatoires.",
+          publicLabel: "Public",
+          sectionsTitle: "Sections du cours",
+          addSectionButton: "Ajouter une section",
+          createButton: "Créer"
+        },
+        section: {
+          selectLabel: "Sélectionnez le type de section",
+          optionText: "Texte",
+          optionFile: "Fichier",
+          optionTitle: "Titre",
+          textPlaceholder: "Contenu de la section",
+          fileUploadLabel: "Voir le fichier actuel",
+          titlePlaceholder: "Titre de la section",
+          moveUp: "↑",
+          moveDown: "↓",
+          removeSection: "Supprimer la section"
+        },
+        courseList: {
+          courseItem: {
+            publicText: "Ce cours est public.",
+            privateText: "Ce cours est privé.",
+            deleteButton: "Supprimer",
+            editButton: "Modifier"
+          }
+        },
+        editCourseForm: {
+          title: "Modifier le cours",
+          courseTitlePlaceholder: "Titre du cours",
+          courseDescriptionPlaceholder: "Description",
+          infoText: "Le titre et la description du cours sont obligatoires.",
+          publicLabel: "Public",
+          sectionsTitle: "Sections du cours",
+          addSectionButton: "Ajouter une section",
+          updateButton: "Mettre à jour",
+          cancelButton: "Annuler"
+        }
+      },  
       // About.vue
       aboutPage: {
         title: "À propos",
-        content: "Bienvenue sur notre plateforme de cours en ligne ! <br /> Nous sommes ravis de vous accueillir et de vous offrir une expérience d'apprentissage enrichissante. <br /> Notre objectif est de rendre l'éducation accessible à tous, où que vous soyez et à tout moment."
+        line1: "Bienvenue sur notre plateforme de cours en ligne !",
+        line2: "Nous sommes ravis de vous accueillir et de vous offrir une expérience d'apprentissage enrichissante.",
+        line3: "Notre objectif est de rendre l'éducation accessible à tous, où que vous soyez et à tout moment."
       },
       // Accessibilite.vue
       accessibility: {
@@ -251,6 +500,7 @@ export default {
       },
       // Accueil.vue
       homePage: {
+        description: "Accédez à des cours enrichissants, gérez vos devoirs et échangez avec vos enseignants sur notre plateforme éducative intuitive.",
         loading: "Chargement...",
         welcomeTitle: "Bienvenue, {username} !",
         welcomeTitleSingle: "Bienvenue !",
@@ -478,10 +728,135 @@ export default {
       }
     },
     kr: { 
+      // ProfesseurDashboard.vue
+      dashboard: {
+        loading: "로딩 중...",
+        accessDenied: "이 페이지에 접근할 수 없습니다.",
+        professorDashboard: "대시보드 - 교사",
+        nav: {
+          courses: "강의",
+          homeworks: "과제",
+          students: "학생"
+        }
+      },
+      // homeworkManager.vue
+      homeworkManager: {
+        title: "과제 관리",
+        assignmentSection: {
+          title: "새 과제 할당",
+          assignmentForm: {
+            titlePlaceholder: "과제 제목",
+            descriptionPlaceholder: "과제 설명",
+            dueDatePlaceholder: "마감일",
+            documentLabel: "문서 선택:",
+            submitButton: "과제 할당"
+          }
+        },
+        students: {
+          label: "학생 :",
+          noStudents: "사용 가능한 학생이 없습니다.",
+          loading: "학생 로딩 중..."
+        },
+        assignmentMessage: {
+          success: "과제가 성공적으로 할당되었습니다",
+          error: "과제 할당 중 오류가 발생했습니다"
+        },
+        homeworkListSection: {
+          title: "할당된 과제 목록",
+          searchPlaceholder: "검색...",
+          tableHeaders: {
+            title: "제목",
+            description: "설명",
+            dueDate: "마감일",
+            content: "내용",
+            student: "학생",
+            actions: "작업"
+          },
+          downloadLink: "문서 다운로드",
+          actionButtons: {
+            edit: "수정",
+            delete: "삭제",
+            viewSubmissions: "제출물 보기"
+          },
+          loading: "과제 로딩 중..."
+        },
+        submissionSection: {
+          title: "과제 제출물 : {homeworkTitle}",
+          tableHeaders: {
+            student: "학생",
+            file: "파일",
+            comment: "댓글",
+            actions: "작업"
+          },
+          noComment: "없음",
+          commentButton: "추가/수정",
+          closeButton: "닫기"
+        },
+        editHomeworkSection: {
+          title: "과제 수정",
+          editForm: {
+            titlePlaceholder: "과제 제목",
+            descriptionPlaceholder: "과제 설명",
+            dueDatePlaceholder: "마감일",
+            documentLabel: "문서 수정:",
+            submitButton: "수정 사항 저장",
+            cancelButton: "취소"
+          }
+        }
+      },
+      // courseManager.vue
+      courseManager: {
+        title: "코스 관리",
+        createCourseButton: "새 코스 생성",
+        cancelButton: "취소",
+        createCourseForm: {
+          title: "코스 생성",
+          courseTitlePlaceholder: "코스 제목",
+          courseDescriptionPlaceholder: "설명",
+          infoText: "코스 제목과 설명은 필수입니다.",
+          publicLabel: "공개",
+          sectionsTitle: "코스 섹션",
+          addSectionButton: "섹션 추가",
+          createButton: "생성"
+        },
+        section: {
+          selectLabel: "섹션 유형 선택",
+          optionText: "텍스트",
+          optionFile: "파일",
+          optionTitle: "제목",
+          textPlaceholder: "섹션 내용",
+          fileUploadLabel: "현재 파일 보기",
+          titlePlaceholder: "섹션 제목",
+          moveUp: "↑",
+          moveDown: "↓",
+          removeSection: "섹션 삭제"
+        },
+        courseList: {
+          courseItem: {
+            publicText: "이 코스는 공개되어 있습니다.",
+            privateText: "이 코스는 비공개입니다.",
+            deleteButton: "삭제",
+            editButton: "수정"
+          }
+        },
+        editCourseForm: {
+          title: "코스 수정",
+          courseTitlePlaceholder: "코스 제목",
+          courseDescriptionPlaceholder: "설명",
+          infoText: "코스 제목과 설명은 필수입니다.",
+          publicLabel: "공개",
+          sectionsTitle: "코스 섹션",
+          addSectionButton: "섹션 추가",
+          updateButton: "업데이트",
+          cancelButton: "취소"
+        }
+      },
       // About.vue
       aboutPage: {
         title: "회사 소개",
-        content: "저희 온라인 강의 플랫폼에 오신 것을 환영합니다! <br /> 여러분을 환영하며 풍부한 학습 경험을 제공하게 되어 기쁩니다. <br /> 저희의 목표는 언제 어디서나 모든 사람이 교육에 접근할 수 있도록 하는 것입니다."
+        line1: "저희 온라인 강의 플랫폼에 오신 것을 환영합니다!",
+        line2: "여러분을 환영하며 풍부한 학습 경험을 제공하게 되어 기쁩니다.",
+        line3: "저희의 목표는 언제 어디서나 모든 사람이 교육에 접근할 수 있도록 하는 것입니다."
       },
       // Accessibilite.vue
       accessibility: {
@@ -496,6 +871,7 @@ export default {
       },
       // Accueil.vue
       homePage: {
+        description: "풍부한 강의를 접하고, 과제를 관리하며, 선생님과 소통할 수 있는 직관적인 교육 플랫폼입니다.",
         loading: "로딩 중...",
         welcomeTitle: "환영합니다, {username}님!",
         welcomeTitleSingle: "환영합니다!",

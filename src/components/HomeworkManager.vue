@@ -1,29 +1,45 @@
 <template>
   <div class="homework-manager block-formB">
-    <h2 class="text-center">Gestion des travaux maison</h2>
+    <h2 class="text-center">{{ $t('homeworkManager.title') }}</h2>
 
     <!-- Formulaire d'assignation d'un nouveau devoir -->
     <div class="assignment-section">
-      <h3>Assigner un nouveau devoir</h3>
+      <h3>{{ $t('homeworkManager.assignmentSection.title') }}</h3>
       <form @submit.prevent="assignHomework" class="assignment-form" enctype="multipart/form-data">
         <div class="form-group">
-          <input v-model="newHomework.title" placeholder="Titre du devoir" class="form-control" required />
+          <input
+            v-model="newHomework.title"
+            :placeholder="$t('homeworkManager.assignmentSection.assignmentForm.titlePlaceholder')"
+            class="form-control"
+            required
+          />
         </div>
         <div class="form-group">
-          <textarea v-model="newHomework.description" placeholder="Description du devoir" class="form-control" required></textarea>
+          <textarea
+            v-model="newHomework.description"
+            :placeholder="$t('homeworkManager.assignmentSection.assignmentForm.descriptionPlaceholder')"
+            class="form-control"
+            required
+          ></textarea>
         </div>
         <div class="form-group">
           <input type="date" v-model="newHomework.due_date" class="form-control" required />
         </div>
         <div class="form-group">
-          <label>Choisir un document :</label>
-          <input type="file" accept="application/pdf" @change="handleDocumentUpload" class="form-control input-file" required />
+          <label>{{ $t('homeworkManager.assignmentSection.assignmentForm.documentLabel') }}</label>
+          <input
+            type="file"
+            accept="application/pdf"
+            @change="handleDocumentUpload"
+            class="form-control input-file"
+            required
+          />
         </div>
         <div class="form-group">
-          <label>Étudiants :</label>
+          <label>{{ $t('homeworkManager.students.label') }}</label>
           <div v-if="!loadingStudents">
             <div v-if="students.length === 0">
-              <p>Aucun étudiant disponible.</p>
+              <p>{{ $t('homeworkManager.students.noStudents') }}</p>
             </div>
             <div v-else v-for="student in students" :key="student.id" class="checkbox-group">
               <input type="checkbox" :id="'student-' + student.id" :value="student.id" v-model="newHomework.student_ids" />
@@ -31,10 +47,12 @@
             </div>
           </div>
           <div v-else>
-            <p>Chargement des étudiants...</p>
+            <p>{{ $t('homeworkManager.students.loading') }}</p>
           </div>
         </div>
-        <button type="submit" class="btn btnSp">Assigner le devoir</button>
+        <button type="submit" class="btn btnSp">
+          {{ $t('homeworkManager.assignmentSection.assignmentForm.submitButton') }}
+        </button>
       </form>
       <div v-if="message" class="message success">{{ message }}</div>
       <div v-if="error" class="message error">{{ error }}</div>
@@ -42,20 +60,20 @@
 
     <!-- Liste des devoirs assignés -->
     <div class="homework-list-section">
-      <h3 class="text-center">Liste des devoirs assignés</h3>
-      <input v-model="searchQuery" placeholder="Rechercher..." class="form-control" />
+      <h3 class="text-center">{{ $t('homeworkManager.homeworkListSection.title') }}</h3>
+      <input v-model="searchQuery" :placeholder="$t('homeworkManager.homeworkListSection.searchPlaceholder')" class="form-control" />
       <div v-if="loadingHomeworks">
-        <p>Chargement des devoirs...</p>
+        <p>{{ $t('homeworkManager.homeworkListSection.loading') }}</p>
       </div>
       <table v-else class="homeworks-table">
         <thead>
           <tr>
-            <th>Titre</th>
-            <th>Description</th>
-            <th>Date limite</th>
-            <th>Contenu</th>
-            <th>Étudiant</th>
-            <th>Actions</th>
+            <th>{{ $t('homeworkManager.homeworkListSection.tableHeaders.title') }}</th>
+            <th>{{ $t('homeworkManager.homeworkListSection.tableHeaders.description') }}</th>
+            <th>{{ $t('homeworkManager.homeworkListSection.tableHeaders.dueDate') }}</th>
+            <th>{{ $t('homeworkManager.homeworkListSection.tableHeaders.content') }}</th>
+            <th>{{ $t('homeworkManager.homeworkListSection.tableHeaders.student') }}</th>
+            <th>{{ $t('homeworkManager.homeworkListSection.tableHeaders.actions') }}</th>
           </tr>
         </thead>
         <tbody>
@@ -64,13 +82,21 @@
             <td>{{ homework.description }}</td>
             <td>{{ formatDate(homework.due_date) }}</td>
             <td>
-              <a :href="homework.file_path" target="_blank" class="download-link">Télécharger le document</a>
+              <a :href="homework.file_path" target="_blank" class="download-link">
+                {{ $t('homeworkManager.homeworkListSection.downloadLink') }}
+              </a>
             </td>
             <td>{{ homework.student.username }} ({{ homework.student.email }})</td>
             <td class="action-buttons">
-              <button @click="openEditForm(homework)" class="btn btn-secondary no-width">Modifier</button>
-              <button @click="deleteHomework(homework.id)" class="btn delete-btn no-width">Supprimer</button>
-              <button @click="fetchSubmissions(homework)" class="btn btn-secondary no-width">Voir les rendus</button>
+              <button @click="openEditForm(homework)" class="btn btn-secondary no-width">
+                {{ $t('homeworkManager.homeworkListSection.actionButtons.edit') }}
+              </button>
+              <button @click="deleteHomework(homework.id)" class="btn delete-btn no-width">
+                {{ $t('homeworkManager.homeworkListSection.actionButtons.delete') }}
+              </button>
+              <button @click="fetchSubmissions(homework)" class="btn btn-secondary no-width">
+                {{ $t('homeworkManager.homeworkListSection.actionButtons.viewSubmissions') }}
+              </button>
             </td>
           </tr>
         </tbody>
@@ -79,64 +105,95 @@
 
     <!-- Rendus des élèves -->
     <div class="submission-section" v-if="selectedSubmissions.length">
-      <h3>Rendus pour le devoir : {{ selectedHomeworkTitle }}</h3>
+      <h3>{{ $t('homeworkManager.submissionSection.title', { homeworkTitle: selectedHomeworkTitle }) }}</h3>
       <table class="submissions-table">
         <thead>
           <tr>
-            <th>Étudiant</th>
-            <th>Fichier</th>
-            <th>Commentaire</th>
-            <th>Actions</th>
+            <th>{{ $t('homeworkManager.submissionSection.tableHeaders.student') }}</th>
+            <th>{{ $t('homeworkManager.submissionSection.tableHeaders.file') }}</th>
+            <th>{{ $t('homeworkManager.submissionSection.tableHeaders.comment') }}</th>
+            <th>{{ $t('homeworkManager.submissionSection.tableHeaders.actions') }}</th>
           </tr>
         </thead>
         <tbody>
           <tr v-for="submission in selectedSubmissions" :key="submission.id">
             <td>{{ submission.student.username }} ({{ submission.student.email }})</td>
-            <td><a :href="submission.file_path" target="_blank">Télécharger</a></td>
-            <td>{{ submission.comment || 'Aucun' }}</td>
             <td>
-              <button @click="openCommentForm(submission)" class="btn btn-secondary no-width">Ajouter/Modifier</button>
+              <a :href="submission.file_path" target="_blank">
+                {{ $t('homeworkManager.homeworkListSection.downloadLink') }}
+              </a>
+            </td>
+            <td>{{ submission.comment || $t('homeworkManager.submissionSection.noComment') }}</td>
+            <td>
+              <button @click="openCommentForm(submission)" class="btn btn-secondary no-width">
+                {{ $t('homeworkManager.submissionSection.commentButton') }}
+              </button>
             </td>
           </tr>
         </tbody>
       </table>
-      <button @click="selectedSubmissions = []" class="btn btn-secondary no-width">Fermer</button>
+      <button @click="selectedSubmissions = []" class="btn btn-secondary no-width">
+        {{ $t('homeworkManager.submissionSection.closeButton') }}
+      </button>
     </div>
 
     <!-- Modification du devoir -->
     <div class="edit-homework-section" v-if="showEditForm">
-      <h3>Modifier le devoir</h3>
+      <h3>{{ $t('homeworkManager.editHomeworkSection.title') }}</h3>
       <form @submit.prevent="updateHomework" class="edit-form" enctype="multipart/form-data">
         <div class="form-group">
-          <input v-model="editHomework.title" placeholder="Titre du devoir" class="form-control" required />
+          <input
+            v-model="editHomework.title"
+            :placeholder="$t('homeworkManager.editHomeworkSection.editForm.titlePlaceholder')"
+            class="form-control"
+            required
+          />
         </div>
         <div class="form-group">
-          <textarea v-model="editHomework.description" placeholder="Description du devoir" class="form-control" required></textarea>
+          <textarea
+            v-model="editHomework.description"
+            :placeholder="$t('homeworkManager.editHomeworkSection.editForm.descriptionPlaceholder')"
+            class="form-control"
+            required
+          ></textarea>
         </div>
         <div class="form-group">
           <input type="date" v-model="editHomework.due_date" class="form-control" required />
         </div>
         <div class="form-group">
-          <label>Modifier le document :</label>
-          <input type="file" accept="application/pdf" @change="handleEditDocumentUpload" class="form-control  input-file" />
+          <label>{{ $t('homeworkManager.editHomeworkSection.editForm.documentLabel') }}</label>
+          <input type="file" accept="application/pdf" @change="handleEditDocumentUpload" class="form-control input-file" />
         </div>
         <div class="action-buttons">
-          <button type="submit" class="btn btnSp">Enregistrer les modifications</button>
-          <button type="button" @click="cancelEdit" class="btn btn-secondary btnSp">Annuler</button>
+          <button type="submit" class="btn btnSp">
+            {{ $t('homeworkManager.editHomeworkSection.editForm.submitButton') }}
+          </button>
+          <button type="button" @click="cancelEdit" class="btn btn-secondary btnSp">
+            {{ $t('homeworkManager.editHomeworkSection.editForm.cancelButton') }}
+          </button>
         </div>
       </form>
     </div>
 
     <!-- Commentaire sur une soumission -->
     <div class="comment-section" v-if="showCommentForm">
-      <h3>Ajouter/Modifier le commentaire</h3>
+      <h3>{{ $t('homeworkManager.submissionSection.commentButton') }}</h3>
       <form @submit.prevent="submitComment" class="comment-form">
         <div class="form-group">
-          <textarea v-model="commentData.comment" placeholder="Votre commentaire" class="form-control" required></textarea>
+          <textarea
+            v-model="commentData.comment"
+            :placeholder="$t('homeworkManager.submissionSection.commentButton')"
+            class="form-control"
+            required
+          ></textarea>
         </div>
         <div class="action-buttons">
-          <button type="submit" class="btn btnSp">Envoyer</button>
-          <button type="button" @click="cancelComment" class="btn btn-secondary btnSp">Annuler</button>
+          <button type="submit" class="btn btnSp">
+            {{ $t('homeworkManager.submissionSection.commentButton') }}
+          </button>
+          <button type="button" @click="cancelComment" class="btn btn-secondary btnSp">
+            {{ $t('homeworkManager.editHomeworkSection.editForm.cancelButton') }}
+          </button>
         </div>
       </form>
     </div>

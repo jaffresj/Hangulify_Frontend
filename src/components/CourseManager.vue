@@ -1,31 +1,31 @@
 <template>
   <div class="course-manager-container">
+    <h2 class="text-center">{{ $t('courseManager.title') }}</h2>
+
     <button v-if="!editingCourse" class="btn-create-course" @click="showCreateCourseForm = !showCreateCourseForm">
-      {{ showCreateCourseForm ? "Annuler" : "Créer un nouveau cours" }}
+      {{ showCreateCourseForm ? $t('courseManager.cancelButton') : $t('courseManager.createCourseButton') }}
     </button>
 
     <div v-if="showCreateCourseForm && !editingCourse" class="form-section create-course">
-      <h3>Créer un cours</h3>
-      <input v-model="newCourseForm.title" placeholder="Titre du cours" />
-      <textarea v-model="newCourseForm.description" placeholder="Description"></textarea>
-      <p class="info-text">
-        Le titre et la description du cours sont obligatoires.
-      </p>
+      <h3>{{ $t('courseManager.createCourseForm.title') }}</h3>
+      <input v-model="newCourseForm.title" :placeholder="$t('courseManager.createCourseForm.courseTitlePlaceholder')" />
+      <textarea v-model="newCourseForm.description" :placeholder="$t('courseManager.createCourseForm.courseDescriptionPlaceholder')"></textarea>
+      <p class="info-text">{{ $t('courseManager.createCourseForm.infoText') }}</p>
       <label>
-        Public
+        {{ $t('courseManager.createCourseForm.publicLabel') }}
         <input type="checkbox" v-model="newCourseForm.is_public" class="no-width" />
       </label>
 
-      <h4>Sections du cours</h4>
+      <h4>{{ $t('courseManager.createCourseForm.sectionsTitle') }}</h4>
       <div v-for="(section, index) in newCourseForm.sections" :key="index" class="section-item">
         <select v-model="section.type">
-          <option value="text">Texte</option>
-          <option value="file">Fichier</option>
-          <option value="title">Titre</option>
+          <option value="text">{{ $t('courseManager.section.optionText') }}</option>
+          <option value="file">{{ $t('courseManager.section.optionFile') }}</option>
+          <option value="title">{{ $t('courseManager.section.optionTitle') }}</option>
         </select>
 
         <div v-if="section.type === 'text'" class="section-item-div">
-          <textarea v-model="section.content" placeholder="Contenu de la section"></textarea>
+          <textarea v-model="section.content" :placeholder="$t('courseManager.section.textPlaceholder')"></textarea>
         </div>
 
         <div v-else-if="section.type === 'file'" class="section-item-div">
@@ -35,25 +35,25 @@
             @change="handleFileUpload($event, section)"
           />
           <div v-if="section.file_path">
-            <a :href="section.file_path" target="_blank">Voir le fichier actuel</a>
+            <a :href="section.file_path" target="_blank">{{ $t('courseManager.section.fileUploadLabel') }}</a>
           </div>
         </div>
 
         <div v-else-if="section.type === 'title'" class="section-item-div">
-          <input v-model="section.title" placeholder="Titre de la section" />
+          <input v-model="section.title" :placeholder="$t('courseManager.section.titlePlaceholder')" />
         </div>
 
         <div class="section-buttons">
-          <button @click="moveSectionUp(index)" :disabled="index === 0">↑</button>
-          <button @click="moveSectionDown(index)" :disabled="index === newCourseForm.sections.length - 1">↓</button>
+          <button @click="moveSectionUp(index)" :disabled="index === 0">{{ $t('courseManager.section.moveUp') }}</button>
+          <button @click="moveSectionDown(index)" :disabled="index === newCourseForm.sections.length - 1">{{ $t('courseManager.section.moveDown') }}</button>
         </div>
 
-        <button @click="removeSection(index)">Supprimer la section</button>
+        <button @click="removeSection(index)">{{ $t('courseManager.section.removeSection') }}</button>
       </div>
 
       <div class="button-collone">
-        <button @click="addSection('create')">Ajouter une section</button>
-        <button @click="createCourse">Créer</button>
+        <button @click="addSection('create')">{{ $t('courseManager.createCourseForm.addSectionButton') }}</button>
+        <button @click="createCourse">{{ $t('courseManager.createCourseForm.createButton') }}</button>
       </div>
     </div>
 
@@ -61,35 +61,33 @@
       <li v-for="course in filteredCourses" :key="course.id">
         <h4>{{ course.title }}</h4>
         <p>{{ course.description }}</p>
-        <p v-if="course.is_public">Ce cours est public.</p>
-        <p v-else>Ce cours est privé.</p>
-        <button @click="deleteCourse(course.id)">Supprimer</button>
-        <button @click="startEditingCourse(course)">Modifier</button>
+        <p v-if="course.is_public">{{ $t('courseManager.courseList.courseItem.publicText') }}</p>
+        <p v-else>{{ $t('courseManager.courseList.courseItem.privateText') }}</p>
+        <button @click="deleteCourse(course.id)">{{ $t('courseManager.courseList.courseItem.deleteButton') }}</button>
+        <button @click="startEditingCourse(course)">{{ $t('courseManager.courseList.courseItem.editButton') }}</button>
       </li>
     </ul>
 
     <div v-if="editingCourse && !showCreateCourseForm" class="form-section">
-      <h3>Modifier le cours</h3>
-      <input v-model="editingCourseForm.title" placeholder="Titre du cours" />
-      <textarea v-model="editingCourseForm.description" placeholder="Description"></textarea>
-      <p class="info-text">
-        Le titre et la description du cours sont obligatoires.
-      </p>
+      <h3>{{ $t('courseManager.editCourseForm.title') }}</h3>
+      <input v-model="editingCourseForm.title" :placeholder="$t('courseManager.editCourseForm.courseTitlePlaceholder')" />
+      <textarea v-model="editingCourseForm.description" :placeholder="$t('courseManager.editCourseForm.courseDescriptionPlaceholder')"></textarea>
+      <p class="info-text">{{ $t('courseManager.editCourseForm.infoText') }}</p>
       <label>
-        Public
+        {{ $t('courseManager.editCourseForm.publicLabel') }}
         <input type="checkbox" v-model="editingCourseForm.is_public" class="no-width" />
       </label>
 
-      <h4>Sections du cours</h4>
+      <h4>{{ $t('courseManager.editCourseForm.sectionsTitle') }}</h4>
       <div v-for="(section, index) in editingCourseForm.sections" :key="index" class="section-item">
         <select v-model="section.type">
-          <option value="text">Texte</option>
-          <option value="file">Fichier</option>
-          <option value="title">Titre</option>
+          <option value="text">{{ $t('courseManager.section.optionText') }}</option>
+          <option value="file">{{ $t('courseManager.section.optionFile') }}</option>
+          <option value="title">{{ $t('courseManager.section.optionTitle') }}</option>
         </select>
 
         <div v-if="section.type === 'text'" class="section-item-div">
-          <textarea v-model="section.content" placeholder="Contenu de la section"></textarea>
+          <textarea v-model="section.content" :placeholder="$t('courseManager.section.textPlaceholder')"></textarea>
         </div>
 
         <div v-else-if="section.type === 'file'" class="section-item-div">
@@ -99,27 +97,27 @@
             @change="handleFileUpload($event, section)"
           />
           <div v-if="section.file_path">
-            <a :href="section.file_path" target="_blank">Voir le fichier actuel</a>
+            <a :href="section.file_path" target="_blank">{{ $t('courseManager.section.fileUploadLabel') }}</a>
           </div>
         </div>
 
         <div v-else-if="section.type === 'title'" class="section-item-div">
-          <input v-model="section.title" placeholder="Titre de la section" />
+          <input v-model="section.title" :placeholder="$t('courseManager.section.titlePlaceholder')" />
         </div>
 
         <div class="section-buttons">
-          <button @click="moveSectionUp(index, 'edit')" :disabled="index === 0">↑</button>
-          <button @click="moveSectionDown(index, 'edit')" :disabled="index === editingCourseForm.sections.length - 1">↓</button>
+          <button @click="moveSectionUp(index, 'edit')" :disabled="index === 0">{{ $t('courseManager.section.moveUp') }}</button>
+          <button @click="moveSectionDown(index, 'edit')" :disabled="index === editingCourseForm.sections.length - 1">{{ $t('courseManager.section.moveDown') }}</button>
         </div>
 
-        <button @click="removeSection(index, 'edit')">Supprimer la section</button>
+        <button @click="removeSection(index, 'edit')">{{ $t('courseManager.section.removeSection') }}</button>
       </div>
 
       <div class="button-collone">
-        <button @click="addSection('edit')">Ajouter une section</button>
+        <button @click="addSection('edit')">{{ $t('courseManager.editCourseForm.addSectionButton') }}</button>
         <div>
-          <button @click="updateCourse">Mettre à jour</button>
-          <button @click="cancelEditing">Annuler</button>
+          <button @click="updateCourse">{{ $t('courseManager.editCourseForm.updateButton') }}</button>
+          <button @click="cancelEditing">{{ $t('courseManager.editCourseForm.cancelButton') }}</button>
         </div>
       </div>
     </div>
@@ -361,7 +359,6 @@ export default {
 
 <style scoped>
 .course-manager-container {
-  padding: 20px;
   background-color: var(--background-color);
 }
 

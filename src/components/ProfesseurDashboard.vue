@@ -1,44 +1,51 @@
 <template>
-  <div v-if="isLoading" class="loading-container">
-    <p>Chargement en cours...</p>
-  </div>
-  <div v-else>
-    <div v-if="isLoggedIn && user?.role == 'professeur'" class="dashboard-container">
-      <h1 class="text-center">Tableau de bord - Professeur</h1>
-
-      <nav class="dashboard-nav">
-        <button 
-          class="btn" 
-          :class="{ active: currentSection === 'courses' }" 
-          @click="currentSection = 'courses'"
-        >Cours</button>
-        <button 
-          class="btn" 
-          :class="{ active: currentSection === 'homeworks' }" 
-          @click="currentSection = 'homeworks'"
-        >Travaux Maison</button>
-        <button 
-          class="btn" 
-          :class="{ active: currentSection === 'students' }" 
-          @click="currentSection = 'students'"
-        >Etudiants</button>
-      </nav>
-
-      <section v-if="currentSection === 'courses'">
-        <h2>Gestion des cours</h2>
-        <CourseManager />
-      </section>
-
-      <section v-if="currentSection === 'homeworks'">
-        <HomeworkManager />
-      </section>
-
-      <section v-if="currentSection === 'students'">
-        <StudentManager />
-      </section>
+  <div>
+    <div v-if="isLoading" class="loading-container">
+      <p>{{ $t('dashboard.loading') }}</p>
     </div>
-    <div v-else class="loading-container">
-      <p>Vous n'avez pas accès à cette page.</p>
+    <div v-else>
+      <div v-if="isLoggedIn && user?.role == 'professeur'" class="dashboard-container">
+        <h1 class="text-center">{{ $t('dashboard.professorDashboard') }}</h1>
+
+        <nav class="dashboard-nav">
+          <button 
+            class="btn" 
+            :class="{ active: currentSection === 'courses' }" 
+            @click="currentSection = 'courses'"
+          >
+            {{ $t('dashboard.nav.courses') }}
+          </button>
+          <button 
+            class="btn" 
+            :class="{ active: currentSection === 'homeworks' }" 
+            @click="currentSection = 'homeworks'"
+          >
+            {{ $t('dashboard.nav.homeworks') }}
+          </button>
+          <button 
+            class="btn" 
+            :class="{ active: currentSection === 'students' }" 
+            @click="currentSection = 'students'"
+          >
+            {{ $t('dashboard.nav.students') }}
+          </button>
+        </nav>
+
+        <section v-if="currentSection === 'courses'">
+          <CourseManager />
+        </section>
+
+        <section v-if="currentSection === 'homeworks'">
+          <HomeworkManager />
+        </section>
+
+        <section v-if="currentSection === 'students'">
+          <StudentManager />
+        </section>
+      </div>
+      <div v-else class="loading-container">
+        <p>{{ $t('dashboard.accessDenied') }}</p>
+      </div>
     </div>
   </div>
 </template>

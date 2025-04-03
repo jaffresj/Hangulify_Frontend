@@ -30,6 +30,8 @@
 
 <script>
 import { useUserStore } from "@/stores/userStore";
+import { useI18n } from "vue-i18n";
+import { useHead } from "@vueuse/head";
 
 export default {
   name: "PageAccueil",
@@ -57,6 +59,14 @@ export default {
   },
   setup() {
     const userStore = useUserStore();
+    const { t } = useI18n();
+
+    useHead({
+      meta: [
+        { name: "description", content: t("homePage.description") }
+      ]
+    });
+
     return { userStore };
   },
 };
