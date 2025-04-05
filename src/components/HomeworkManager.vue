@@ -275,6 +275,10 @@ export default {
     },
     async fetchAssignedHomeworks() {
       this.loadingHomeworks = true;
+      this.newHomework.title = '';
+      this.newHomework.description = '';
+      this.newHomework.due_date = '';
+      this.newHomework.documentFile = null;
       try {
         const response = await axios.get(
           `${process.env.VUE_APP_API_URL}/professor/homeworks`,

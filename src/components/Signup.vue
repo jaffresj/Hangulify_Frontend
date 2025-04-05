@@ -81,46 +81,63 @@
 
 <script>
 import axios from "axios";
+import { ref } from "vue";
+import { useI18n } from "vue-i18n";
+import { useRouter } from "vue-router";
 
 export default {
   name: "PageSignup",
-  data() {
-    return {
-      email: "",
-      username: "",
-      password: "",
-      role: "",
-      showPassword: false,
-      errorMessage: null,
-      isLoading: false,
+  setup() {
+    const { locale } = useI18n();
+    const router = useRouter();
+
+    const email = ref("");
+    const username = ref("");
+    const password = ref("");
+    const role = ref("");
+    const showPassword = ref(false);
+    const errorMessage = ref(null);
+    const isLoading = ref(false);
+
+    const togglePasswordVisibility = () => {
+      showPassword.value = !showPassword.value;
     };
-  },
-  methods: {
-    togglePasswordVisibility() {
-      this.showPassword = !this.showPassword;
-    },
-    async handleSignup() {
-      this.errorMessage = null;
-      this.isLoading = true;
+
+    const handleSignup = async () => {
+      errorMessage.value = null;
+      isLoading.value = true;
       try {
         const response = await axios.post(`${process.env.VUE_APP_API_URL}/auth/register`, {
-          email: this.email,
-          username: this.username,
-          password: this.password,
-          role: this.role,
+          email: email.value,
+          username: username.value,
+          password: password.value,
+          role: role.value,
+          lang: locale.value,
         });
         alert(response.data.message);
-        this.$router.push("/login");
+        router.push("/login");
       } catch (error) {
         if (error.response && error.response.data) {
-          this.errorMessage = error.response.data.error;
+          errorMessage.value = error.response.data.error;
         } else {
-          this.errorMessage = "Une erreur est survenue. Veuillez réessayer.";
+          errorMessage.value = "Une erreur est survenue. Veuillez réessayer.";
         }
       } finally {
-        this.isLoading = false;
+        isLoading.value = false;
       }
-    },
+    };
+
+    return {
+      email,
+      username,
+      password,
+      role,
+      showPassword,
+      errorMessage,
+      isLoading,
+      togglePasswordVisibility,
+      handleSignup,
+    };
   },
 };
 </script>

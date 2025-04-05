@@ -64,51 +64,67 @@
 
 <script>
 import axios from "axios";
+import { ref } from "vue";
+import { useI18n } from "vue-i18n";
+import { useRouter } from "vue-router";
 import { useUserStore } from "@/stores/userStore";
 
 export default {
   name: "PageLogin",
-  data() {
-    return {
-      email: "",
-      password: "",
-      showPassword: false,
-      errorMessage: null,
-      isLoading: false,
-    };
-  },
-  methods: {
-    togglePasswordVisibility() {
-      this.showPassword = !this.showPassword;
-    },
-    async handleLogin() {
-      this.isLoading = true;
-      try {
-        const response = await axios.post(`${process.env.VUE_APP_API_URL}/auth/login`, {
-          email: this.email,
-          password: this.password,
-        },
-        { withCredentials: true }
-      );
-        await this.userStore.setToken(response.data.token);
-
-        await this.userStore.fetchUser();
-
-        const redirect = this.$route.query.redirect || "/";
-        this.$router.push(redirect);
-      } catch (error) {
-        this.errorMessage = "Échec de la connexion. Veuillez vérifier vos identifiants.";
-      } finally {
-        this.isLoading = false;
-      }
-    },
-    goToSignup() {
-      this.$router.push("/signup");
-    },
-  },
   setup() {
+    const email = ref("");
+    const password = ref("");
+    const showPassword = ref(false);
+    const errorMessage = ref(null);
+    const isLoading = ref(false);
+
+    const { locale } = useI18n();
+    const router = useRouter();
     const userStore = useUserStore();
-    return { userStore };
+
+    const togglePasswordVisibility = () => {
+      showPassword.value = !showPassword.value;
+    };
+
+    const handleLogin = async () => {
+      isLoading.value = true;
+      try {
+        const response = await axios.post(
+          `${process.env.VUE_APP_API_URL}/auth/login`,
+          {
+            email: email.value,
+            password: password.value,
+            lang: locale.value,
+          },
+          { withCredentials: true }
+        );
+        await userStore.setToken(response.data.token);
+        await userStore.fetchUser();
+
+        const redirect = router.currentRoute.value.query.redirect || "/";
+        router.push(redirect);
+      } catch (error) {
+        errorMessage.value =
+          "Échec de la connexion. Veuillez vérifier vos identifiants.";
+      } finally {
+        isLoading.value = false;
+      }
+    };
+
+    const goToSignup = () => {
+      router.push("/signup");
+    };
+
+    return {
+      email,
+      password,
+      showPassword,
+      errorMessage,
+      isLoading,
+      togglePasswordVisibility,
+      handleLogin,
+      goToSignup,
+    };
   },
 };
 </script>
