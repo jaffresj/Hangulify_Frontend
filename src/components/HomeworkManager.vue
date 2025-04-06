@@ -1,12 +1,13 @@
 <template>
-  <div class="homework-manager block-formB">
+  <div class="block-formB">
     <h2 class="text-center">{{ $t('homeworkManager.title') }}</h2>
 
     <!-- Formulaire d'assignation d'un nouveau devoir -->
-    <div class="assignment-section">
+    <div class="homework-section">
       <h3>{{ $t('homeworkManager.assignmentSection.title') }}</h3>
       <form @submit.prevent="assignHomework" class="assignment-form" enctype="multipart/form-data">
-        <div class="form-group">
+        <div class="form-group-c">
+          <label for="Homework title">{{ $t('homeworkManager.assignmentSection.assignmentForm.titlePlaceholder') }}</label>
           <input
             v-model="newHomework.title"
             :placeholder="$t('homeworkManager.assignmentSection.assignmentForm.titlePlaceholder')"
@@ -14,7 +15,8 @@
             required
           />
         </div>
-        <div class="form-group">
+        <div class="form-group-c">
+          <label for="Homework title">{{ $t('homeworkManager.assignmentSection.assignmentForm.descriptionPlaceholder') }}</label>
           <textarea
             v-model="newHomework.description"
             :placeholder="$t('homeworkManager.assignmentSection.assignmentForm.descriptionPlaceholder')"
@@ -22,7 +24,8 @@
             required
           ></textarea>
         </div>
-        <div class="form-group">
+        <div class="form-group-c">
+          <label for="Homework title">{{ $t('homeworkManager.assignmentSection.assignmentForm.due_date') }}</label>
           <input type="date" v-model="newHomework.due_date" class="form-control" required />
         </div>
         <div class="form-group">
@@ -50,8 +53,9 @@
             <p>{{ $t('homeworkManager.students.loading') }}</p>
           </div>
         </div>
-        <button type="submit" class="btn btnSp">
-          {{ $t('homeworkManager.assignmentSection.assignmentForm.submitButton') }}
+        <button type="submit" class="btn btnSp" :disabled="assignHomeworkLoading">
+          <span v-if="assignHomeworkLoading">{{ $t('homeworkManager.loadingText') }}</span>
+          <span v-else>{{ $t('homeworkManager.assignmentSection.assignmentForm.submitButton') }}</span>
         </button>
       </form>
       <div v-if="message" class="message success">{{ message }}</div>
@@ -59,7 +63,7 @@
     </div>
 
     <!-- Liste des devoirs assignés -->
-    <div class="homework-list-section">
+    <div class="homework-section">
       <h3 class="text-center">{{ $t('homeworkManager.homeworkListSection.title') }}</h3>
       <input v-model="searchQuery" :placeholder="$t('homeworkManager.homeworkListSection.searchPlaceholder')" class="form-control" />
       <div v-if="loadingHomeworks">
@@ -104,7 +108,7 @@
     </div>
 
     <!-- Rendus des élèves -->
-    <div class="submission-section" v-if="selectedSubmissions.length">
+    <div class="homework-section" v-if="selectedSubmissions.length">
       <h3>{{ $t('homeworkManager.submissionSection.title', { homeworkTitle: selectedHomeworkTitle }) }}</h3>
       <table class="submissions-table">
         <thead>
@@ -138,7 +142,7 @@
     </div>
 
     <!-- Modification du devoir -->
-    <div class="edit-homework-section" v-if="showEditForm">
+    <div class="homework-section" v-if="showEditForm">
       <h3>{{ $t('homeworkManager.editHomeworkSection.title') }}</h3>
       <form @submit.prevent="updateHomework" class="edit-form" enctype="multipart/form-data">
         <div class="form-group">
@@ -165,8 +169,9 @@
           <input type="file" accept="application/pdf" @change="handleEditDocumentUpload" class="form-control input-file" />
         </div>
         <div class="action-buttons">
-          <button type="submit" class="btn btnSp">
-            {{ $t('homeworkManager.editHomeworkSection.editForm.submitButton') }}
+          <button type="submit" class="btn btnSp" :disabled="modifyHomeworkLoading">
+            <span v-if="modifyHomeworkLoading">{{ $t('homeworkManager.loadingText') }}</span>
+            <span v-else>{{ $t('homeworkManager.editHomeworkSection.editForm.submitButton') }}</span>
           </button>
           <button type="button" @click="cancelEdit" class="btn btn-secondary btnSp">
             {{ $t('homeworkManager.editHomeworkSection.editForm.cancelButton') }}
@@ -176,7 +181,7 @@
     </div>
 
     <!-- Commentaire sur une soumission -->
-    <div class="comment-section" v-if="showCommentForm">
+    <div class="homework-section" v-if="showCommentForm">
       <h3>{{ $t('homeworkManager.submissionSection.commentButton') }}</h3>
       <form @submit.prevent="submitComment" class="comment-form">
         <div class="form-group">
@@ -239,7 +244,9 @@ export default {
       message: '',
       error: '',
       loadingHomeworks: false,
-      loadingStudents: false
+      loadingStudents: false,
+      assignHomeworkLoading: false,
+      modifyHomeworkLoading: false,
     };
   },
   computed: {
@@ -305,6 +312,7 @@ export default {
       }
     },
     async assignHomework() {
+      this.assignHomeworkLoading = true;
       this.message = '';
       this.error = '';
       if (!this.newHomework.student_ids.length) {
@@ -346,6 +354,8 @@ export default {
         this.error =
           err.response?.data?.error ||
           "Erreur lors de l'assignation du devoir";
+      } finally {
+        this.assignHomeworkLoading = false;
       }
     },
     // Ouvrir le formulaire d'édition prérempli avec les infos du devoir sélectionné
@@ -364,6 +374,7 @@ export default {
       this.editHomework.documentFile = file;
     },
     async updateHomework() {
+      this.modifyHomeworkLoading = true;
       this.message = '';
       this.error = '';
       try {
@@ -394,6 +405,8 @@ export default {
         this.error =
           err.response?.data?.error ||
           "Erreur lors de la mise à jour du devoir";
+      } finally {
+        this.modifyHomeworkLoading = false;
       }
     },
     async deleteHomework(homeworkId) {
@@ -584,5 +597,9 @@ td {
 
 .btnSp {
   width: auto !important;
+}
+
+.homework-section {
+  margin-bottom: 50px;
 }
 </style>

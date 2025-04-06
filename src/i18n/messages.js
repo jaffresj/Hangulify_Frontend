@@ -14,6 +14,7 @@ export default {
         // homeworkManager.vue
         homeworkManager: {
           title: "Homework Management",
+          loadingText: "Loading...",
           assignmentSection: {
             title: "Assign a New Homework",
             assignmentForm: {
@@ -21,7 +22,8 @@ export default {
               descriptionPlaceholder: "Homework description",
               dueDatePlaceholder: "Due date",
               documentLabel: "Choose a document:",
-              submitButton: "Assign Homework"
+              submitButton: "Assign Homework",
+              due_date: "Due date",
             }
           },
           students: {
@@ -81,6 +83,7 @@ export default {
           title: "Course Management",
           createCourseButton: "Create a new course",
           cancelButton: "Cancel",
+          loadingText: "Loading...",
           createCourseForm: {
             title: "Create a Course",
             courseTitlePlaceholder: "Course title",
@@ -233,8 +236,6 @@ export default {
           profile: "Profile",
           logout: "Logout"
         },
-        // HomeworkManager.vue
-        // A faire plus tard
         loginPage: {
           title: "Login",
           emailLabel: "Email",
@@ -338,7 +339,8 @@ export default {
           deleteButton: "Delete",
           addStudentTitle: "Add a Student",
           newStudentPlaceholder: "Student's email",
-          inviteButton: "Invite"
+          inviteButton: "Invite",
+          loadingText: "Loading...",
         },
         studentSubmitHomework: {
           title: "Submit Homework",
@@ -348,7 +350,8 @@ export default {
           downloadLink: "Download homework file",
           uploadInstruction: "This is a document homework. Please upload your document:",
           submitButton: "Submit Document",
-          backToList: "Back to homework list"
+          backToList: "Back to homework list",
+          alreadySubmitted: "You have already submitted this homework.",
         },
         accountVerification: {
           title: "Account Verification",
@@ -371,6 +374,7 @@ export default {
         // homeworkManager.vue
         homeworkManager: {
           title: "Gestion des travaux maison",
+          loadingText: "Chargement...",
           assignmentSection: {
             title: "Assigner un nouveau devoir",
             assignmentForm: {
@@ -378,7 +382,8 @@ export default {
               descriptionPlaceholder: "Description du devoir",
               dueDatePlaceholder: "Date limite",
               documentLabel: "Choisir un document :",
-              submitButton: "Assigner le devoir"
+              submitButton: "Assigner le devoir",
+              due_date: "Date limite",
             }
           },
           students: {
@@ -438,6 +443,7 @@ export default {
         title: "Gestion des cours",
         createCourseButton: "Créer un nouveau cours",
         cancelButton: "Annuler",
+        loadingText: "Chargement...",
         createCourseForm: {
           title: "Créer un cours",
           courseTitlePlaceholder: "Titre du cours",
@@ -707,7 +713,8 @@ export default {
         deleteButton: "Supprimer",
         addStudentTitle: "Ajouter un étudiant",
         newStudentPlaceholder: "Email de l'étudiant",
-        inviteButton: "Inviter"
+        inviteButton: "Inviter",
+        loadingText: "Chargement...",
       },
       // Student Submit Homework
       studentSubmitHomework: {
@@ -718,7 +725,8 @@ export default {
         downloadLink: "Télécharger le fichier du devoir",
         uploadInstruction: "Ceci est un devoir document. Veuillez uploader votre document :",
         submitButton: "Soumettre le document",
-        backToList: "Retour à la liste des devoirs"
+        backToList: "Retour à la liste des devoirs",
+        alreadySubmitted: "Vous avez déjà rendu ce devoir.",
       },
       // Account Verification
       accountVerification: {
@@ -742,6 +750,7 @@ export default {
       // homeworkManager.vue
       homeworkManager: {
         title: "과제 관리",
+        loadingText: "로딩 중...",
         assignmentSection: {
           title: "새 과제 할당",
           assignmentForm: {
@@ -749,7 +758,8 @@ export default {
             descriptionPlaceholder: "과제 설명",
             dueDatePlaceholder: "마감일",
             documentLabel: "문서 선택:",
-            submitButton: "과제 할당"
+            submitButton: "과제 할당",
+            due_date: "마감일",
           }
         },
         students: {
@@ -809,6 +819,7 @@ export default {
         title: "코스 관리",
         createCourseButton: "새 코스 생성",
         cancelButton: "취소",
+        loadingText: "로딩 중...",
         createCourseForm: {
           title: "코스 생성",
           courseTitlePlaceholder: "코스 제목",
@@ -1078,7 +1089,8 @@ export default {
         deleteButton: "삭제",
         addStudentTitle: "학생 추가",
         newStudentPlaceholder: "학생 이메일",
-        inviteButton: "초대하기"
+        inviteButton: "초대하기",
+        loadingText: "로딩 중...",
       },
       // Student Submit Homework
       studentSubmitHomework: {
@@ -1089,7 +1101,8 @@ export default {
         downloadLink: "과제 파일 다운로드",
         uploadInstruction: "이 과제는 문서 제출형입니다. 문서를 업로드해 주세요:",
         submitButton: "문서 제출",
-        backToList: "과제 목록으로 돌아가기"
+        backToList: "과제 목록으로 돌아가기",
+        alreadySubmitted: "이미 이 과제를 제출했습니다.",
       },
       // Account Verification
       accountVerification: {

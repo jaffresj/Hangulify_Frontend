@@ -18,8 +18,10 @@
         <button 
           @click="removeStudent(student.id)" 
           class="btn delete-btn btnSp"
+          :disabled="removeStudentLoading"
         >
-          {{ $t('studentManager.deleteButton') }}
+          <span v-if="removeStudentLoading">{{ $t('studentManager.loadingText') }}</span>
+          <span v-else>{{ $t('studentManager.deleteButton') }}</span>
         </button>
       </li>
     </ul>
@@ -33,8 +35,10 @@
     <button 
       @click="inviteStudent" 
       class="btn btnSp"
+      :disabled="inviteStudentLoading"
     >
-      {{ $t('studentManager.inviteButton') }}
+      <span v-if="inviteStudentLoading">{{ $t('studentManager.loadingText') }}</span>
+      <span v-else>{{ $t('studentManager.inviteButton') }}</span>
     </button>
   </div>
 </template>
@@ -47,7 +51,9 @@ export default {
     return {
       students: [],
       searchQuery: '',
-      newStudentEmail: ''
+      newStudentEmail: '',
+      inviteStudentLoading: false,
+      removeStudentLoading: false
     };
   },
   computed: {
@@ -70,6 +76,7 @@ export default {
       }
     },
     async inviteStudent() {
+      this.inviteStudentLoading = true;
       try {
         if (!this.newStudentEmail) {
           alert("Veuillez entrer un email valide.");
@@ -84,9 +91,12 @@ export default {
         this.fetchStudents();
       } catch (error) {
         console.error("Erreur lors de l'invitation de l'étudiant :", error);
+      } finally {
+        this.inviteStudentLoading = false;
       }
     },
     async removeStudent(studentId) {
+      this.removeStudentLoading = true;
       try {
         await axios.put(`${process.env.VUE_APP_API_URL}/professor/students`,
           { studentIds: this.students.filter(s => s.id !== studentId).map(s => s.id) },
@@ -95,6 +105,8 @@ export default {
         this.fetchStudents();
       } catch (error) {
         console.error("Erreur lors de la suppression de l'étudiant :", error);
+      } finally {
+        this.removeStudentLoading = false;
       }
     }
   },

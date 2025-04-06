@@ -53,7 +53,10 @@
 
       <div class="button-collone">
         <button @click="addSection('create')">{{ $t('courseManager.createCourseForm.addSectionButton') }}</button>
-        <button @click="createCourse">{{ $t('courseManager.createCourseForm.createButton') }}</button>
+          <button @click="createCourse" :disabled="createCourseLoading">
+            <span v-if="createCourseLoading">{{ $t('courseManager.loadingText') }}</span>
+            <span v-else>{{ $t('courseManager.createCourseForm.createButton') }}</span>
+          </button>
       </div>
     </div>
 
@@ -116,7 +119,10 @@
       <div class="button-collone">
         <button @click="addSection('edit')">{{ $t('courseManager.editCourseForm.addSectionButton') }}</button>
         <div>
-          <button @click="updateCourse">{{ $t('courseManager.editCourseForm.updateButton') }}</button>
+          <button @click="updateCourse" :disabled="updateCourseLoading">
+            <span v-if="updateCourseLoading">{{ $t('courseManager.loadingText') }}</span>
+            <span v-else>{{ $t('courseManager.editCourseForm.updateButton') }}</span>
+          </button>
           <button @click="cancelEditing">{{ $t('courseManager.editCourseForm.cancelButton') }}</button>
         </div>
       </div>
@@ -147,6 +153,8 @@ export default {
       },
       showCreateCourseForm: false,
       editingCourse: false,
+      createCourseLoading: false,
+      updateCourseLoading: false,
     };
   },
   computed: {
@@ -178,6 +186,7 @@ export default {
       }
     },
     async createCourse() {
+      this.createCourseLoading = true;
       try {
         if (this.newCourseForm.title === "" || this.newCourseForm.description === "") {
           alert("Veuillez remplir tous les champs obligatoires.");
@@ -215,9 +224,12 @@ export default {
         this.fetchCourses();
       } catch (error) {
         console.error("Erreur lors de la création du cours :", error.response?.data || error);
+      } finally {
+        this.createCourseLoading = false;
       }
     },
     async updateCourse() {
+      this.updateCourseLoading = true;
       try {
         const formData = new FormData();
         formData.append("title", this.editingCourseForm.title);
@@ -255,6 +267,8 @@ export default {
           "Erreur lors de la mise à jour du cours :",
           error.response?.data || error
         );
+      } finally {
+        this.updateCourseLoading = false;
       }
     },
     async deleteCourse(courseId) {

@@ -4,6 +4,9 @@
     <div v-if="loading" class="loading-container">
       <p>{{ $t('studentSubmitHomework.loading') }}</p>
     </div>
+    <div v-if="submitOk">
+      {{ $t('studentSubmitHomework.alreadySubmitted') }}
+    </div>
     <div v-else-if="homework">
       <div v-if="isPastDue">
         <p>{{ $t('studentSubmitHomework.pastDue') }}</p>
@@ -50,7 +53,8 @@ export default {
       answers: {},
       documentFile: null,
       message: '',
-      error: ''
+      error: '',
+      submitOk: false,
     };
   },
   computed: {
@@ -64,6 +68,28 @@ export default {
   methods: {
     async fetchHomework() {
       this.loading = true;
+
+      try {
+        const response = await axios.get(
+            `${process.env.VUE_APP_API_URL}/student/homework/${this.$route.params.id}/submit`,
+            { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } }
+        );
+
+        const message = response.data.message;
+
+        if (message == "Devoir déja soumis") {
+          this.submitOk = true;
+        }
+      } catch (err) {
+        console.error("Erreur lors de la récupération du devoir", err);
+        this.error = err.response?.data?.error || "Erreur lors du chargement du devoir.";
+      }
+
+      if (this.submitOk) {
+        this.loading = false;
+        return;
+      }
+
       try {
         const response = await axios.get(
           `${process.env.VUE_APP_API_URL}/student/homework/${this.$route.params.id}`,
@@ -117,6 +143,8 @@ export default {
       } catch (err) {
         console.error("Erreur lors de la soumission du document", err);
         this.error = err.response?.data?.error || "Erreur lors de la soumission.";
+      } finally {
+        this.fetchHomework();
       }
     },
     formatDate(dateStr) {
