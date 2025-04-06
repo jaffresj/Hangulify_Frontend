@@ -26,6 +26,7 @@ import PolitiqueConfidentialite from '@/components/PolitiqueConfidentialite.vue'
 import Accessibilite from "@/components/Accessibilite.vue";
 import Cookies from "@/components/Cookies.vue";
 import Maintenance from "@/components/Maintenance.vue";
+import PatchNotes from "@/components/PatchNotes.vue";
 
 const routes = [
   {
@@ -166,6 +167,12 @@ const routes = [
     component: Maintenance,
     meta: { title: "maintenance.title", footer: true, hideHeader: true },
   },
+  {
+    path: "/patch-notes",
+    name: "PatchNotes",
+    component: PatchNotes,
+    meta: { title: "patchNotes.title", footer: true },
+  }
 ];
 
 const router = createRouter({

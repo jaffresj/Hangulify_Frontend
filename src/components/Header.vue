@@ -12,6 +12,7 @@
       <ul>
         <li><router-link to="/about">{{ $t('header.about') }}</router-link></li>
         <li><router-link to="/courses-list">{{ $t('header.courseList') }}</router-link></li>
+        <li><router-link to="/patch-notes">{{ $t('patchNotes.title') }}</router-link></li>
         <li v-if="user?.role === 'professeur'">
           <router-link to="/professeur-dashboard">{{ $t('header.teacherDashboard') }}</router-link>
         </li>

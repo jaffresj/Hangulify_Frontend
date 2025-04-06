@@ -59,6 +59,43 @@
           </div>
         </div>
       </section>
+
+      <section>
+        <h2>Patch Notes</h2>
+        <!-- Formulaire pour créer une nouvelle patch note -->
+        <form @submit.prevent="createPatchNote">
+          <input v-model="newPatchNote.title" placeholder="Titre" required />
+          <textarea v-model="newPatchNote.description" placeholder="Description" required></textarea>
+          <select v-model="newPatchNote.status">
+            <option value="in-progress">En cours</option>
+            <option value="future">Futur</option>
+          </select>
+          <button type="submit">Ajouter</button>
+        </form>
+
+        <!-- Liste des patch notes actives -->
+        <table>
+          <thead>
+            <tr>
+              <th>Titre</th>
+              <th>Description</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="patch in patchNotes" :key="patch.id">
+              <td>{{ patch.title }}</td>
+              <td>{{ patch.description }}</td>
+              <td>{{ patch.status }}</td>
+              <td>
+                <button v-if="patch.status == 'in-progress'" @click="finishPatchNote(patch.id)">Marquer comme terminé</button>
+                <button v-if="patch.status == 'future'" @click="startPatchNote(patch.id)">Marquer comme en cours</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
     </div>
     <div v-else class="loading-container">
       <p>Vous n'avez pas accès à cette page.</p>
@@ -101,6 +138,12 @@ export default {
         'StudentHomeworkList',
         'StudentSubmitHomework'
       ],
+      patchNotes: [],
+      newPatchNote: {
+        title: '',
+        description: '',
+        status: 'in-progress'
+      },
     };
   },
   methods: {
@@ -172,11 +215,53 @@ export default {
       } catch (error) {
         console.error("Erreur lors de la mise à jour du mode maintenance", error);
       }
-    }
+    },
+    async fetchPatchNotes() {
+      try {
+        const res = await axios.get(`${process.env.VUE_APP_API_URL}/admin/patch-notes`, {
+          headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
+        });
+        this.patchNotes = res.data.patchNotes;
+      } catch (error) {
+        console.error("Erreur lors de la récupération des patch notes", error);
+      }
+    },
+    async createPatchNote() {
+      try {
+        await axios.post(`${process.env.VUE_APP_API_URL}/admin/patch-notes`, this.newPatchNote, {
+          headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
+        });
+        this.newPatchNote = { title: '', description: '', status: 'in-progress' };
+        this.fetchPatchNotes();
+      } catch (error) {
+        console.error("Erreur lors de la création de la patch note", error);
+      }
+    },
+    async finishPatchNote(id) {
+      try {
+        await axios.put(`${process.env.VUE_APP_API_URL}/admin/patch-notes/${id}/finish`, {}, {
+          headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
+        });
+        this.fetchPatchNotes();
+      } catch (error) {
+        console.error("Erreur lors de la mise à jour de la patch note", error);
+      }
+    },
+    async startPatchNote(id) {
+      try {
+        await axios.put(`${process.env.VUE_APP_API_URL}/admin/patch-notes/${id}/start`, {}, {
+          headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
+        });
+        this.fetchPatchNotes();
+      } catch (error) {
+        console.error("Erreur lors de la mise à jour de la patch note", error);
+      }
+    },
   },
   mounted() {
     this.fetchUsers();
     this.fetchMaintenance();
+    this.fetchPatchNotes();
   },
   setup() {
     const userStore = useUserStore();

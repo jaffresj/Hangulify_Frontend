@@ -1,5 +1,16 @@
 export default {
     en: {
+        // PatchNotes.vue
+        patchNotes: {
+          title: "Patch Notes",
+          loading: "Loading...",
+          back: "Back",
+          status: "Status",
+          inProgress: "In Progress",
+          future: "Future",
+          date: "Date",
+          noPatchNotes: "No patch notes available at the moment."
+        },
         // ProfesseurDashboard.vue
         dashboard: {
           loading: "Loading...",
@@ -278,8 +289,6 @@ export default {
           rightsTitle: "5. Your Rights",
           rightsText: "In accordance with the law, you can access your data, correct it, or request its deletion by contacting us at: "
         },
-        // ProfesseurDashboard.vue
-        // A faire plus tard
         profilePage: {
           title: "User Profile",
           personalInfo: "Personal Information",
@@ -360,6 +369,17 @@ export default {
         },
     },
     fr: { 
+        // PatchNotes.vue
+        patchNotes: {
+          title: "Patch Notes",
+          loading: "Chargement en cours...",
+          back: "Retour",
+          status: "Statut",
+          inProgress: "En cours",
+          future: "Futur",
+          date: "Date",
+          noPatchNotes: "Aucune patch note disponible pour le moment."
+        },
         // ProfesseurDashboard.vue
         dashboard: {
           loading: "Chargement en cours...",
@@ -736,6 +756,17 @@ export default {
       }
     },
     kr: { 
+      // PatchNotes.vue
+      patchNotes: {
+        title: "패치 노트",
+        loading: "로딩 중...",
+        back: "뒤로",
+        status: "상태",
+        inProgress: "진행 중",
+        future: "미래",
+        date: "날짜",
+        noPatchNotes: "현재 이용 가능한 패치 노트가 없습니다."
+      },
       // ProfesseurDashboard.vue
       dashboard: {
         loading: "로딩 중...",
