@@ -10,17 +10,17 @@
         <span class="material-symbols-outlined">close</span>
       </button>
       <ul>
-        <li><router-link to="/about">{{ $t('header.about') }}</router-link></li>
-        <li><router-link to="/courses-list">{{ $t('header.courseList') }}</router-link></li>
-        <li><router-link to="/patch-notes">{{ $t('patchNotes.title') }}</router-link></li>
+        <li><router-link to="/about" @click="mobileMenuOpen = false">{{ $t('header.about') }}</router-link></li>
+        <li><router-link to="/courses-list" @click="mobileMenuOpen = false">{{ $t('header.courseList') }}</router-link></li>
+        <li><router-link to="/patch-notes" @click="mobileMenuOpen = false">{{ $t('patchNotes.title') }}</router-link></li>
         <li v-if="user?.role === 'professeur'">
-          <router-link to="/professeur-dashboard">{{ $t('header.teacherDashboard') }}</router-link>
+          <router-link to="/professeur-dashboard" @click="mobileMenuOpen = false">{{ $t('header.teacherDashboard') }}</router-link>
         </li>
         <li v-if="user?.role === 'etudiant'">
-          <router-link to="/student-homework-list">{{ $t('header.studentHomeworkList') }}</router-link>
+          <router-link to="/student-homework-list" @click="mobileMenuOpen = false">{{ $t('header.studentHomeworkList') }}</router-link>
         </li>
         <li v-if="user?.role === 'admin' || user?.role === 'superAdmin'">
-          <router-link to="/admin-dashboard">{{ $t('header.adminDashboard') }}</router-link>
+          <router-link to="/admin-dashboard" @click="mobileMenuOpen = false">{{ $t('header.adminDashboard') }}</router-link>
         </li>
         <li>
           <select class="language-select" :value="currentLocale" @change="updateLocale($event.target.value)">
@@ -28,7 +28,9 @@
               v-for="lang in supportedLanguages" 
               :key="lang" 
               :value="lang">
-              {{ lang }}
+              <span v-if="lang == 'fr'">Français</span>
+              <span v-if="lang == 'en'">English</span>
+              <span v-if="lang == 'kr'">한국어</span>
             </option>
           </select>
         </li>

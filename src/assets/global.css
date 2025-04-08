@@ -578,8 +578,8 @@ html, body {
 
 @media (max-width: 480px) {
   .logo50 {
-    height: 35px;
-    width: 35px;
+    height: 29px;
+    width: 29px;
   }
 
   .auth-container .btn {
@@ -599,5 +599,19 @@ html, body {
   .btn {
     font-size: 14px;
     padding: 10px;
+  }
+
+  .btn-hearder {
+    padding: 6px 13px;
+    font-size: 9px;
+  }
+
+  .site-name {
+    font-size: 17px;
+  }
+
+  .header {
+    padding: 5px 10px;
+    width: calc(100% - 20px);
   }
 }

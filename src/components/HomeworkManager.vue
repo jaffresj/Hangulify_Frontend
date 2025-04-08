@@ -32,7 +32,6 @@
           <label>{{ $t('homeworkManager.assignmentSection.assignmentForm.documentLabel') }}</label>
           <input
             type="file"
-            accept="application/pdf"
             @change="handleDocumentUpload"
             class="form-control input-file"
             required
@@ -166,7 +165,7 @@
         </div>
         <div class="form-group">
           <label>{{ $t('homeworkManager.editHomeworkSection.editForm.documentLabel') }}</label>
-          <input type="file" accept="application/pdf" @change="handleEditDocumentUpload" class="form-control input-file" />
+          <input type="file" @change="handleEditDocumentUpload" class="form-control input-file" />
         </div>
         <div class="action-buttons">
           <button type="submit" class="btn btnSp" :disabled="modifyHomeworkLoading">

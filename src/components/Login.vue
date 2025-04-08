@@ -104,8 +104,11 @@ export default {
         const redirect = router.currentRoute.value.query.redirect || "/";
         router.push(redirect);
       } catch (error) {
-        errorMessage.value =
-          "Échec de la connexion. Veuillez vérifier vos identifiants.";
+        if (error.response && error.response.data) {
+          errorMessage.value = error.response.data.error;
+        } else {
+          errorMessage.value = "Une erreur est survenue. Veuillez réessayer.";
+        }
       } finally {
         isLoading.value = false;
       }

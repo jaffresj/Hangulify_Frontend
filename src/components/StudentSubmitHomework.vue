@@ -6,6 +6,10 @@
     </div>
     <div v-if="submitOk">
       {{ $t('studentSubmitHomework.alreadySubmitted') }}
+      <div v-if="comment">
+        <p>Comment:</p>
+        <p>{{ comment }}</p>
+      </div>
     </div>
     <div v-else-if="homework">
       <div v-if="isPastDue">
@@ -24,7 +28,7 @@
             {{ $t('studentSubmitHomework.downloadLink') }}
           </a>
           <p>{{ $t('studentSubmitHomework.uploadInstruction') }}</p>
-          <input type="file" accept="application/pdf" @change="handleFileUpload" class="form-control input-file" />
+          <input type="file" @change="handleFileUpload" class="form-control input-file" />
           <button @click="submitDocument" class="btn btnSp">
             {{ $t('studentSubmitHomework.submitButton') }}
           </button>
@@ -55,6 +59,7 @@ export default {
       message: '',
       error: '',
       submitOk: false,
+      comment: '',
     };
   },
   computed: {
@@ -79,6 +84,7 @@ export default {
 
         if (message == "Devoir déja soumis") {
           this.submitOk = true;
+          this.comment = response.data.comment;
         }
       } catch (err) {
         console.error("Erreur lors de la récupération du devoir", err);
