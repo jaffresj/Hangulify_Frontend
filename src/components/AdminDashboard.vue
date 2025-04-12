@@ -96,6 +96,22 @@
           </tbody>
         </table>
       </section>
+
+      <section>
+        <h2>Accès aux logs</h2>
+        <div v-if="logs.length === 0">
+          <p>Aucun log disponible.</p>
+        </div>
+        <div v-else>
+          <ul>
+            <li v-for="log in logs" :key="log" @click="fetchLog(log)">{{ log }}</li>
+          </ul>
+        </div>
+        <div v-if="selectedLog">
+          <h3>Contenu du fichier : {{ selectedLog }}</h3>
+          <textarea readonly rows="20" cols="80" v-model="logContent"></textarea>
+        </div>
+      </section>
     </div>
     <div v-else class="loading-container">
       <p>Vous n'avez pas accès à cette page.</p>
@@ -144,6 +160,9 @@ export default {
         description: '',
         status: 'in-progress'
       },
+      logs: [],
+      selectedLog: null,
+      logContent: "",
     };
   },
   methods: {
@@ -257,11 +276,33 @@ export default {
         console.error("Erreur lors de la mise à jour de la patch note", error);
       }
     },
+    async fetchLogs() {
+      try {
+        const response = await axios.get(`${process.env.VUE_APP_API_URL}/admin/logs`, {
+          headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
+        });
+        this.logs = response.data.logs;
+      } catch (error) {
+        console.error("Erreur lors de la récupération des logs", error);
+      }
+    },
+    async fetchLog(fileName) {
+      this.selectedLog = fileName;
+      try {
+        const response = await axios.get(`${process.env.VUE_APP_API_URL}/admin/logs?file=${fileName}`, {
+          headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
+        });
+        this.logContent = response.data;
+      } catch (error) {
+        console.error("Erreur lors du chargement du contenu du log", error);
+      }
+    },
   },
   mounted() {
     this.fetchUsers();
     this.fetchMaintenance();
     this.fetchPatchNotes();
+    this.fetchLogs();
   },
   setup() {
     const userStore = useUserStore();
