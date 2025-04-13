@@ -25,7 +25,7 @@ src/
 - Real-time notifications
 - Built-in chat system
 
-## 🗂 User Stories (Summary)
+## User Stories (Summary)
 - Account creation and management
 - Public and private courses
 - Assignment creation and submission
