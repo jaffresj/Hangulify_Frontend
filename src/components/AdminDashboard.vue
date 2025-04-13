@@ -112,6 +112,22 @@
           <textarea readonly rows="20" cols="80" v-model="logContent"></textarea>
         </div>
       </section>
+
+      <section v-if="userS.role == 'superAdmin'">
+        <h2>Gestion de la Blacklist</h2>
+        <form @submit.prevent="banIP">
+          <input v-model="newIP" placeholder="Entrez une adresse IP à bannir" required />
+          <button type="submit">Bannir</button>
+        </form>
+
+        <h3>Liste des IP bannies :</h3>
+        <ul>
+          <li v-for="ip in bannedIPs" :key="ip">
+            {{ ip }}
+            <button @click="unbanIP(ip)">Débannir</button>
+          </li>
+        </ul>
+      </section>
     </div>
     <div v-else class="loading-container">
       <p>Vous n'avez pas accès à cette page.</p>
@@ -163,6 +179,8 @@ export default {
       logs: [],
       selectedLog: null,
       logContent: "",
+      bannedIPs: [],
+      newIP: '',
     };
   },
   methods: {
@@ -297,12 +315,44 @@ export default {
         console.error("Erreur lors du chargement du contenu du log", error);
       }
     },
+    async fetchBannedIPs() {
+      try {
+        const response = await axios.get(`${process.env.VUE_APP_API_URL}/admin/ipBan`, {
+          headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
+        });
+        this.bannedIPs = response.data.bannedIPs;
+      } catch (error) {
+        console.error("Erreur lors de la récupération de la blacklist", error);
+      }
+    },
+    async banIP() {
+      try {
+        await axios.post(`${process.env.VUE_APP_API_URL}/admin/ipBan`, { ip: this.newIP }, {
+          headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
+        });
+        this.newIP = '';
+        this.fetchBannedIPs();
+      } catch (error) {
+        console.error("Erreur lors de l'ajout de l'IP à la blacklist", error);
+      }
+    },
+    async unbanIP(ip) {
+      try {
+        await axios.delete(`${process.env.VUE_APP_API_URL}/admin/ipBan/${ip}`, {
+          headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
+        });
+        this.fetchBannedIPs();
+      } catch (error) {
+        console.error("Erreur lors de la suppression de l'IP de la blacklist", error);
+      }
+    },
   },
   mounted() {
     this.fetchUsers();
     this.fetchMaintenance();
     this.fetchPatchNotes();
     this.fetchLogs();
+    this.fetchBannedIPs();
   },
   setup() {
     const userStore = useUserStore();
