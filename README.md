@@ -17,8 +17,6 @@ src/
  └── App.vue
 ```
 
-4. Default URL: [http://localhost:5173](http://localhost:5173)
-
 ## Key Features
 - Authentication with email verification
 - Responsive UI
