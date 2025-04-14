@@ -40,7 +40,7 @@
               target="_blank"
               class="download-link"
             >
-              Download file ({{ section.file_type }})
+              Download file
             </a>
           </div>
         </div>
