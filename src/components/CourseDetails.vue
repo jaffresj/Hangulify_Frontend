@@ -10,7 +10,11 @@
         <strong>{{ $t('courseDetails.professor') }}</strong> {{ course.professor.username }}
       </p>
       <h1 class="text-center">{{ course.title }}</h1>
-      <p>{{ course.description }}</p>
+      <p>
+        <span v-for="(line, i) in course.description.split('/n')" :key="i">
+          {{ line }}<br />
+        </span>
+      </p>
 
       <h2>{{ $t('courseDetails.courseContent') }}</h2>
       <div v-if="course.sections.length > 0">
@@ -21,7 +25,11 @@
           :class="{ 'section-title': section.section_type === 'title' && index > 0 }"
         >
           <h3 v-if="section.section_type === 'title'">{{ section.title }}</h3>
-          <p v-if="section.section_type === 'text'">{{ section.content }}</p>
+          <p v-if="section.section_type === 'text'">
+            <span v-for="(line, i) in section.content.split('/n')" :key="i">
+              {{ line }}<br />
+            </span>
+          </p>
           <div v-if="section.section_type === 'file'">
             <img
               v-if="section.file_type.includes('image')"

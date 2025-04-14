@@ -202,7 +202,7 @@ export default {
           if (section.type === "title") {
             formData.append(`sections[${index}][title]`, section.title);
           } else if (section.type === "text") {
-            formData.append(`sections[${index}][content]`, section.content);
+            formData.append(`sections[${index}][content]`, section.content.replace(/\\n/g, "/n"));
           } else if (section.type === "file") {
             formData.append(`sections[${index}][file_type]`, section.file_type);
             formData.append(`sections[${index}][file]`, section.file);
@@ -242,7 +242,7 @@ export default {
           if (section.type === "title") {
             formData.append(`sections[${index}][title]`, section.title);
           } else if (section.type === "text") {
-            formData.append(`sections[${index}][content]`, section.content);
+            formData.append(`sections[${index}][content]`, section.content.replace(/\\n/g, "/n"));
           } else if (section.type === "file") {
             formData.append(`sections[${index}][file_type]`, section.file_type);
             formData.append(`sections[${index}][file]`, section.file);
