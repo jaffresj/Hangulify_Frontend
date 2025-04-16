@@ -128,6 +128,20 @@
           </li>
         </ul>
       </section>
+
+      <section v-if="userS.role == 'superAdmin'">
+        <h2>Gestion des Mots Interdits</h2>
+        <form @submit.prevent="addBannedWord">
+          <input v-model="newBannedWord" placeholder="Entrez un mot interdit" required />
+          <button type="submit">Ajouter</button>
+        </form>
+        <ul>
+          <li v-for="word in bannedWords" :key="word">
+            {{ word }}
+            <button @click="deleteBannedWord(word)">Supprimer</button>
+          </li>
+        </ul>
+      </section>
     </div>
     <div v-else class="loading-container">
       <p>Vous n'avez pas accès à cette page.</p>
@@ -181,6 +195,8 @@ export default {
       logContent: "",
       bannedIPs: [],
       newIP: '',
+      bannedWords: [],
+      newBannedWord: '',
     };
   },
   methods: {
@@ -346,6 +362,40 @@ export default {
         console.error("Erreur lors de la suppression de l'IP de la blacklist", error);
       }
     },
+    async fetchBannedWords() {
+      try {
+        const response = await axios.get(`${process.env.VUE_APP_API_URL}/admin/bannedWords`, {
+          headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
+        });
+        this.bannedWords = response.data.bannedWords;
+      } catch (error) {
+        console.error("Erreur lors de la récupération des mots interdits", error);
+      }
+    },
+    async addBannedWord() {
+      try {
+        if (!confirm(`Êtes-vous sûr de vouloir ajouter "${this.newBannedWord}" à la liste des mots interdits ?`)) {
+          return;
+        }
+        await axios.post(`${process.env.VUE_APP_API_URL}/admin/bannedWords`, { word: this.newBannedWord }, {
+          headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
+        });
+        this.newBannedWord = '';
+        this.fetchBannedWords();
+      } catch (error) {
+        console.error("Erreur lors de l'ajout du mot interdit", error);
+      }
+    },
+    async deleteBannedWord(word) {
+      try {
+        await axios.delete(`${process.env.VUE_APP_API_URL}/admin/bannedWords/${word}`, {
+          headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
+        });
+        this.fetchBannedWords();
+      } catch (error) {
+        console.error("Erreur lors de la suppression du mot interdit", error);
+      }
+    },
   },
   mounted() {
     this.fetchUsers();
@@ -353,6 +403,7 @@ export default {
     this.fetchPatchNotes();
     this.fetchLogs();
     this.fetchBannedIPs();
+    this.fetchBannedWords();
   },
   setup() {
     const userStore = useUserStore();
