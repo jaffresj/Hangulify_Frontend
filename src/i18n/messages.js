@@ -5,11 +5,18 @@ export default {
           title: "Patch Notes",
           loading: "Loading...",
           back: "Back",
-          status: "Status",
-          inProgress: "In Progress",
-          future: "Future",
-          date: "Date",
-          noPatchNotes: "No patch notes available at the moment."
+          releasedSection: "Released Updates",
+          upcomingSection: "Upcoming Updates",
+          releasedOn: "Released on",
+          toggleComments: "Show/Hide Comments",
+          status: {
+            "future": "Future",
+            "in-progress": "In Progress",
+            "delayed": "Delayed",
+            "released": "Released"
+          },
+          noPatchNotes: "No patch notes available at the moment.",
+          until: "to"
         },
         // ProfesseurDashboard.vue
         dashboard: {
@@ -374,11 +381,18 @@ export default {
           title: "Patch Notes",
           loading: "Chargement en cours...",
           back: "Retour",
-          status: "Statut",
-          inProgress: "En cours",
-          future: "Futur",
-          date: "Date",
-          noPatchNotes: "Aucune patch note disponible pour le moment."
+          releasedSection: "Mises à jour publiées",
+          upcomingSection: "Mises à jour à venir",
+          releasedOn: "Publié le",
+          toggleComments: "Afficher/Masquer commentaires",
+          status: {
+            "future": "Futur",
+            "in-progress": "En cours",
+            "delayed": "Retardé",
+            "released": "Publié"
+          },
+          noPatchNotes: "Aucune mise à jour disponible pour le moment.",
+          until: "à"
         },
         // ProfesseurDashboard.vue
         dashboard: {
@@ -761,11 +775,18 @@ export default {
         title: "패치 노트",
         loading: "로딩 중...",
         back: "뒤로",
-        status: "상태",
-        inProgress: "진행 중",
-        future: "미래",
-        date: "날짜",
-        noPatchNotes: "현재 이용 가능한 패치 노트가 없습니다."
+        releasedSection: "배포된 업데이트",
+        upcomingSection: "예정된 업데이트",
+        releasedOn: "배포일",
+        toggleComments: "댓글 보기/숨기기",
+        status: {
+          "future": "미래",
+          "in-progress": "진행 중",
+          "delayed": "지연됨",
+          "released": "배포됨"
+        },
+        noPatchNotes: "현재 이용 가능한 패치 노트가 없습니다.",
+        until: "까지"
       },
       // ProfesseurDashboard.vue
       dashboard: {

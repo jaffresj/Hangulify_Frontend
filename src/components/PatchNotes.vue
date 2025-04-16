@@ -1,80 +1,143 @@
 <template>
-    <div class="patch-notes">
-      <h1>{{ $t('patchNotes.title') }}</h1>
-      <div v-if="errorMessage" class="text-center">
-        <p class="message error">{{ errorMessage }}</p>
-        <button class="btn" @click="$router.go(-1)">{{ $t('patchNotes.back') }}</button>
+  <div class="patch-notes">
+    <h1>{{ $t('patchNotes.title') }}</h1>
+
+    <div v-if="errorMessage" class="text-center">
+      <p class="message error">{{ errorMessage }}</p>
+    </div>
+
+    <div v-else>
+      <div v-if="isLoading" class="loading-container">
+        <p>{{ $t('patchNotes.loading') }}</p>
       </div>
+
       <div v-else>
-        <button class="btn btn-secondary no-width" @click="$router.go(-1)">{{ $t('patchNotes.back') }}</button>
-        <div v-if="isLoading" class="loading-container">
-          <p>{{ $t('patchNotes.loading') }}</p>
-        </div>
-        <div v-else>
-          <div v-if="patchNotes.length">
-            <div v-for="patch in patchNotes" :key="patch.id" class="patch">
-              <h2>{{ patch.title }}</h2>
-              <p>{{ patch.description }}</p>
-              <p>
-                {{ $t('patchNotes.status') }}:
-                {{ patch.status === 'in-progress' ? $t('patchNotes.inProgress') : $t('patchNotes.future') }}
-              </p>
-              <p>{{ $t('patchNotes.date') }}: {{ formatDate(patch.created_at) }}</p>
+        <!-- Released Patch Notes -->
+        <section v-if="released.length">
+          <h2>{{ $t('patchNotes.releasedSection') }}</h2>
+          <div v-for="patch in released" :key="patch.id" class="patch released">
+            <h3>{{ patch.version }} – {{ patch.title }}</h3>
+            <p>{{ patch.description }}</p>
+            <p>{{ $t('patchNotes.releasedOn') }}: {{ formatDate(patch.release_date) }}</p>
+          </div>
+        </section>
+
+        <!-- Upcoming Patch Notes -->
+        <section v-if="upcoming.length">
+          <h2>{{ $t('patchNotes.upcomingSection') }}</h2>
+          <div v-for="patch in upcoming" :key="patch.id" class="patch upcoming">
+            <h3>{{ patch.version }} – {{ patch.title }}</h3>
+            <p>{{ patch.description }}</p>
+            <p>
+              {{ $t(`patchNotes.status.${patch.status}`) }}
+              <template v-if="patch.planned_start">— {{ formatDate(patch.planned_start) }}</template>
+              <span v-if="patch.planned_end">&nbsp;</span>
+              <template v-if="patch.planned_end"> {{ $t('patchNotes.until') }} {{ formatDate(patch.planned_end) }}</template>
+            </p>
+            <div :class="patch.status == 'delayed' ? 'progress-bar redbar' : 'progress-bar'" v-if="patch.status != 'future'">
+              <div class="fill" :style="{ width: patch.progress + '%' }"></div>
             </div>
+            <button class="btn btn-link" @click="patch.showComments = !patch.showComments">
+              {{ $t('patchNotes.toggleComments') }}
+            </button>
+            <ul v-if="patch.showComments" class="comments">
+              <li v-for="c in patch.comments" :key="c.id">
+                <strong>{{ c.author }}</strong> ({{ formatDate(c.created_at) }}): {{ c.message }}
+              </li>
+            </ul>
           </div>
-          <div v-else>
-            <p>{{ $t('patchNotes.noPatchNotes') }}</p>
-          </div>
+        </section>
+
+        <!-- No Patch Notes -->
+        <div v-if="!released.length && !upcoming.length">
+          <p>{{ $t('patchNotes.noPatchNotes') }}</p>
         </div>
       </div>
     </div>
-  </template>
-  
-  <script>
-  import axios from 'axios';
-  
-  export default {
-    name: 'PatchNotes',
-    data() {
-      return {
-        patchNotes: [],
-        isLoading: true,
-      };
+  </div>
+</template>
+
+<script>
+import axios from 'axios';
+
+export default {
+  name: 'PatchNotes',
+  data() {
+    return {
+      released: [],
+      upcoming: [],
+      isLoading: true,
+      errorMessage: ''
+    };
+  },
+  methods: {
+    async fetchPatchNotes() {
+      this.isLoading = true;
+      try {
+        const [resRel, resUp] = await Promise.all([
+          axios.get(`${process.env.VUE_APP_API_URL}/patchnote/released`),
+          axios.get(`${process.env.VUE_APP_API_URL}/patchnote/upcoming`)
+        ]);
+        this.released = resRel.data;
+        this.upcoming = resUp.data.map(p => ({ ...p, showComments: false }));
+      } catch (error) {
+        console.error('Erreur lors de la récupération des patch notes:', error);
+        this.errorMessage = this.$t('patchNotes.errorFetch');
+      } finally {
+        this.isLoading = false;
+      }
     },
-    methods: {
-      async fetchPatchNotes() {
-        try {
-          const res = await axios.get(`${process.env.VUE_APP_API_URL}/admin/patch-notes`);
-          this.patchNotes = res.data.patchNotes;
-        } catch (error) {
-          console.error("Erreur lors de la récupération des patch notes", error);
-        } finally {
-          this.isLoading = false;
-        }
-      },
-      formatDate(dateStr) {
-        const date = new Date(dateStr);
-        return date.toLocaleDateString();
-      },
-    },
-    mounted() {
-      this.fetchPatchNotes();
-    },
-  };
-  </script>
-  
-  <style scoped>
-  .patch-notes {
-    padding: 20px;
+    formatDate(dateStr) {
+      const date = new Date(dateStr);
+      return date.toLocaleDateString();
+    }
+  },
+  mounted() {
+    this.fetchPatchNotes();
   }
-  
-  .patch {
-    border-bottom: 1px solid #ccc;
-    padding: 10px 0;
-  }
-  
-  .loading-container {
-    text-align: center;
-  }
-  </style>
-  
+};
+</script>
+
+<style scoped>
+.patch-notes {
+  padding: 30px;
+}
+.version {
+  font-weight: bold;
+}
+.patch {
+  border-bottom: 1px solid var(--text-color);
+  padding: 10px 0;
+}
+.released {
+  background-color: var(--background-color);
+}
+.upcoming {
+  background-color: var(--background-color);
+}
+.loading-container {
+  text-align: center;
+}
+.progress-bar {
+  width: 100%;
+  background: #eee;
+  height: 8px;
+  margin: 5px 0;
+  border-radius: 4px;
+}
+.progress-bar .fill {
+  height: 100%;
+  background: #458b48;
+  border-radius: 4px 0 0 4px;
+}
+.redbar .fill {
+  background: #b6453d !important;
+}
+.comments {
+  list-style: none;
+  padding-left: 0;
+}
+.comments li {
+  margin: 5px 0;
+}
+</style>

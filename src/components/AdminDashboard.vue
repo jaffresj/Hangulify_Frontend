@@ -60,41 +60,98 @@
         </div>
       </section>
 
+      
       <section>
-        <h2>Patch Notes</h2>
-        <!-- Formulaire pour créer une nouvelle patch note -->
-        <form @submit.prevent="createPatchNote">
-          <input v-model="newPatchNote.title" placeholder="Titre" required />
-          <textarea v-model="newPatchNote.description" placeholder="Description" required></textarea>
-          <select v-model="newPatchNote.status">
-            <option value="in-progress">En cours</option>
-            <option value="future">Futur</option>
-          </select>
-          <button type="submit">Ajouter</button>
+        <h2>Gestion des Patch Notes</h2>
+
+        <!-- Formulaire pour créer/modifier une patch note -->
+        <form @submit.prevent="onSubmitPatchNote">
+          <div class="form-row">
+            <label>Version</label>
+            <input v-model="newPatchNote.version" placeholder="0.0.0" pattern="\d+\.\d+\.\d+" required />
+          </div>
+          <div class="form-row">
+            <label>Titre</label>
+            <input v-model="newPatchNote.title" placeholder="Titre" required />
+          </div>
+          <div class="form-row">
+            <label>Description</label>
+            <textarea v-model="newPatchNote.description" placeholder="Description" required></textarea>
+          </div>
+          <div class="form-row">
+            <label>Status</label>
+            <select v-model="newPatchNote.status">
+              <option value="future">Futur</option>
+              <option value="in-progress">En cours</option>
+              <option value="delayed">Retardé</option>
+              <option value="released">Publié</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>Date début prévue</label>
+            <input type="date" v-model="newPatchNote.planned_start" />
+          </div>
+          <div class="form-row">
+            <label>Date fin prévue</label>
+            <input type="date" v-model="newPatchNote.planned_end" />
+          </div>
+          <div class="form-row">
+            <label>Progression (0–100%)</label>
+            <input type="range" v-model.number="newPatchNote.progress" min="0" max="100" />
+            <span>{{ newPatchNote.progress }}%</span>
+          </div>
+          <button type="submit" class="btn">{{ editMode ? 'Mettre à jour' : 'Ajouter' }}</button>
+          <button type="button" v-if="editMode" class="btn btn-secondary" @click="resetForm">Annuler</button>
         </form>
 
-        <!-- Liste des patch notes actives -->
+        <!-- Liste des patch notes -->
         <table>
           <thead>
             <tr>
+              <th>Version</th>
               <th>Titre</th>
-              <th>Description</th>
               <th>Status</th>
+              <th>Début prévisionnel</th>
+              <th>Fin prévisionnelle</th>
+              <th>Progression</th>
               <th>Actions</th>
             </tr>
           </thead>
           <tbody>
             <tr v-for="patch in patchNotes" :key="patch.id">
+              <td>{{ patch.version }}</td>
               <td>{{ patch.title }}</td>
-              <td>{{ patch.description }}</td>
               <td>{{ patch.status }}</td>
+              <td>{{ patch.planned_start ? formatDate(patch.planned_start) : '-' }}</td>
+              <td>{{ patch.planned_end ? formatDate(patch.planned_end) : '-' }}</td>
+              <td>{{ patch.progress }}%</td>
               <td>
-                <button v-if="patch.status == 'in-progress'" @click="finishPatchNote(patch.id)">Marquer comme terminé</button>
-                <button v-if="patch.status == 'future'" @click="startPatchNote(patch.id)">Marquer comme en cours</button>
+                <button @click="onEditPatch(patch)">Éditer</button>
+                <button v-if="patch.status !== 'released'" @click="onReleasePatch(patch.id)">Publier</button>
+                <button @click="onToggleStatus(patch)">
+                  {{ patch.status === 'in-progress' ? 'Marquer retardé' : 'Marquer en cours' }}
+                </button>
+                <button @click="onDeletePatch(patch.id)">Supprimer</button>
+                <button @click="toggleComments(patch)">Commentaires</button>
               </td>
             </tr>
           </tbody>
         </table>
+
+        <!-- Commentaires pour la patch note sélectionnée -->
+        <div v-if="selectedPatch.comments">
+          <h3>Commentaires (Patch {{ selectedPatch.version }})</h3>
+          <ul>
+            <li v-for="c in selectedPatch.comments" :key="c.id">
+              <strong>{{ c.author }}</strong> ({{ formatDate(c.created_at) }}): {{ c.message }}
+            </li>
+          </ul>
+          <form @submit.prevent="addComment(selectedPatch.id)">
+            <input v-model="commentForm.author" placeholder="Auteur" required />
+            <textarea v-model="commentForm.message" placeholder="Message" required></textarea>
+            <button type="submit">Ajouter commentaire</button>
+          </form>
+        </div>
       </section>
 
       <section>
@@ -185,11 +242,19 @@ export default {
         'StudentSubmitHomework'
       ],
       patchNotes: [],
+      editMode: false,
       newPatchNote: {
+        id: null,
+        version: '0.0.1',
         title: '',
         description: '',
-        status: 'in-progress'
+        status: 'future',
+        planned_start: null,
+        planned_end: null,
+        progress: 0
       },
+      selectedPatch: {},
+      commentForm: { author: '', message: '' },
       logs: [],
       selectedLog: null,
       logContent: "",
@@ -271,43 +336,127 @@ export default {
     },
     async fetchPatchNotes() {
       try {
-        const res = await axios.get(`${process.env.VUE_APP_API_URL}/admin/patch-notes`, {
-          headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
-        });
-        this.patchNotes = res.data.patchNotes;
+        const res = await axios.get(
+          `${process.env.VUE_APP_API_URL}/patchnote`,
+          {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem('token')}`
+            }
+          }
+        );
+        this.patchNotes = res.data;
       } catch (error) {
-        console.error("Erreur lors de la récupération des patch notes", error);
+        console.error('Erreur lors de la récupération des patch notes :', error);
       }
     },
-    async createPatchNote() {
+    formatDate(dateStr) {
+      const date = new Date(dateStr);
+      return date.toLocaleDateString();
+    },
+    resetForm() {
+      this.editMode = false;
+      this.newPatchNote = {
+        id: null,
+        version: '0.0.1',
+        title: '',
+        description: '',
+        status: 'future',
+        planned_start: null,
+        planned_end: null,
+        progress: 0
+      };
+    },
+    onEditPatch(patch) {
+      this.editMode = true;
+      this.newPatchNote = { ...patch };
+      this.selectedPatch = patch;
+    },
+    async onSubmitPatchNote() {
+      const url = this.editMode
+        ? `${process.env.VUE_APP_API_URL}/patchnote/${this.newPatchNote.id}`
+        : `${process.env.VUE_APP_API_URL}/patchnote`;
+
+      const method = this.editMode ? 'put' : 'post';
+
       try {
-        await axios.post(`${process.env.VUE_APP_API_URL}/admin/patch-notes`, this.newPatchNote, {
-          headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
-        });
-        this.newPatchNote = { title: '', description: '', status: 'in-progress' };
+        await axios[method](
+          url,
+          this.newPatchNote,
+          {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem('token')}`
+            }
+          }
+        );
+        this.resetForm();
         this.fetchPatchNotes();
       } catch (error) {
-        console.error("Erreur lors de la création de la patch note", error);
+        console.error('Erreur lors de la soumission de la patch note :', error);
       }
     },
-    async finishPatchNote(id) {
+    async onReleasePatch(id) {
       try {
-        await axios.put(`${process.env.VUE_APP_API_URL}/admin/patch-notes/${id}/finish`, {}, {
-          headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
-        });
+        await axios.post(
+          `${process.env.VUE_APP_API_URL}/patchnote/${id}/release`,
+          {},
+          {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem('token')}`
+            }
+          }
+        );
         this.fetchPatchNotes();
       } catch (error) {
-        console.error("Erreur lors de la mise à jour de la patch note", error);
+        console.error('Erreur lors de la publication de la patch note :', error);
       }
     },
-    async startPatchNote(id) {
+    async onToggleStatus(patch) {
+      const newStatus = patch.status === 'in-progress' ? 'delayed' : 'in-progress';
       try {
-        await axios.put(`${process.env.VUE_APP_API_URL}/admin/patch-notes/${id}/start`, {}, {
-          headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
-        });
+        await axios.put(
+          `${process.env.VUE_APP_API_URL}/patchnote/${patch.id}/status`,
+          { status: newStatus },
+          {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem('token')}`
+            }
+          }
+        );
         this.fetchPatchNotes();
       } catch (error) {
-        console.error("Erreur lors de la mise à jour de la patch note", error);
+        console.error('Erreur lors du changement de statut :', error);
+      }
+    },
+    toggleComments(patch) {
+      this.selectedPatch = patch;
+    },
+    async addComment(id) {
+      try {
+        await axios.post(
+          `${process.env.VUE_APP_API_URL}/patchnote/${id}/comments`,
+          this.commentForm,
+          {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem('token')}`
+            }
+          }
+        );
+        this.commentForm = { author: '', message: '' };
+        this.fetchPatchNotes();
+      } catch (error) {
+        console.error('Erreur lors de l\'ajout de commentaire :', error);
+      }
+    },
+    async onDeletePatch(id) {
+      if (!confirm('Voulez‑vous vraiment supprimer cette patch note ?')) return;
+      try {
+        await axios.delete(
+          `${process.env.VUE_APP_API_URL}/patchnote/${id}`,
+          { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } }
+        );
+        this.fetchPatchNotes();
+      } catch (error) {
+        console.error('Erreur lors de la suppression de la patch note :', error);
       }
     },
     async fetchLogs() {
@@ -430,4 +579,5 @@ th, td {
   padding: 0.5rem;
   border: 1px solid #ccc;
 }
+.form-row { margin-bottom: 1rem; }
 </style>
