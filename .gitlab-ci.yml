@@ -25,6 +25,6 @@ deploy_frontend:
     - ssh-keyscan -p $SSH_PORT -H $SSH_HOST >> ~/.ssh/known_hosts
   script:
     # suppression et recréation du dossier
-    - ssh -p $SSH_PORT $SSH_USER@$SSH_HOST "sudo rm -rf $FRONTEND_PATH && sudo mkdir -p $FRONTEND_PATH && sudo chown $SSH_USER:$SSH_USER $FRONTEND_PATH"
+    - ssh -p $SSH_PORT $SSH_USER@$SSH_HOST "rm -rf $FRONTEND_PATH && mkdir -p $FRONTEND_PATH"
     # copie du build via rsync en spécifiant le port
     - rsync -av --delete -e "ssh -p $SSH_PORT" dist/ $SSH_USER@$SSH_HOST:$FRONTEND_PATH
