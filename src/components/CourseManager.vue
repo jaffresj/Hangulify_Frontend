@@ -22,6 +22,7 @@
           <option value="text">{{ $t('courseManager.section.optionText') }}</option>
           <option value="file">{{ $t('courseManager.section.optionFile') }}</option>
           <option value="title">{{ $t('courseManager.section.optionTitle') }}</option>
+          <option value="youtube">{{ $t('courseManager.section.optionYoutube') }}</option>
         </select>
 
         <div v-if="section.type === 'text'" class="section-item-div">
@@ -41,6 +42,15 @@
 
         <div v-else-if="section.type === 'title'" class="section-item-div">
           <input v-model="section.title" :placeholder="$t('courseManager.section.titlePlaceholder')" />
+        </div>
+
+        <div v-else-if="section.type === 'youtube'" class="section-item-div">
+          <input
+            type="url"
+            v-model="section.youtubeUrl"
+            :placeholder="$t('courseManager.section.youtubePlaceholder')"
+          />
+          <p v-if="section.youtubeUrl">{{ section.youtubeUrl }}</p>
         </div>
 
         <div class="section-buttons">
@@ -87,6 +97,7 @@
           <option value="text">{{ $t('courseManager.section.optionText') }}</option>
           <option value="file">{{ $t('courseManager.section.optionFile') }}</option>
           <option value="title">{{ $t('courseManager.section.optionTitle') }}</option>
+          <option value="youtube">{{ $t('courseManager.section.optionYoutube') }}</option>
         </select>
 
         <div v-if="section.type === 'text'" class="section-item-div">
@@ -106,6 +117,15 @@
 
         <div v-else-if="section.type === 'title'" class="section-item-div">
           <input v-model="section.title" :placeholder="$t('courseManager.section.titlePlaceholder')" />
+        </div>
+
+        <div v-else-if="section.type === 'youtube'" class="section-item-div">
+          <input
+            type="url"
+            v-model="section.youtubeUrl"
+            :placeholder="$t('courseManager.section.youtubePlaceholder')"
+          />
+          <p v-if="section.youtubeUrl">{{ section.youtubeUrl }}</p>
         </div>
 
         <div class="section-buttons">
@@ -206,6 +226,8 @@ export default {
           } else if (section.type === "file") {
             formData.append(`sections[${index}][file_type]`, section.file_type);
             formData.append(`sections[${index}][file]`, section.file);
+          } else if (section.type === "youtube") {
+            formData.append(`sections[${index}][youtube_url]`, section.youtubeUrl);
           }
         });
 
@@ -246,6 +268,8 @@ export default {
           } else if (section.type === "file") {
             formData.append(`sections[${index}][file_type]`, section.file_type);
             formData.append(`sections[${index}][file]`, section.file);
+          } else if (section.type === "youtube") {
+            formData.append(`sections[${index}][youtube_url]`, section.youtubeUrl);
           }
         });
 
@@ -299,7 +323,8 @@ export default {
           content: section.section_type === "text" ? section.content : null,
           file_path: section.section_type === "file" ? section.file_path : null,
           file_type: section.section_type === "file" ? section.file_type : null,
-          file: section.section_type === "file" ? section.file : null
+          file: section.section_type === "file" ? section.file : null,
+          youtubeUrl: section.section_type === "youtube" ? section.youtube_url : null,
         })),
       };
     },
@@ -328,7 +353,7 @@ export default {
     },
     addSection(type = "create") {
       const targetForm = type === "create" ? this.newCourseForm : this.editingCourseForm;
-      targetForm.sections.push({ type: "title", title: "", content: "", file_path: null, file_type: null, file: null, id: null });
+      targetForm.sections.push({ type: "title", title: "", content: "", file_path: null, file_type: null, file: null, id: null, youtubeUrl: null });
     },
     removeSection(index, type = "create") {
       const targetForm = type === "create" ? this.newCourseForm : this.editingCourseForm;

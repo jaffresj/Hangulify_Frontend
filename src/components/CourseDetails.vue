@@ -51,6 +51,15 @@
               Download file
             </a>
           </div>
+          <div v-if="section.section_type === 'youtube'" class="youtube-section">
+            <div class="youtube-container">
+              <iframe
+                :src="`https://www.youtube.com/embed/${extractYouTubeID(section.youtube_url)}`"
+                allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+          </div>
         </div>
       </div>
       <p v-else>{{ $t('courseDetails.noSection') }}</p>
@@ -74,6 +83,10 @@ export default {
     };
   },
   methods: {
+    extractYouTubeID(url) {
+      const m = url.match(/[?&]v=([^&#]+)/);
+      return m ? m[1] : url.split('/').pop();
+    },
     async fetchCourse() {
       try {
         const courseId = this.$route.params.id;
@@ -143,5 +156,29 @@ h1, h2, h3 {
 p {
   line-height: 1.6;
   margin-bottom: 10px;
+}
+
+.youtube-section {
+  display: flex;
+  justify-content: center; 
+  margin: 20px 0;    
+}
+
+.youtube-container {
+  position: relative;
+  width: 100%;
+  max-width: 800px;  
+  aspect-ratio: 16 / 9; 
+  margin: 0 auto;   
+}
+
+.youtube-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 8px;
 }
 </style>

@@ -122,7 +122,9 @@ export default {
             titlePlaceholder: "Section title",
             moveUp: "↑",
             moveDown: "↓",
-            removeSection: "Remove section"
+            removeSection: "Remove section",
+            youtubePlaceholder: "YouTube video URL",
+            optionYoutube: "YouTube Video",
           },
           courseList: {
             courseItem: {
@@ -498,7 +500,9 @@ export default {
           titlePlaceholder: "Titre de la section",
           moveUp: "↑",
           moveDown: "↓",
-          removeSection: "Supprimer la section"
+          removeSection: "Supprimer la section",
+          youtubePlaceholder: "URL de la vidéo YouTube",
+          optionYoutube: "Vidéo YouTube",
         },
         courseList: {
           courseItem: {
@@ -892,7 +896,9 @@ export default {
           titlePlaceholder: "섹션 제목",
           moveUp: "↑",
           moveDown: "↓",
-          removeSection: "섹션 삭제"
+          removeSection: "섹션 삭제",
+          youtubePlaceholder: "YouTube 링크",
+          optionYoutube: "YouTube 비디오",
         },
         courseList: {
           courseItem: {
