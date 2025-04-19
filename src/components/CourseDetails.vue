@@ -31,12 +31,13 @@
             </span>
           </p>
           <div v-if="section.section_type === 'file'">
-            <img
-              v-if="section.file_type.includes('image')"
-              :src="section.file_path"
-              alt="Course image"
-              class="course-image"
-            />
+            <div class="section-image" v-if="section.file_type.includes('image')">
+              <img
+                :src="section.file_path"
+                alt="Course image"
+                class="course-image"
+              />
+            </div>
             <audio
               v-else-if="section.file_type.includes('audio')"
               :src="section.file_path"
@@ -124,7 +125,8 @@ export default {
 }
 
 .course-image {
-  max-width: 100%;
+  width: 100%;
+  max-width: 800px;  
   height: auto;
   border-radius: 8px;
   margin-top: 10px;
@@ -180,5 +182,11 @@ p {
   height: 100%;
   border: none;
   border-radius: 8px;
+}
+
+.section-image {
+  display: flex;
+  justify-content: center; 
+  margin: 20px 0;    
 }
 </style>
