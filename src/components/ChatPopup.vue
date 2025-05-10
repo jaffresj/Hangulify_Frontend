@@ -204,7 +204,17 @@ export default {
   beforeUnmount() {
     if (this.socket) this.socket.disconnect()
   },
-  methods: {
+    methods: {
+    normalizeMessage(msg) {
+      return {
+        ...msg,
+        attachments: typeof msg.attachments === 'string'
+          ? JSON.parse(msg.attachments)
+          : Array.isArray(msg.attachments)
+            ? msg.attachments
+            : []
+      }
+    },
     readReceiptMessageId() {
       if (!this.otherLastReadLocal) return null;
       const sentByMe = this.messages
@@ -230,12 +240,7 @@ export default {
           params: { limit: 20 }
         }
       )
-      this.messages = data.map(m => ({
-        ...m,
-        attachments: typeof m.attachments === 'string'
-        ? JSON.parse(m.attachments)
-        : (m.attachments || [])
-     }))
+      this.messages = data.map(this.normalizeMessage)
       if (data.length) {
         this.earliestLoaded = data[0].date_sent
       }
@@ -257,7 +262,8 @@ export default {
         }
       });
 
-      this.socket.on('message:new', msg => {
+      this.socket.on('message:new', raw => {
+        let msg = this.normalizeMessage(raw)
         if (!msg.sender) {
           const me = useUserStore().user;
           msg.sender = { id: me.id, username: me.username };
@@ -266,7 +272,8 @@ export default {
         this.socket.emit('message:read', { roomId: this.roomId });
       });
 
-      this.socket.on('message:edited', edited => {
+      this.socket.on('message:edited', raw => {
+        const edited = this.normalizeMessage(raw)
         if (!edited.sender) {
           const me = useUserStore().user;
           edited.sender = { id: me.id, username: me.username };
@@ -375,12 +382,7 @@ export default {
         this.noMoreHistory = true;
       } else {
         this.earliestLoaded = data[0].date_sent;
-        const older = data.map(m => ({
-          ...m,
-          attachments: typeof m.attachments === 'string'
-            ? JSON.parse(m.attachments)
-            : (m.attachments || [])
-        }))
+        const older = data.map(this.normalizeMessage)
         this.messages = [...older, ...this.messages]
         await this.$nextTick();
         const newHeight = container.scrollHeight;
