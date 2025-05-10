@@ -13,11 +13,12 @@ export default {
           me: "Me",
           edited: "(edited)",
           yourMessage: "Your message…",
-          attach: "Attach file",
+          attach: "📎",
           send: "Send",
           sending: "Sending…",
           read: "✓ Read",
           modify: "Modify",
+          cancel: "Cancel",
         },
         chatModal: {
           createDiscussion: "Create discussion",
@@ -421,6 +422,7 @@ export default {
           sending: "Envoi…",
           read: "✓ Lu",
           modify: "Modifier",
+          cancel: "Annuler",
         },
         chatModal: {
           createDiscussion: "Créer une discussion",
@@ -842,6 +844,7 @@ export default {
         sending: "전송 중…",
         read: "✓ 읽음",
         modify: "수정하기",
+        cancel: "취소하기",
       },
       chatModal: {
         createDiscussion: "대화 만들기",

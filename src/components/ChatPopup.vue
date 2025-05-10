@@ -71,14 +71,10 @@
 
             <div class="timestamp">
               {{ relTime(m.date_sent) }}
-              <span
-                v-if="
-                  m.id === lastSentMessageId &&
-                  otherLastRead &&
-                  new Date(m.date_sent) < new Date(otherLastReadLocal)
-                "
-                class="read-receipt"
-              >{{ $t('chat.read') }}</span>
+                <span
+                  v-if="m.id === readReceiptMessageId()"
+                  class="read-receipt"
+                >{{ $t('chat.read') }}</span>
             </div>
           </div>
         </div>
@@ -148,7 +144,6 @@ export default {
       earliestLoaded: null,
       loadingOlder: false,
       noMoreHistory: false,
-      lastSentMessageId: null,
       draft: '',
       file: null,
       isUploading: false,
@@ -210,6 +205,14 @@ export default {
     if (this.socket) this.socket.disconnect()
   },
   methods: {
+    readReceiptMessageId() {
+      if (!this.otherLastReadLocal) return null;
+      const sentByMe = this.messages
+        .filter(m => m.sender.id === this.currentUserId)
+        .filter(m => new Date(m.date_sent) <= new Date(this.otherLastReadLocal));
+      if (!sentByMe.length) return null;
+      return sentByMe[sentByMe.length - 1].id;
+    },
     images(m) {
       return (m.attachments || []).filter(a => a.type === 'image')
     },
@@ -236,10 +239,6 @@ export default {
       if (data.length) {
         this.earliestLoaded = data[0].date_sent
       }
-      const mine = this.messages.filter(m => m.sender.id === this.currentUserId);
-      if (mine.length) {
-        this.lastSentMessageId = mine[mine.length - 1].id;
-      }
     },
 
     initSocket() {
@@ -264,9 +263,6 @@ export default {
           msg.sender = { id: me.id, username: me.username };
         }
         this.messages.push(msg);
-        if (msg.sender.id === this.currentUserId) {
-          this.lastSentMessageId = msg.id
-        }
         this.socket.emit('message:read', { roomId: this.roomId });
       });
 
