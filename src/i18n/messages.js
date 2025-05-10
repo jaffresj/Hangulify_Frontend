@@ -1,5 +1,30 @@
 export default {
     en: {
+        roomsList: {
+          noRooms: "No discussions found.",
+          unreadBadge: "{count} unread"
+        },
+        newRoom: {
+          selectUserPlaceholder: "— Select a user —",
+          startButton: "Start",
+          error: "An error occurred. Please try again."
+        },
+        chat: {
+          me: "Me",
+          edited: "(edited)",
+          yourMessage: "Your message…",
+          attach: "Attach file",
+          send: "Send",
+          sending: "Sending…",
+          read: "✓ Read",
+          modify: "Modify",
+        },
+        chatModal: {
+          createDiscussion: "Create discussion",
+          myDiscussions: "My discussions",
+          back: "Back",
+          close: "Close"
+        },
         // PatchNotes.vue
         patchNotes: {
           title: "Patch Notes",
@@ -378,6 +403,31 @@ export default {
         },
     },
     fr: { 
+        roomsList: {
+          noRooms: "Aucune discussion trouvée.",
+          unreadBadge: "{count} non lues"
+        },
+        newRoom: {
+          selectUserPlaceholder: "— Choisir un utilisateur —",
+          startButton: "Démarrer",
+          error: "Une erreur est survenue. Veuillez réessayer."
+        },
+        chat: {
+          me: "Moi",
+          edited: "(modifié)",
+          yourMessage: "Votre message…",
+          attach: "📎",
+          send: "Envoyer",
+          sending: "Envoi…",
+          read: "✓ Lu",
+          modify: "Modifier",
+        },
+        chatModal: {
+          createDiscussion: "Créer une discussion",
+          myDiscussions: "Mes discussions",
+          back: "Retour",
+          close: "Fermer"
+        },
         // PatchNotes.vue
         patchNotes: {
           title: "Patch Notes",
@@ -774,6 +824,31 @@ export default {
       }
     },
     kr: { 
+      roomsList: {
+        noRooms: "대화를 찾을 수 없습니다.",
+        unreadBadge: "{count}개 읽지 않음"
+      },
+      newRoom: {
+        selectUserPlaceholder: "— 사용자 선택 —",
+        startButton: "시작",
+        error: "오류가 발생했습니다. 다시 시도하세요."
+      },
+      chat: {
+        me: "나",
+        edited: "(수정됨)",
+        yourMessage: "메시지를 입력하세요…",
+        attach: "📎",
+        send: "보내기",
+        sending: "전송 중…",
+        read: "✓ 읽음",
+        modify: "수정하기",
+      },
+      chatModal: {
+        createDiscussion: "대화 만들기",
+        myDiscussions: "내 대화",
+        back: "뒤로",
+        close: "닫기"
+      },
       // PatchNotes.vue
       patchNotes: {
         title: "패치 노트",

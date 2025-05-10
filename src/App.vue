@@ -8,6 +8,8 @@
       <div :class="!$route.meta.hideHeader ? 'main-content' : ''">
         <router-view :class="!$route.meta.hideHeader ? 'main-step header-sub' : ''" />
       </div>
+      <button v-if="userStore.user" class="btn-chat" v-on:click="showChat = true">💬</button>
+      <ChatModal :visible="showChat" @close="showChat = false" />
       <Footer v-if="$route.meta.footer" />
     </div>
   </div>
@@ -19,6 +21,7 @@ import Header from "./components/Header.vue";
 import TopHeaderLow from "./components/TopHeaderLow.vue";
 import { useUserStore } from "@/stores/userStore";
 import Footer from "@/components/Footer.vue";
+import ChatModal from '@/components/ChatModal.vue'
 
 export default {
   name: "App",
@@ -26,11 +29,13 @@ export default {
     Header,
     TopHeaderLow,
     Footer,
+    ChatModal,
   },
   data() {
     return {
       message: null,
       apiUnavailable: false,
+      showChat: false,
     };
   },
   async mounted() {
@@ -86,5 +91,22 @@ export default {
 
 .header-sub {
   margin-top: 80px !important;
+}
+
+.btn-chat {
+  position: fixed;
+  bottom: 58px;
+  right: 22px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+  font-size: 24px;
+}
+.btn-chat:hover {
+  background-color: #0056b3;
 }
 </style>
