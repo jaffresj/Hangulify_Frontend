@@ -227,7 +227,12 @@ export default {
           params: { limit: 20 }
         }
       )
-      this.messages = data
+      this.messages = data.map(m => ({
+        ...m,
+        attachments: typeof m.attachments === 'string'
+        ? JSON.parse(m.attachments)
+        : (m.attachments || [])
+     }))
       if (data.length) {
         this.earliestLoaded = data[0].date_sent
       }
@@ -374,7 +379,13 @@ export default {
         this.noMoreHistory = true;
       } else {
         this.earliestLoaded = data[0].date_sent;
-        this.messages = [...data, ...this.messages];
+        const older = data.map(m => ({
+          ...m,
+          attachments: typeof m.attachments === 'string'
+            ? JSON.parse(m.attachments)
+            : (m.attachments || [])
+        }))
+        this.messages = [...older, ...this.messages]
         await this.$nextTick();
         const newHeight = container.scrollHeight;
         container.scrollTop = newHeight - prevHeight;
