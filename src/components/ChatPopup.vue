@@ -570,7 +570,7 @@ export default {
 .send {
   padding: 0.5rem 1rem;
   background: var(--accent-color);
-  color: #fff;
+  color: var(--text-color);
   border: none;
   border-radius: 4px;
   cursor: pointer;

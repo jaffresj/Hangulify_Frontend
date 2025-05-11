@@ -111,7 +111,7 @@ export default {
   box-shadow: 0 2px 12px var(--text-color);
   display: flex; flex-direction: column;
   width: 34vw; max-width:345px; min-width: 315px;
-  height:60vh; max-height:567px; min-height: 290px;
+  height:60vh; max-height:567px; min-height: 335px;
   overflow: hidden;
 }
 .modal-header {
