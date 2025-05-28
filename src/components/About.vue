@@ -2,7 +2,7 @@
   <div class="about-page">
     <div class="block-formB">
       <h1 class="text-center">{{ $t('aboutPage.title') }}</h1>
-      <p>{{ $t('aboutPage.line1') }} <br /> {{ $t('aboutPage.line2') }} <br /> {{ $t('aboutPage.line3') }}</p>
+      <p class="text-center">{{ $t('aboutPage.line1') }} <br /> {{ $t('aboutPage.line2') }} <br /> {{ $t('aboutPage.line3') }}</p>
     </div>
   </div>
 </template>

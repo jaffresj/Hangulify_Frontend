@@ -291,7 +291,11 @@ export default {
           loadingText: "Loading...",
           loginButton: "Log in",
           signupButton: "Create an account",
-          forgotPassword: "Forgot Password"
+          forgotPassword: "Forgot Password",
+          twofaCodeLabel: "Two-Factor Authentication Code",
+          twofaCodePlaceholder: "Enter your 2FA code",
+          twofaEmailSent: "A verification code has been sent to your email.",
+          verifytwofaButton: "Verify 2FA",
         },
         maintenance: {
           title: "🚧 Page Under Maintenance",
@@ -338,7 +342,19 @@ export default {
           newPasswordPlaceholder: "Enter your new password",
           updatePasswordButton: "Update Password",
           accountDeletion: "Account Deletion",
-          deleteAccountButton: "Delete Account"
+          deleteAccountButton: "Delete Account",
+          twofaSettings: "Two-Factor Authentication Settings",
+          twofaMethodLabel: "Two-Factor Authentication Method",
+          errortwofa: "An error occurred while updating the two-factor authentication settings.",
+          oktwofa: "Two-Factor Authentication settings updated successfully.",
+          twofaNone: "None",
+          twofaEmail: "Email",
+          twofaOtp: "Authenticator App",
+          saving: "Saving...",
+          save2faButton: "Save Two-Factor Settings",
+          generatingQr: "Generating QR code...",
+          getQrCodeButton: "Get QR Code",
+          scanQrInstruction: "Scan the QR code with your authenticator app to set up two-factor authentication.",
         },
         resetPasswordPage: {
           title: "Reset Password",
@@ -701,7 +717,11 @@ export default {
         loadingText: "Chargement...",
         loginButton: "Se connecter",
         signupButton: "Créer un compte",
-        forgotPassword: "Mot de passe oublié"
+        forgotPassword: "Mot de passe oublié",
+        twofaCodeLabel: "Code d'authentification à deux facteurs",
+        twofaCodePlaceholder: "Entrez votre code 2FA",
+        twofaEmailSent: "Un code de vérification a été envoyé à votre email.",
+        verifytwofaButton: "Vérifier 2FA",
       },
       // Maintenance
       maintenance: {
@@ -753,7 +773,19 @@ export default {
         newPasswordPlaceholder: "Entrez votre nouveau mot de passe",
         updatePasswordButton: "Mettre à jour le mot de passe",
         accountDeletion: "Suppression de compte",
-        deleteAccountButton: "Supprimer le compte"
+        deleteAccountButton: "Supprimer le compte",
+        twofaSettings: "Paramètres d'authentification à deux facteurs",
+        twofaMethodLabel: "Méthode d'authentification à deux facteurs",
+        errortwofa: "Une erreur est survenue lors de la mise à jour des paramètres d'authentification à deux facteurs.",
+        oktwofa: "Paramètres d'authentification à deux facteurs mis à jour avec succès.",
+        twofaNone: "Aucun",
+        twofaEmail: "Email",
+        twofaOtp: "Application d'authentification",
+        saving: "Enregistrement...",
+        save2faButton: "Enregistrer les paramètres d'authentification à deux facteurs",
+        generatingQr: "Génération du QR code...",
+        getQrCodeButton: "Obtenir le QR code",
+        scanQrInstruction: "Scannez le QR code avec votre application d'authentification pour configurer l'authentification à deux facteurs."
       },
       // Reset Password Page
       resetPasswordPage: {
@@ -1123,7 +1155,11 @@ export default {
         loadingText: "로딩 중...",
         loginButton: "로그인",
         signupButton: "회원가입",
-        forgotPassword: "비밀번호 찾기"
+        forgotPassword: "비밀번호 찾기",
+        twofaCodeLabel: "2단계 인증 코드",
+        twofaCodePlaceholder: "2단계 인증 코드를 입력하세요",
+        twofaEmailSent: "2단계 인증 코드가 이메일로 전송되었습니다.",
+        verifytwofaButton: "인증 코드 확인",
       },
       // Maintenance
       maintenance: {
@@ -1175,7 +1211,19 @@ export default {
         newPasswordPlaceholder: "새 비밀번호를 입력하세요",
         updatePasswordButton: "비밀번호 업데이트",
         accountDeletion: "계정 삭제",
-        deleteAccountButton: "계정 삭제"
+        deleteAccountButton: "계정 삭제",
+        twofaSettings: "2단계 인증 설정",
+        twofaMethodLabel: "2단계 인증 방법",
+        errortwofa: "2단계 인증 설정 중 오류가 발생했습니다.",
+        oktwofa: "2단계 인증 설정이 완료되었습니다.",
+        twofaNone: "없음",
+        twofaEmail: "이메일",
+        twofaOtp: "OTP (Google Authenticator 등)",
+        saving: "저장 중...",
+        save2faButton: "저장",
+        generatingQr: "QR 코드 생성 중...",
+        getQrCodeButton: "QR 코드 받기",
+        scanQrInstruction: "2단계 인증을 설정하려면 QR 코드를 인증 앱으로 스캔하세요."
       },
       // Reset Password Page
       resetPasswordPage: {
